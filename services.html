@@ -1,0 +1,2983 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Services | Software, AI, Telecom & Research | NEST</title>
+
+    <meta name="description" content="Explore NEST's web development, mobile applications, custom software, payroll, HRMS, AI data annotation, telecommunications implementation and CAPI/CATI research services.">
+
+    <!-- Existing global styles -->
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/site-chrome.css">
+
+    <!-- Existing header and footer -->
+    <script defer src="js/header.js"></script>
+    <script defer src="js/footer.js"></script>
+
+    <style>
+        /* ==========================================
+           01. GLOBAL VARIABLES
+        ========================================== */
+        
+        .nest-services {
+            --nest-header: 0px;
+            --nest-nav: 65px;
+            --nest-accent: #e87942;
+            --nest-gold: #f4a261;
+            --nest-ink: #191b1d;
+            --nest-graphite: #303236;
+            --nest-paper: #f5f3ef;
+            --nest-stone: #e5e3df;
+            --nest-ai-dark: #080f1e;
+            --nest-ai-blue: #10213d;
+            --nest-ai-light: #9bd6ff;
+            --nest-border: rgba(25, 27, 29, 0.15);
+            margin: 0;
+            background: var(--nest-paper);
+        }
+        
+        .nest-services *,
+        .nest-services *::before,
+        .nest-services *::after {
+            box-sizing: border-box;
+        }
+        
+        .nest-services main {
+            overflow: visible !important;
+        }
+        
+        .nest-services .shell {
+            width: min(1440px, 92%);
+            margin-inline: auto;
+        }
+        /* ==========================================
+           02. SERVICES HERO SECTION
+        ========================================== */
+        
+        .nest-services .services-hero {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            align-items: flex-end;
+            min-height: 82vh;
+            min-height: 82svh;
+            padding: 100px 0 75px;
+            background: #191b1d;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        
+        .services-hero>img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: -2;
+        }
+        
+        .services-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient( 90deg, rgba(12, 13, 14, 0.92) 0%, rgba(12, 13, 14, 0.65) 45%, rgba(12, 13, 14, 0.15) 100%);
+            z-index: -1;
+        }
+        
+        .services-hero .shell {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .services-hero .kicker {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            color: var(--nest-gold);
+        }
+        
+        .services-hero .kicker::before {
+            content: "";
+            width: 42px;
+            height: 1px;
+            background: var(--nest-gold);
+        }
+        
+        .services-hero h1 {
+            max-width: 1100px;
+            margin: 0 0 28px;
+            font-size: clamp(48px, 7.5vw, 112px);
+            font-weight: 500;
+            line-height: 0.99;
+            letter-spacing: -0.055em;
+            color: #ffffff;
+        }
+        
+        .services-hero h1 span {
+            display: block;
+            color: #e8b18e;
+        }
+        
+        .services-hero .hero-copy {
+            max-width: 650px;
+        }
+        
+        .services-hero .hero-copy p {
+            font-size: clamp(16px, 1.4vw, 20px);
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.82);
+            margin-bottom: 30px;
+        }
+        /* ==========================================
+           03. STICKY SERVICE NAVIGATION
+        ========================================== */
+        
+        .nest-services .service-nav {
+            position: sticky;
+            top: var(--nest-header);
+            z-index: 40;
+            background: #242628;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            overflow: visible;
+        }
+        
+        .service-nav .service-nav-inner {
+            display: flex;
+            align-items: stretch;
+            width: min(1600px, 96%);
+            margin-inline: auto;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+        }
+        
+        .service-nav-inner::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .service-nav a {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1 0 auto;
+            gap: 10px;
+            padding: 23px 18px;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.4;
+            white-space: nowrap;
+            text-decoration: none;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            transition: color 0.3s ease, background 0.3s ease;
+        }
+        
+        .service-nav a:last-child {
+            border-right: none;
+        }
+        
+        .service-nav .nav-number {
+            color: var(--nest-gold);
+            font-size: 10px;
+            letter-spacing: 0.08em;
+        }
+        
+        .service-nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3px;
+            background: var(--nest-accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s ease;
+        }
+        
+        .service-nav a:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+        }
+        
+        .service-nav a:hover::after,
+        .service-nav a:focus-visible::after,
+        .service-nav a[aria-current="location"]::after {
+            transform: scaleX(1);
+        }
+        
+        .service-nav a[aria-current="location"] {
+            color: var(--nest-gold);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        /* ==========================================
+           04. SERVICE SECTION BASE
+        ========================================== */
+        
+        .nest-services .service-panel {
+            position: relative;
+            padding-block: clamp(65px, 8vw, 125px);
+            background: var(--nest-paper);
+            color: var(--nest-ink);
+            scroll-margin-top: calc( var(--nest-header) + var(--nest-nav) + 24px);
+            overflow: visible !important;
+        }
+        
+        .nest-services .service-panel.alt-section {
+            background: var(--nest-stone);
+        }
+        
+        .nest-services .service-panel>.shell {
+            overflow: visible !important;
+        }
+        
+        .service-panel .section-label {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #a8442d;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            margin: 0 0 20px;
+        }
+        
+        .service-panel .section-label::before {
+            content: "";
+            width: 35px;
+            height: 1px;
+            background: currentColor;
+        }
+        
+        .service-panel .section-heading {
+            max-width: 1050px;
+            margin: 0 0 55px;
+            color: inherit;
+            font-size: clamp(36px, 5vw, 76px);
+            font-weight: 500;
+            line-height: 1.08;
+            letter-spacing: -0.045em;
+            text-align: left;
+        }
+        /* ==========================================
+           05. ASYMMETRIC EDITORIAL GRID
+        ========================================== */
+        
+        .nest-services .service-panel .editorial-columns {
+            display: grid;
+            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+            align-items: start;
+            gap: clamp(35px, 6vw, 100px);
+            overflow: visible !important;
+        }
+        
+        .service-panel .editorial-copy {
+            min-width: 0;
+            max-width: none;
+            text-align: left;
+        }
+        /* Alternate image and content position */
+        
+        .service-panel.reverse-layout .service-visual {
+            grid-column: 2;
+            grid-row: 1;
+        }
+        
+        .service-panel.reverse-layout .editorial-copy {
+            grid-column: 1;
+            grid-row: 1;
+        }
+        /* ==========================================
+           06. STICKY IMAGE AREA
+        ========================================== */
+        
+        .nest-services .service-visual {
+            position: sticky;
+            top: calc( var(--nest-header) + var(--nest-nav) + 25px);
+            align-self: start;
+            min-width: 0;
+            margin: 0;
+            background: var(--nest-graphite);
+        }
+        
+        .service-visual .visual-image-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nest-services .service-visual .editorial-image {
+            position: static;
+            display: block;
+            width: 100%;
+            max-width: none;
+            height: clamp( 220px, calc( 100vh - var(--nest-header) - var(--nest-nav) - 115px), 650px);
+            margin: 0;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 0;
+            transition: transform 0.8s ease;
+        }
+        
+        .service-visual:hover .editorial-image {
+            transform: scale(1.035);
+        }
+        
+        .visual-image-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient( 180deg, rgba(0, 0, 0, 0.05), transparent 45%, rgba(0, 0, 0, 0.35));
+            pointer-events: none;
+        }
+        
+        .visual-index {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 2;
+            padding: 10px 14px;
+            background: rgba(25, 27, 29, 0.88);
+            color: #ffffff;
+            font-size: 12px;
+            letter-spacing: 0.12em;
+        }
+        
+        .visual-caption {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 20px;
+            background: var(--nest-graphite);
+            color: #ffffff;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+        }
+        
+        .visual-caption span:last-child {
+            color: var(--nest-gold);
+            font-size: 19px;
+        }
+        /* ==========================================
+           07. SERVICE CONTENT TYPOGRAPHY
+        ========================================== */
+        
+        .service-panel .editorial-copy {
+            color: inherit;
+            font-size: 16px;
+            line-height: 1.85;
+        }
+        
+        .service-panel .editorial-copy p {
+            margin: 0 0 18px;
+            color: inherit;
+        }
+        
+        .service-introduction {
+            margin-bottom: 36px;
+        }
+        
+        .service-introduction p:first-child {
+            font-size: clamp(19px, 1.7vw, 25px);
+            font-weight: 500;
+            line-height: 1.55;
+        }
+        
+        .service-panel .content-title {
+            margin: 35px 0 20px;
+            font-size: clamp(24px, 2.4vw, 34px);
+            font-weight: 500;
+            line-height: 1.2;
+            letter-spacing: -0.025em;
+            color: inherit;
+        }
+        /* ==========================================
+           08. CAPABILITY BLOCKS
+        ========================================== */
+        
+        .capability-block {
+            position: relative;
+            padding: 26px 0 20px;
+            border-top: 1px solid var(--nest-border);
+        }
+        
+        .capability-block h3,
+        .capability-block h4 {
+            margin: 0 0 14px;
+            font-size: clamp(19px, 1.7vw, 25px);
+            font-weight: 600;
+            line-height: 1.35;
+            color: inherit;
+        }
+        
+        .capability-block p {
+            opacity: 0.85;
+        }
+        
+        .capability-block ul,
+        .capability-block ol {
+            margin: 16px 0 20px;
+            padding-left: 22px;
+        }
+        
+        .capability-block li {
+            padding: 5px 0 5px 5px;
+            font-size: 15px;
+            line-height: 1.65;
+        }
+        
+        .capability-block li::marker {
+            color: var(--nest-accent);
+        }
+        
+        .capability-number {
+            display: block;
+            margin-bottom: 12px;
+            color: #a8442d;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+        }
+        /* ==========================================
+           09. FOCUS AREA
+        ========================================== */
+        
+        .service-focus {
+            margin: 28px 0;
+            padding: 24px 25px;
+            background: rgba(119, 123, 128, 0.09);
+            border-left: 3px solid var(--nest-accent);
+        }
+        
+        .service-focus h3 {
+            margin: 0 0 10px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: inherit;
+        }
+        
+        .service-focus p {
+            margin: 0 !important;
+            font-size: 17px;
+            font-weight: 500;
+        }
+        /* ==========================================
+           10. BUTTON HOVER ANIMATION
+        ========================================== */
+        
+        .nest-services .service-button {
+            position: relative;
+            isolation: isolate;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            max-width: 100%;
+            padding: 17px 24px;
+            background: var(--nest-ink);
+            color: #ffffff;
+            border: 1px solid var(--nest-ink);
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.5;
+            text-decoration: none;
+            overflow: hidden;
+            transition: color 0.35s ease, border-color 0.35s ease;
+        }
+        
+        .service-button::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: var(--nest-accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        
+        .service-button:hover::before,
+        .service-button:focus-visible::before {
+            transform: scaleX(1);
+        }
+        
+        .nest-services .service-button:hover,
+        .nest-services .service-button:focus-visible {
+            color: #191b1d;
+            border-color: var(--nest-accent);
+        }
+        
+        .service-button .button-arrow {
+            display: inline-block;
+            font-size: 19px;
+            transition: transform 0.35s ease;
+        }
+        
+        .service-button:hover .button-arrow {
+            transform: translateX(6px);
+        }
+        
+        .services-hero .service-button,
+        .services-final-cta .service-button {
+            background: transparent;
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+        /* ==========================================
+           11. AI / ML DARK BLUE SECTION
+        ========================================== */
+        
+        .nest-services .service-panel.ai-section {
+            --nest-border: rgba(155, 214, 255, 0.18);
+            background: var(--nest-ai-dark);
+            color: #e8f0ff;
+        }
+        
+        .ai-section .section-label,
+        .ai-section .capability-number {
+            color: var(--nest-ai-light);
+        }
+        
+        .ai-section .visual-caption {
+            background: var(--nest-ai-blue);
+            color: var(--nest-ai-light);
+        }
+        
+        .ai-section .service-focus {
+            background: rgba(101, 185, 239, 0.08);
+            border-left-color: #65b9ef;
+        }
+        
+        .ai-section .capability-block li::marker {
+            color: #65b9ef;
+        }
+        
+        .nest-services .ai-section .service-button {
+            background: #10213d;
+            border-color: #65b9ef;
+            color: #ffffff;
+        }
+        /* ==========================================
+           12. TELECOM STAGE DESIGN
+        ========================================== */
+        
+        .telecom-stage {
+            position: relative;
+            margin: 0;
+            padding: 30px 0 30px 32px;
+            border-left: 1px solid rgba(168, 68, 45, 0.3);
+        }
+        
+        .telecom-stage::before {
+            content: "";
+            position: absolute;
+            top: 35px;
+            left: -5px;
+            width: 9px;
+            height: 9px;
+            background: var(--nest-accent);
+        }
+        
+        .telecom-stage .stage-number {
+            display: block;
+            margin-bottom: 12px;
+            color: #a8442d;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+        }
+        
+        .telecom-stage h3 {
+            margin: 0 0 16px;
+            font-size: clamp(22px, 2vw, 30px);
+            font-weight: 500;
+            line-height: 1.25;
+        }
+        
+        .telecom-stage h4 {
+            margin: 22px 0 10px;
+            font-size: 18px;
+        }
+        
+        .telecom-stage ul {
+            padding-left: 20px;
+            margin: 16px 0;
+        }
+        
+        .telecom-stage li {
+            padding: 4px 0;
+        }
+        
+        .telecom-stage li::marker {
+            color: var(--nest-accent);
+        }
+        /* ==========================================
+           13. RESEARCH SECTION
+        ========================================== */
+        
+        .research-method {
+            padding: 30px 0;
+            border-top: 1px solid var(--nest-border);
+        }
+        
+        .research-method .method-name {
+            display: block;
+            margin-bottom: 12px;
+            font-size: clamp(45px, 5vw, 72px);
+            font-weight: 500;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            color: #a8442d;
+        }
+        
+        .research-method h3 {
+            font-size: 24px;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+        
+        .research-method h4 {
+            margin: 25px 0 12px;
+            font-size: 18px;
+        }
+        
+        .research-method ul {
+            padding-left: 20px;
+        }
+        
+        .research-method li {
+            padding: 5px 0;
+        }
+        
+        .research-method li::marker {
+            color: var(--nest-accent);
+        }
+        /* ==========================================
+           14. WORKFLOW STEPS
+        ========================================== */
+        
+        .workflow-list {
+            display: grid;
+            gap: 0;
+            margin: 20px 0 30px;
+        }
+        
+        .workflow-step {
+            display: grid;
+            grid-template-columns: 45px 1fr;
+            gap: 16px;
+            padding: 20px 0;
+            border-top: 1px solid var(--nest-border);
+        }
+        
+        .workflow-step .step-number {
+            color: var(--nest-accent);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+        }
+        
+        .workflow-step h4 {
+            margin: 0 0 8px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .workflow-step p {
+            margin: 0 !important;
+            opacity: 0.8;
+        }
+        /* ==========================================
+           15. FINAL CTA
+        ========================================== */
+        
+        .services-final-cta {
+            position: relative;
+            padding-block: clamp(70px, 10vw, 150px);
+            background: #191b1d;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        
+        .services-final-cta::after {
+            content: "";
+            position: absolute;
+            right: -200px;
+            bottom: -350px;
+            width: 700px;
+            height: 700px;
+            border: 1px solid rgba(232, 121, 66, 0.2);
+            border-radius: 50%;
+            box-shadow: 0 0 0 60px rgba(232, 121, 66, 0.035), 0 0 0 120px rgba(232, 121, 66, 0.025);
+            pointer-events: none;
+        }
+        
+        .services-final-cta .shell {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .services-final-cta .section-label {
+            color: var(--nest-gold);
+            font-size: 12px;
+            letter-spacing: 0.16em;
+        }
+        
+        .final-cta-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 70px;
+            align-items: end;
+        }
+        
+        .services-final-cta h2 {
+            margin: 25px 0 0;
+            font-size: clamp(42px, 6vw, 90px);
+            font-weight: 500;
+            line-height: 1.05;
+            letter-spacing: -0.045em;
+            color: #ffffff;
+        }
+        
+        .services-final-cta h2 span {
+            color: #e8b18e;
+        }
+        
+        .services-final-cta p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.75);
+        }
+        /* ==========================================
+           16. ACCESSIBILITY
+        ========================================== */
+        
+        .nest-services a:focus-visible {
+            outline: 2px solid var(--nest-accent);
+            outline-offset: 4px;
+        }
+        /* ==========================================
+           17. TABLET RESPONSIVENESS
+        ========================================== */
+        
+        @media (max-width: 1100px) {
+            .nest-services .shell {
+                width: 92%;
+            }
+            .service-nav a {
+                padding: 19px 15px;
+                font-size: 12px;
+            }
+            .nest-services .service-panel .editorial-columns {
+                gap: 35px;
+            }
+            .service-panel .section-heading {
+                margin-bottom: 40px;
+            }
+            .final-cta-grid {
+                gap: 35px;
+            }
+        }
+        /* ==========================================
+           18. MOBILE RESPONSIVENESS
+        ========================================== */
+        
+        @media (max-width: 800px) {
+            .nest-services .services-hero {
+                min-height: 75vh;
+                min-height: 75svh;
+                padding: 100px 0 45px;
+            }
+            .services-hero::before {
+                background: linear-gradient( 0deg, rgba(12, 13, 14, 0.95), rgba(12, 13, 14, 0.35));
+            }
+            .services-hero h1 {
+                font-size: clamp(42px, 9vw, 68px);
+            }
+            .service-nav .service-nav-inner {
+                width: 100%;
+            }
+            .service-nav a {
+                flex: 0 0 auto;
+                padding: 17px 14px;
+                font-size: 12px;
+            }
+            .nest-services .service-panel {
+                padding-block: 60px;
+            }
+            .nest-services .service-panel .editorial-columns {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .nest-services .service-panel .service-visual,
+            .nest-services .service-panel .editorial-copy {
+                position: static;
+                grid-column: 1 !important;
+                grid-row: auto !important;
+            }
+            .nest-services .service-visual .editorial-image {
+                height: auto;
+                aspect-ratio: 4 / 3;
+            }
+            .service-panel .section-heading {
+                font-size: clamp(32px, 7vw, 52px);
+                margin-bottom: 28px;
+            }
+            .service-panel .section-label {
+                font-size: 10px;
+                line-height: 1.6;
+            }
+            .visual-caption {
+                padding: 14px 16px;
+                font-size: 10px;
+            }
+            .service-panel .editorial-copy {
+                font-size: 15px;
+            }
+            .capability-block {
+                padding: 22px 0 15px;
+            }
+            .telecom-stage {
+                padding-left: 22px;
+            }
+            .final-cta-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .nest-services .shell {
+                width: 90%;
+            }
+            .services-hero h1 {
+                font-size: 43px;
+            }
+            .service-nav a {
+                padding: 15px 12px;
+            }
+            .service-button {
+                width: 100%;
+            }
+            .service-panel .section-heading {
+                font-size: 34px;
+            }
+            .service-focus {
+                padding: 20px;
+            }
+            .visual-index {
+                top: 12px;
+                left: 12px;
+            }
+            .workflow-step {
+                grid-template-columns: 30px 1fr;
+                gap: 10px;
+            }
+        }
+        /* Disable sticky media on short screens */
+        
+        @media (max-height: 560px) {
+            .nest-services .service-visual {
+                position: static;
+            }
+        }
+        /* Reduced motion accessibility */
+        
+        @media (prefers-reduced-motion: reduce) {
+            .nest-services *,
+            .nest-services *::before,
+            .nest-services *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="nest-services">
+
+    <!-- ==========================================
+         GLOBAL HEADER
+    =========================================== -->
+
+    <div id="site-header"></div>
+
+    <main>
+
+        <!-- ==========================================
+             SERVICES HERO
+        =========================================== -->
+
+        <section class="services-hero">
+
+            <img src="assets/images/services/services-hero.png" alt="" fetchpriority="high">
+
+            <div class="shell">
+
+                <p class="kicker">
+                    OUR CAPABILITIES
+                </p>
+
+                <h1>
+                    Engineering solutions.
+                    <span>Enabling progress.</span>
+                </h1>
+
+                <div class="hero-copy">
+
+                    <p>
+                        From digital experiences and intelligent data to connected infrastructure and meaningful research, we deliver multidisciplinary services designed around evolving business requirements.
+                    </p>
+
+                    <a href="#web" class="service-button">
+                        Discover Our Expertise
+                        <span class="button-arrow">↓</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             STICKY SERVICE NAVIGATION
+        =========================================== -->
+
+        <nav class="service-nav" id="service-nav" aria-label="Service categories">
+
+            <div class="service-nav-inner">
+
+                <a href="#web">
+                    <span class="nav-number">01</span> Web Development
+                </a>
+
+                <a href="#apps">
+                    <span class="nav-number">02</span> App Development
+                </a>
+
+                <a href="#software">
+                    <span class="nav-number">03</span> Custom Software
+                </a>
+
+                <a href="#ai">
+                    <span class="nav-number">04</span> AI/ML Data Services
+                </a>
+
+                <a href="#telecom">
+                    <span class="nav-number">05</span> Telecom Implementation
+                </a>
+
+                <a href="#research">
+                    <span class="nav-number">06</span> CAPI &amp; CATI Research
+                </a>
+
+            </div>
+
+</nav>
+
+        <!-- ==========================================
+             01. WEB DEVELOPMENT
+        =========================================== -->
+
+        <section class="service-panel" id="web">
+
+            <div class="shell">
+
+                <p class="section-label">
+                    01 / WEB DEVELOPMENT
+                </p>
+
+                <h2 class="section-heading">
+                    Building digital experiences that work.
+                </h2>
+
+                <div class="editorial-columns">
+
+                    <!-- Sticky image -->
+
+                    <figure class="service-visual">
+
+                        <div class="visual-image-wrap">
+
+                            <span class="visual-index">
+                                01 / 06
+                            </span>
+
+                            <img class="editorial-image" src="assets/web_dev/3D%20Web%20Development%20Workspace.png" alt="Digital web development workspace" loading="lazy" decoding="async">
+
+                        </div>
+
+                        <figcaption class="visual-caption">
+
+                            <span>DIGITAL EXPERIENCES</span>
+
+                            <span aria-hidden="true">↗</span>
+
+                        </figcaption>
+
+                    </figure>
+
+                    <!-- Scrolling content -->
+
+                    <div class="editorial-copy">
+
+                        <div class="service-introduction">
+
+                            <p>
+                                In an increasingly digital world, a website is more than an online presence. It is an essential connection between a business and its audience.
+                            </p>
+
+                            <p>
+                                At NEST, we develop responsive, accessible and performance-focused websites and web applications that communicate brand identity, improve user engagement and support business growth.
+                            </p>
+
+                            <p>
+                                Our approach combines thoughtful design, practical functionality and modern development practices to deliver digital experiences aligned with business objectives.
+                            </p>
+
+                        </div>
+
+                        <h3 class="content-title">
+                            Our Web Development Services
+                        </h3>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                01 / CAPABILITY
+                            </span>
+
+                            <h4>
+                                Corporate Website Development
+                            </h4>
+
+                            <p>
+                                Professional websites designed to establish a strong digital identity and communicate business capabilities effectively.
+                            </p>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                02 / CAPABILITY
+                            </span>
+
+                            <h4>Custom Web Applications</h4>
+
+                            <p>
+                                Purpose-built web applications designed around specific business requirements and operational workflows.
+                            </p>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                03 / CAPABILITY
+                            </span>
+
+                            <h4>
+                                Business Portals &amp; Dashboards
+                            </h4>
+
+                            <p>
+                                Centralized digital platforms that help organizations manage information, visualize operational data and improve accessibility.
+                            </p>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                04 / CAPABILITY
+                            </span>
+
+                            <h4>
+                                Responsive Website Development
+                            </h4>
+
+                            <p>
+                                Web experiences optimized for desktops, tablets and mobile devices, ensuring consistent usability across screen sizes.
+                            </p>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                05 / CAPABILITY
+                            </span>
+
+                            <h4>
+                                Landing Pages &amp; Digital Experiences
+                            </h4>
+
+                            <p>
+                                Visually engaging digital experiences designed around campaigns, services, products and business objectives.
+                            </p>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                06 / CAPABILITY
+                            </span>
+
+                            <h4>
+                                Website Maintenance &amp; Optimization
+                            </h4>
+
+                            <p>
+                                Support for website improvements, performance optimization, functionality updates and ongoing digital requirements.
+                            </p>
+
+                        </div>
+
+                        <div class="service-focus">
+
+                            <h3>Our Focus</h3>
+
+                            <p>
+                                Performance. Accessibility. Usability. Maintainability.
+                            </p>
+
+                        </div>
+
+                        <a class="service-button" href="contact.html#enquiry">
+
+                            Discuss Your Web Project
+
+                            <span class="button-arrow">→</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             02. MOBILE APPLICATION DEVELOPMENT
+        =========================================== -->
+
+        <section class="service-panel alt-section reverse-layout" id="apps">
+
+            <div class="shell">
+
+                <p class="section-label">
+                    02 / MOBILE APPLICATION DEVELOPMENT
+                </p>
+
+                <h2 class="section-heading">
+                    Innovation in motion. Business without boundaries.
+                </h2>
+
+                <div class="editorial-columns">
+
+                    <figure class="service-visual">
+
+                        <div class="visual-image-wrap">
+
+                            <span class="visual-index">
+                                02 / 06
+                            </span>
+
+                            <img class="editorial-image" src="assets/web_dev/Modern%20App%20Development%20Showcase.png" alt="Modern mobile application development" loading="lazy" decoding="async">
+
+                        </div>
+
+                        <figcaption class="visual-caption">
+
+                            <span>MOBILE INNOVATION</span>
+
+                            <span aria-hidden="true">↗</span>
+
+                        </figcaption>
+
+                    </figure>
+
+                    <div class="editorial-copy">
+
+                        <div class="service-introduction">
+
+                            <p>
+                                Mobile technology enables businesses to connect with people, manage operations and deliver services beyond traditional environments.
+                            </p>
+
+                            <p>
+                                NEST develops mobile application solutions designed to support customer engagement, employee productivity and operational efficiency.
+                            </p>
+
+                            <p>
+                                From customer-facing applications to internal business platforms, our focus is on creating intuitive experiences that combine practical functionality with business-specific requirements.
+                            </p>
+
+                        </div>
+
+                        <h3 class="content-title">
+                            Our Mobile Development Services
+                        </h3>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                01 / CAPABILITY
+                            </span>
+
+                            <h4>Android Application Development</h4>
+
+                            <p>
+                                Mobile applications designed for Android devices with a focus on usability and business functionality.
+                            </p>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                02 / CAPABILITY
+                            </span>
+
+                            <h4>iOS Application Development</h4>
+
+                            <p>
+                                Application experiences tailored to Apple's mobile ecosystem and project-specific requirements.
+                            </p>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                03 / CAPABILITY
+                            </span>
+
+                            <h4>Cross-Platform Development</h4>
+
+                            <p>
+                                Mobile solutions designed to support multiple platforms through an efficient development approach.
+                            </p>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                04 / CAPABILITY
+                            </span>
+
+                            <h4>Enterprise Mobile Applications</h4>
+
+                            <p>
+                                Internal applications that help organizations manage business processes, employee activities and operational workflows.
+                            </p>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                05 / CAPABILITY
+                            </span>
+
+                            <h4>Field Workforce Applications</h4>
+
+                            <p>
+                                Mobile solutions supporting attendance management, field activity reporting, location-based workflows and operational coordination.
+                            </p>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                06 / CAPABILITY
+                            </span>
+
+                            <h4>
+                                Application Integration &amp; Maintenance
+                            </h4>
+
+                            <p>
+                                Support for connecting mobile applications with existing business systems and evolving operational requirements.
+                            </p>
+
+                        </div>
+
+                        <div class="service-focus">
+
+                            <h3>Our Focus</h3>
+
+                            <p>
+                                Intuitive experiences. Practical functionality. Connected operations.
+                            </p>
+
+                        </div>
+
+                        <a class="service-button" href="contact.html#enquiry">
+
+                            Build Your Mobile Solution
+
+                            <span class="button-arrow">→</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             03. CUSTOM SOFTWARE DEVELOPMENT
+        =========================================== -->
+
+        <section class="service-panel" id="software">
+
+            <div class="shell">
+
+                <p class="section-label">
+                    03 / CUSTOM SOFTWARE DEVELOPMENT
+                </p>
+
+                <h2 class="section-heading">
+                    Your business is unique. Your software should be too.
+                </h2>
+
+                <div class="editorial-columns">
+
+                    <figure class="service-visual">
+
+                        <div class="visual-image-wrap">
+
+                            <span class="visual-index">
+                                03 / 06
+                            </span>
+
+                            <img class="editorial-image" src="assets/web_dev/Connected%20Business%20Dashboard%20Network.png" alt="Connected business software dashboard" loading="lazy" decoding="async">
+
+                        </div>
+
+                        <figcaption class="visual-caption">
+
+                            <span>INTELLIGENT BUSINESS SYSTEMS</span>
+
+                            <span aria-hidden="true">↗</span>
+
+                        </figcaption>
+
+                    </figure>
+
+                    <div class="editorial-copy">
+
+                        <div class="service-introduction">
+
+                            <p>
+                                Every organization operates differently. Standard software may not always address the specific requirements, workflows and challenges of an individual business.
+                            </p>
+
+                            <p>
+                                At NEST, we develop customized software solutions designed around operational needs, helping organizations streamline processes, manage information and improve business efficiency.
+                            </p>
+
+                            <p>
+                                Our approach focuses on understanding how your business works before developing the technology that supports it.
+                            </p>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                01 / BUSINESS SOLUTION
+                            </span>
+
+                            <h3>CASS Solutions</h3>
+
+                            <p>
+                                Customized CASS solutions designed around client-defined business requirements, information management needs and operational workflows.
+                            </p>
+
+                            <p>
+                                Our approach supports the development of configurable digital systems that align with specific organizational processes.
+                            </p>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                02 / BUSINESS SOLUTION
+                            </span>
+
+                            <h3>Payroll Management Systems</h3>
+
+                            <p>
+                                Simplifying payroll through structured digital workflows.
+                            </p>
+
+                            <p>
+                                Our payroll management solutions are designed to help organizations organize employee salary information, manage payroll-related activities and support accurate payroll processing.
+                            </p>
+
+                            <p>Potential capabilities include:</p>
+
+                            <ul>
+                                <li>Employee salary management.</li>
+                                <li>Salary structure configuration.</li>
+                                <li>Attendance and leave integration.</li>
+                                <li>Payroll calculation workflows.</li>
+                                <li>Payslip generation.</li>
+                                <li>Allowance and deduction management.</li>
+                                <li>Payroll records and reporting.</li>
+                            </ul>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                03 / BUSINESS SOLUTION
+                            </span>
+
+                            <h3>
+                                Human Resource Management Systems — HRMS
+                            </h3>
+
+                            <p>
+                                Connecting people, processes and organizational information.
+                            </p>
+
+                            <p>
+                                Our HRMS solutions help organizations manage human resource activities through centralized digital platforms.
+                            </p>
+
+                            <p>Potential capabilities include:</p>
+
+                            <ul>
+                                <li>Employee information management.</li>
+                                <li>Attendance management.</li>
+                                <li>Leave management.</li>
+                                <li>Employee onboarding.</li>
+                                <li>Department and role management.</li>
+                                <li>Employee self-service.</li>
+                                <li>HR reporting and analytics.</li>
+                                <li>Role-based access management.</li>
+                            </ul>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                04 / BUSINESS SOLUTION
+                            </span>
+
+                            <h3>Business Workflow Automation</h3>
+
+                            <p>
+                                Transforming repetitive processes into organized digital workflows.
+                            </p>
+
+                            <p>
+                                We develop customized systems that help businesses reduce manual effort, improve information visibility and simplify everyday operational activities.
+                            </p>
+
+                            <p>Potential capabilities include:</p>
+
+                            <ul>
+                                <li>Digital approval workflows.</li>
+                                <li>Task and activity management.</li>
+                                <li>Internal business dashboards.</li>
+                                <li>Document management.</li>
+                                <li>Reporting and analytics.</li>
+                                <li>Operational process automation.</li>
+                            </ul>
+
+                        </div>
+
+                        <div class="service-focus">
+
+                            <h3>Our Focus</h3>
+
+                            <p>
+                                Efficiency. Flexibility. Business alignment.
+                            </p>
+
+                        </div>
+
+                        <a class="service-button" href="contact.html#enquiry">
+
+                            Discuss Your Software Requirements
+
+                            <span class="button-arrow">→</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             04. AI / ML DATA SERVICES
+        =========================================== -->
+
+        <section class="service-panel ai-section reverse-layout" id="ai">
+
+            <div class="shell">
+
+                <p class="section-label">
+                    04 / ARTIFICIAL INTELLIGENCE &amp; MACHINE LEARNING
+                </p>
+
+                <h2 class="section-heading">
+                    Better data. Stronger intelligence.
+                </h2>
+
+                <div class="editorial-columns">
+
+                    <figure class="service-visual">
+
+                        <div class="visual-image-wrap">
+
+                            <span class="visual-index">
+                                04 / 06
+                            </span>
+
+                            <img class="editorial-image" src="assets/web_dev/Machine%20Learning%20Annotation%20Workflow.png" alt="Machine learning data annotation workflow" loading="lazy" decoding="async">
+
+                        </div>
+
+                        <figcaption class="visual-caption">
+
+                            <span>STRUCTURED INTELLIGENCE</span>
+
+                            <span aria-hidden="true">↗</span>
+
+                        </figcaption>
+
+                    </figure>
+
+                    <div class="editorial-copy">
+
+                        <div class="service-introduction">
+
+                            <p>
+                                Artificial intelligence begins with information. The quality, structure and consistency of training data play an important role in the development of machine learning systems.
+                            </p>
+
+                            <p>
+                                NEST supports AI and machine learning initiatives through structured data annotation, data labeling, dataset preparation and quality-focused data services.
+                            </p>
+
+                            <p>
+                                We help transform raw information into organized datasets aligned with project-specific requirements and annotation guidelines.
+                            </p>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                01 / AI DATA CAPABILITY
+                            </span>
+
+                            <h3>Data Annotation</h3>
+
+                            <p>
+                                Transforming unstructured information into meaningful training data.
+                            </p>
+
+                            <p>
+                                Data annotation involves identifying and marking relevant information within datasets to support machine learning training and evaluation workflows.
+                            </p>
+
+                            <p>Annotation requirements may include:</p>
+
+                            <ul>
+                                <li>Image annotation.</li>
+                                <li>Object identification.</li>
+                                <li>Bounding box annotation.</li>
+                                <li>Image segmentation.</li>
+                                <li>Video annotation.</li>
+                                <li>Text annotation.</li>
+                            </ul>
+
+                            <p>
+                                Specific annotation formats and capabilities are determined by project requirements.
+                            </p>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                02 / AI DATA CAPABILITY
+                            </span>
+
+                            <h3>Data Labeling</h3>
+
+                            <p>
+                                Giving information meaningful structure.
+                            </p>
+
+                            <p>
+                                Data labeling involves assigning categories, attributes or descriptive labels to data according to defined project guidelines.
+                            </p>
+
+                            <p>
+                                Structured labels help machine learning systems identify patterns and distinguish between relevant information.
+                            </p>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                03 / AI DATA CAPABILITY
+                            </span>
+
+                            <h3>Dataset Preparation</h3>
+
+                            <p>
+                                Building a structured foundation for intelligent systems.
+                            </p>
+
+                            <p>
+                                We support the organization, categorization and preparation of datasets according to defined training and evaluation requirements.
+                            </p>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <span class="capability-number">
+                                04 / AI DATA CAPABILITY
+                            </span>
+
+                            <h3>Data Quality &amp; Validation</h3>
+
+                            <p>
+                                Consistency matters at every stage.
+                            </p>
+
+                            <p>
+                                Quality-focused review processes help identify inconsistencies, verify alignment with annotation guidelines and support the preparation of reliable datasets.
+                            </p>
+
+                        </div>
+
+                        <h3 class="content-title">
+                            Our AI Data Workflow
+                        </h3>
+
+                        <div class="workflow-list">
+
+                            <div class="workflow-step">
+
+                                <span class="step-number">01</span>
+
+                                <div>
+                                    <h4>Requirement Understanding</h4>
+
+                                    <p>
+                                        Understand dataset objectives, annotation guidelines and project specifications.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <div class="workflow-step">
+
+                                <span class="step-number">02</span>
+
+                                <div>
+                                    <h4>Data Preparation</h4>
+
+                                    <p>
+                                        Organize and prepare the supplied data for annotation and labeling.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <div class="workflow-step">
+
+                                <span class="step-number">03</span>
+
+                                <div>
+                                    <h4>Annotation &amp; Labeling</h4>
+
+                                    <p>
+                                        Apply project-defined annotations and labels.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <div class="workflow-step">
+
+                                <span class="step-number">04</span>
+
+                                <div>
+                                    <h4>Quality Review</h4>
+
+                                    <p>
+                                        Review outputs against established project guidelines.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <div class="workflow-step">
+
+                                <span class="step-number">05</span>
+
+                                <div>
+                                    <h4>Structured Delivery</h4>
+
+                                    <p>
+                                        Prepare the completed datasets in the agreed format.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="service-focus">
+
+                            <h3>Our Focus</h3>
+
+                            <p>
+                                Accuracy. Consistency. Structured intelligence.
+                            </p>
+
+                        </div>
+
+                        <a class="service-button" href="contact.html#enquiry">
+
+                            Explore AI Data Solutions
+
+                            <span class="button-arrow">→</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             05. TELECOM IMPLEMENTATION
+        =========================================== -->
+
+        <section class="service-panel" id="telecom">
+
+            <div class="shell">
+
+                <p class="section-label">
+                    05 / TELECOM IMPLEMENTATION
+                </p>
+
+                <h2 class="section-heading">
+                    Building the networks that connect tomorrow.
+                </h2>
+
+                <div class="editorial-columns">
+
+                    <figure class="service-visual">
+
+                        <div class="visual-image-wrap">
+
+                            <span class="visual-index">
+                                05 / 06
+                            </span>
+
+                            <img class="editorial-image" src="assets/telecommunication_services/Golden%20Hour%20Telecom%20Connection.png" alt="Telecommunications infrastructure at golden hour" loading="lazy" decoding="async">
+
+                        </div>
+
+                        <figcaption class="visual-caption">
+
+                            <span>CONNECTED INFRASTRUCTURE</span>
+
+                            <span aria-hidden="true">↗</span>
+
+                        </figcaption>
+
+                    </figure>
+
+                    <div class="editorial-copy">
+
+                        <div class="service-introduction">
+
+                            <p>
+                                Connectivity is a fundamental part of modern life and business. Behind every reliable telecommunications network is a combination of detailed planning, infrastructure development, technical integration and operational support.
+                            </p>
+
+                            <p>
+                                NEST provides telecommunications implementation services covering the planning, deployment, installation, integration and commissioning of network infrastructure.
+                            </p>
+
+                            <p>
+                                Our capabilities support cellular networks, including 4G and 5G infrastructure, optical fiber networks, transmission systems, backhaul connectivity and enterprise network environments, according to project requirements.
+                            </p>
+
+                        </div>
+
+                        <h3 class="content-title">
+                            Our Telecom Implementation Lifecycle
+                        </h3>
+
+                        <!-- Stage 01 -->
+
+                        <div class="telecom-stage">
+
+                            <span class="stage-number">
+                                STAGE 01
+                            </span>
+
+                            <h3>Site Survey &amp; Planning</h3>
+
+                            <p>
+                                Every connection begins with a plan.
+                            </p>
+
+                            <p>
+                                Effective telecommunications implementation begins with a detailed understanding of site conditions, technical requirements and deployment objectives.
+                            </p>
+
+                            <p>
+                                Our planning-related capabilities include:
+                            </p>
+
+                            <ul>
+                                <li>Radio Frequency (RF) surveys.</li>
+                                <li>Line-of-sight (LOS) assessments.</li>
+                                <li>Site feasibility assessments.</li>
+                                <li>Transmission path calculations.</li>
+                                <li>Equipment requirement planning.</li>
+                                <li>Bill of Materials (BOM) preparation.</li>
+                                <li>Infrastructure deployment planning.</li>
+                            </ul>
+
+                            <p>
+                                These activities help establish the technical foundation for effective network implementation.
+                            </p>
+
+                        </div>
+
+                        <!-- Stage 02 -->
+
+                        <div class="telecom-stage">
+
+                            <span class="stage-number">
+                                STAGE 02
+                            </span>
+
+                            <h3>
+                                Passive &amp; Active Infrastructure
+                            </h3>
+
+                            <p>
+                                Building the foundation of connectivity.
+                            </p>
+
+                            <p>
+                                Telecommunications networks require both physical infrastructure and active electronic systems to operate effectively.
+                            </p>
+
+                            <h4>Passive Infrastructure</h4>
+
+                            <ul>
+                                <li>Civil infrastructure development.</li>
+                                <li>Tower foundation and supporting infrastructure.</li>
+                                <li>Power and electrical setup.</li>
+                                <li>Optical fiber laying.</li>
+                                <li>Site infrastructure preparation.</li>
+                            </ul>
+
+                            <h4>Active Infrastructure</h4>
+
+                            <ul>
+                                <li>Antenna installation.</li>
+                                <li>Base station installation.</li>
+                                <li>Telecommunications equipment deployment.</li>
+                                <li>Router and switch installation.</li>
+                                <li>Network equipment configuration.</li>
+                            </ul>
+
+                            <p>
+                                Our approach focuses on coordinated implementation aligned with technical and project requirements.
+                            </p>
+
+                        </div>
+
+                        <!-- Stage 03 -->
+
+                        <div class="telecom-stage">
+
+                            <span class="stage-number">
+                                STAGE 03
+                            </span>
+
+                            <h3>
+                                Transmission &amp; Core Integration
+                            </h3>
+
+                            <p>
+                                Connecting infrastructure into intelligent networks.
+                            </p>
+
+                            <p>
+                                Network integration enables individual telecommunications sites to communicate with wider transmission and core network systems.
+                            </p>
+
+                            <p>
+                                Our integration-related capabilities include:
+                            </p>
+
+                            <ul>
+                                <li>Microwave transmission connectivity.</li>
+                                <li>Optical fiber backhaul.</li>
+                                <li>Core network integration.</li>
+                                <li>IP/MPLS network integration.</li>
+                                <li>Routing and switching.</li>
+                                <li>Voice network integration.</li>
+                                <li>Network security integration.</li>
+                            </ul>
+
+                            <p>
+                                These services support the establishment of connected and operational telecommunications environments.
+                            </p>
+
+                        </div>
+
+                        <!-- Stage 04 -->
+
+                        <div class="telecom-stage">
+
+                            <span class="stage-number">
+                                STAGE 04
+                            </span>
+
+                            <h3>
+                                Testing, Commissioning &amp; Handover
+                            </h3>
+
+                            <p>
+                                Turning infrastructure into operational connectivity.
+                            </p>
+
+                            <p>
+                                Testing and commissioning are essential to assessing whether installed infrastructure meets defined technical and operational requirements.
+                            </p>
+
+                            <p>Our capabilities include:</p>
+
+                            <ul>
+                                <li>Link performance testing.</li>
+                                <li>Equipment functionality verification.</li>
+                                <li>Network quality assurance.</li>
+                                <li>System commissioning.</li>
+                                <li>Technical documentation.</li>
+                                <li>As-built documentation.</li>
+                                <li>Operational handover support.</li>
+                            </ul>
+
+                            <p>
+                                We focus on supporting network readiness and structured project completion.
+                            </p>
+
+                        </div>
+
+                        <!-- Stage 05 -->
+
+                        <div class="telecom-stage">
+
+                            <span class="stage-number">
+                                STAGE 05
+                            </span>
+
+                            <h3>Managed Services &amp; Compliance</h3>
+
+                            <p>
+                                Supporting connectivity beyond implementation.
+                            </p>
+
+                            <p>
+                                Telecommunications infrastructure requires ongoing operational attention to maintain service continuity and respond to changing network requirements.
+                            </p>
+
+                            <p>
+                                Our managed service capabilities may include:
+                            </p>
+
+                            <ul>
+                                <li>Network Operations Center (NOC) support.</li>
+                                <li>Network monitoring.</li>
+                                <li>Infrastructure maintenance.</li>
+                                <li>Operational support.</li>
+                                <li>Security-related implementation.</li>
+                                <li>Regulatory rollout support.</li>
+                                <li>Project-specific compliance coordination.</li>
+                            </ul>
+
+                            <p>
+                                Service coverage, monitoring schedules and compliance responsibilities are defined according to contractual and project requirements.
+                            </p>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <h3>Telecommunications Domains</h3>
+
+                            <ul>
+                                <li>Cellular Network Infrastructure.</li>
+                                <li>4G and 5G Deployment.</li>
+                                <li>Optical Fiber Networks.</li>
+                                <li>Microwave Transmission.</li>
+                                <li>Network Backhaul.</li>
+                                <li>Enterprise Networks.</li>
+                                <li>Network Operations.</li>
+                            </ul>
+
+                        </div>
+
+                        <div class="service-focus">
+
+                            <h3>Our Focus</h3>
+
+                            <p>
+                                Connectivity. Reliability. Technical execution.
+                            </p>
+
+                        </div>
+
+                        <a class="service-button" href="contact.html#enquiry">
+
+                            Discuss Your Telecom Requirements
+
+                            <span class="button-arrow">→</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             06. MARKET RESEARCH — CAPI & CATI
+        =========================================== -->
+
+        <section class="service-panel alt-section reverse-layout" id="research">
+
+            <div class="shell">
+
+                <p class="section-label">
+                    06 / MARKET RESEARCH &amp; DATA COLLECTION
+                </p>
+
+                <h2 class="section-heading">
+                    Real conversations. Meaningful insights.
+                </h2>
+
+                <div class="editorial-columns">
+
+                    <figure class="service-visual">
+
+                        <div class="visual-image-wrap">
+
+                            <span class="visual-index">
+                                06 / 06
+                            </span>
+
+                            <img class="editorial-image" src="assets/capi-cati/Modern%20CAPI%20Call%20Center%20Interface.png" alt="Computer-assisted research and interviewing workspace" loading="lazy" decoding="async">
+
+                        </div>
+
+                        <figcaption class="visual-caption">
+
+                            <span>RESEARCH &amp; HUMAN INTELLIGENCE</span>
+
+                            <span aria-hidden="true">↗</span>
+
+                        </figcaption>
+
+                    </figure>
+
+                    <div class="editorial-copy">
+
+                        <div class="service-introduction">
+
+                            <p>
+                                Informed business decisions begin with reliable information.
+                            </p>
+
+                            <p>
+                                NEST supports structured market research and data collection through computer-assisted interviewing methodologies that combine human interaction with digital technology.
+                            </p>
+
+                            <p>
+                                Our research capabilities include Computer-Assisted Personal Interviewing (CAPI) and Computer-Assisted Telephone Interviewing (CATI), supporting organized questionnaire administration, response collection and data validation.
+                            </p>
+
+                        </div>
+
+                        <!-- CAPI -->
+
+                        <div class="research-method">
+
+                            <span class="method-name">CAPI.</span>
+
+                            <h3>
+                                Computer-Assisted Personal Interviewing
+                            </h3>
+
+                            <p>
+                                Understanding people. Capturing real-world perspectives.
+                            </p>
+
+                            <p>
+                                CAPI is a face-to-face survey methodology in which interviewers use digital devices such as tablets, smartphones or laptops to record responses directly during personal interactions.
+                            </p>
+
+                            <p>
+                                By replacing traditional paper-based questionnaires with digital survey tools, CAPI supports structured data collection, automated questionnaire logic and response validation.
+                            </p>
+
+                            <h4>Our CAPI Capabilities</h4>
+
+                            <ul>
+                                <li>Face-to-face survey execution.</li>
+                                <li>Field-based research operations.</li>
+                                <li>Digital questionnaire administration.</li>
+                                <li>Respondent engagement.</li>
+                                <li>Structured response recording.</li>
+                                <li>Automated skip logic.</li>
+                                <li>Survey response validation.</li>
+                                <li>Field data quality review.</li>
+                            </ul>
+
+                            <h4>Potential Applications</h4>
+
+                            <ul>
+                                <li>Consumer research.</li>
+                                <li>Customer satisfaction surveys.</li>
+                                <li>Public opinion research.</li>
+                                <li>Social and demographic studies.</li>
+                                <li>Market assessment.</li>
+                                <li>Product and service feedback.</li>
+                            </ul>
+
+                        </div>
+
+                        <!-- CATI -->
+
+                        <div class="research-method">
+
+                            <span class="method-name">CATI.</span>
+
+                            <h3>
+                                Computer-Assisted Telephone Interviewing
+                            </h3>
+
+                            <p>
+                                Conversations that connect. Information that matters.
+                            </p>
+
+                            <p>
+                                CATI is a telephone-based research methodology where interviewers follow a computer-assisted questionnaire and record respondent answers during a phone conversation.
+                            </p>
+
+                            <p>
+                                The use of digital questionnaires supports standardized question delivery, organized response collection and automated questionnaire logic.
+                            </p>
+
+                            <h4>Our CATI Capabilities</h4>
+
+                            <ul>
+                                <li>Telephone-based survey execution.</li>
+                                <li>Computer-assisted questionnaire administration.</li>
+                                <li>Structured respondent communication.</li>
+                                <li>Digital response recording.</li>
+                                <li>Interview workflow coordination.</li>
+                                <li>Response validation.</li>
+                                <li>Data quality review.</li>
+                            </ul>
+
+                            <h4>Potential Applications</h4>
+
+                            <ul>
+                                <li>Customer experience surveys.</li>
+                                <li>Consumer opinion research.</li>
+                                <li>Service feedback collection.</li>
+                                <li>Brand perception studies.</li>
+                                <li>Market research.</li>
+                                <li>Follow-up interviews.</li>
+                            </ul>
+
+                        </div>
+
+                        <div class="capability-block">
+
+                            <h3>Two methodologies. One purpose.</h3>
+
+                            <p>
+                                While CAPI focuses on face-to-face interaction and CATI enables telephone-based research, both methodologies support structured and organized data collection.
+                            </p>
+
+                            <p>
+                                Our focus is on understanding research objectives, following defined methodologies and supporting the collection of meaningful information.
+                            </p>
+
+                        </div>
+
+                        <h3 class="content-title">
+                            Our Research Workflow
+                        </h3>
+
+                        <div class="workflow-list">
+
+                            <div class="workflow-step">
+                                <span class="step-number">01</span>
+                                <div>
+                                    <h4>Understand research objectives.</h4>
+                                </div>
+                            </div>
+
+                            <div class="workflow-step">
+                                <span class="step-number">02</span>
+                                <div>
+                                    <h4>Prepare questionnaire requirements.</h4>
+                                </div>
+                            </div>
+
+                            <div class="workflow-step">
+                                <span class="step-number">03</span>
+                                <div>
+                                    <h4>Coordinate interview operations.</h4>
+                                </div>
+                            </div>
+
+                            <div class="workflow-step">
+                                <span class="step-number">04</span>
+                                <div>
+                                    <h4>Collect structured responses.</h4>
+                                </div>
+                            </div>
+
+                            <div class="workflow-step">
+                                <span class="step-number">05</span>
+                                <div>
+                                    <h4>Review data quality.</h4>
+                                </div>
+                            </div>
+
+                            <div class="workflow-step">
+                                <span class="step-number">06</span>
+                                <div>
+                                    <h4>Prepare agreed deliverables.</h4>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="service-focus">
+
+                            <h3>Our Focus</h3>
+
+                            <p>
+                                Structured research. Meaningful information. Quality-focused execution.
+                            </p>
+
+                        </div>
+
+                        <a class="service-button" href="contact.html#enquiry">
+
+                            Discuss Your Research Project
+
+                            <span class="button-arrow">→</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             FINAL CALL TO ACTION
+        =========================================== -->
+
+        <section class="services-final-cta" id="services-cta">
+
+            <div class="shell">
+
+                <p class="section-label">
+                    LET'S WORK TOGETHER
+                </p>
+
+                <div class="final-cta-grid">
+
+                    <div>
+
+                        <h2>
+                            One partner.
+                            <span>Multiple possibilities.</span>
+                        </h2>
+
+                    </div>
+
+                    <div>
+
+                        <p>
+                            Whether your requirements involve digital development, business software, intelligent data, telecommunications infrastructure or market research, NEST brings together diverse capabilities to support your objectives.
+                        </p>
+
+                        <p>
+                            Tell us what you want to achieve.
+                        </p>
+
+                        <a class="service-button" href="contact.html#enquiry">
+
+                            Start a Conversation
+
+                            <span class="button-arrow">→</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         GLOBAL FOOTER
+    =========================================== -->
+
+    <div id="site-footer"></div>
+
+    <!-- ==========================================
+         INLINE JAVASCRIPT
+    =========================================== -->
+
+    <script>
+        (() => {
+
+            "use strict";
+
+            /* =====================================
+               01. DOM ELEMENTS
+            ===================================== */
+
+            const body = document.body;
+
+            const serviceNav =
+                document.getElementById("service-nav");
+
+            const navInner =
+                document.querySelector(".service-nav-inner");
+
+            const headerContainer =
+                document.getElementById("site-header");
+
+
+            const finalCTA =
+                document.getElementById("services-cta");
+
+            if (!serviceNav || !navInner) {
+                return;
+            }
+
+            const navLinks = Array.from(
+                serviceNav.querySelectorAll('a[href^="#"]')
+            );
+
+            const serviceSections = navLinks.map(link => {
+
+                const targetId =
+                    link.getAttribute("href").slice(1);
+
+                return document.getElementById(targetId);
+
+            });
+
+            const reducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            );
+
+            let ticking = false;
+
+            let currentActiveIndex = -1;
+
+            let headerHeight = 0;
+
+            let navigationHeight = 0;
+
+            /* =====================================
+               02. DYNAMIC HEADER HEIGHT
+            ===================================== */
+
+            function getHeaderHeight() {
+
+                if (!headerContainer) {
+                    return 0;
+                }
+
+                const candidates = [
+                    headerContainer,
+
+                    ...headerContainer.querySelectorAll(
+                        "header, nav, .site-header, .header"
+                    )
+                ];
+
+                let visibleHeaderHeight = 0;
+
+                candidates.forEach(element => {
+
+                    const styles =
+                        window.getComputedStyle(element);
+
+                    const rect =
+                        element.getBoundingClientRect();
+
+                    const isFixed =
+                        styles.position === "fixed";
+
+                    const isSticky =
+                        styles.position === "sticky";
+
+                    const isVisible =
+                        styles.display !== "none" &&
+                        styles.visibility !== "hidden";
+
+                    if (
+                        isVisible &&
+                        (isFixed || isSticky) &&
+                        rect.top <= 2 &&
+                        rect.bottom > 0
+                    ) {
+
+                        visibleHeaderHeight = Math.max(
+                            visibleHeaderHeight,
+                            rect.bottom
+                        );
+
+                    }
+
+                });
+
+                return Math.max(
+                    0,
+                    Math.ceil(visibleHeaderHeight)
+                );
+
+            }
+
+            /* =====================================
+               03. UPDATE STICKY OFFSETS
+            ===================================== */
+
+            function updateStickyOffsets() {
+
+                const newHeaderHeight =
+                    getHeaderHeight();
+
+                const newNavigationHeight =
+                    serviceNav.offsetHeight;
+
+                if (headerHeight !== newHeaderHeight) {
+
+                    headerHeight = newHeaderHeight;
+
+                    body.style.setProperty(
+                        "--nest-header",
+                        `${headerHeight}px`
+                    );
+
+                }
+
+                if (navigationHeight !== newNavigationHeight) {
+
+                    navigationHeight = newNavigationHeight;
+
+                    body.style.setProperty(
+                        "--nest-nav",
+                        `${navigationHeight}px`
+                    );
+
+                }
+
+                return headerHeight + navigationHeight;
+
+            }
+
+            /* =====================================
+               04. KEEP ACTIVE MOBILE TAB VISIBLE
+            ===================================== */
+
+            function centerActiveLink(link) {
+
+                if (!link) {
+                    return;
+                }
+
+                if (
+                    navInner.scrollWidth <=
+                    navInner.clientWidth
+                ) {
+                    return;
+                }
+
+                const containerRect =
+                    navInner.getBoundingClientRect();
+
+                const linkRect =
+                    link.getBoundingClientRect();
+
+                const targetLeft =
+                    navInner.scrollLeft +
+                    linkRect.left -
+                    containerRect.left -
+                    (navInner.clientWidth - linkRect.width) / 2;
+
+                navInner.scrollTo({
+
+                    left: targetLeft,
+
+                    behavior: reducedMotion.matches ?
+                        "auto" : "smooth"
+
+                });
+
+            }
+
+            /* =====================================
+               05. ACTIVE SERVICE NAVIGATION
+            ===================================== */
+
+            function setActiveLink(index) {
+
+                if (currentActiveIndex === index) {
+                    return;
+                }
+
+                currentActiveIndex = index;
+
+                navLinks.forEach((link, linkIndex) => {
+
+                    if (linkIndex === index) {
+
+                        link.setAttribute(
+                            "aria-current",
+                            "location"
+                        );
+
+                    } else {
+
+                        link.removeAttribute(
+                            "aria-current"
+                        );
+
+                    }
+
+                });
+
+                if (index >= 0) {
+
+                    centerActiveLink(
+                        navLinks[index]
+                    );
+
+                }
+
+            }
+
+            function updateActiveService() {
+
+                const stickyOffset =
+                    updateStickyOffsets();
+
+                const activationLine =
+                    stickyOffset + 45;
+
+                let activeIndex = -1;
+
+                serviceSections.forEach(
+                    (section, index) => {
+
+                        if (!section) {
+                            return;
+                        }
+
+                        const rect =
+                            section.getBoundingClientRect();
+
+                        if (rect.top <= activationLine) {
+
+                            activeIndex = index;
+
+                        }
+
+                    }
+                );
+
+                /* Clear active state at final CTA */
+
+                if (finalCTA) {
+
+                    const ctaRect =
+                        finalCTA.getBoundingClientRect();
+
+                    if (ctaRect.top <= activationLine) {
+
+                        activeIndex = -1;
+
+                    }
+
+                }
+
+                setActiveLink(activeIndex);
+
+            }
+
+            /* =====================================
+               07. SMOOTH ANCHOR NAVIGATION
+            ===================================== */
+
+            function scrollToService(target, hash) {
+
+                const stickyOffset =
+                    updateStickyOffsets();
+
+                const targetPosition =
+                    target.getBoundingClientRect().top +
+                    window.scrollY -
+                    stickyOffset -
+                    20;
+
+                window.scrollTo({
+
+                    top: Math.max(0, targetPosition),
+
+                    behavior: reducedMotion.matches ?
+                        "auto" : "smooth"
+
+                });
+
+                if (window.location.hash !== hash) {
+
+                    window.history.pushState(
+                        null,
+                        "",
+                        hash
+                    );
+
+                }
+
+            }
+
+            const serviceAnchorLinks =
+                document.querySelectorAll(
+                    '.service-nav a[href^="#"], ' +
+                    '.services-hero a[href^="#"]'
+                );
+
+            serviceAnchorLinks.forEach(link => {
+
+                link.addEventListener("click", event => {
+
+                    /* Preserve modified link clicks */
+
+                    if (
+                        event.ctrlKey ||
+                        event.metaKey ||
+                        event.shiftKey ||
+                        event.altKey ||
+                        event.button !== 0
+                    ) {
+                        return;
+                    }
+
+                    const hash =
+                        link.getAttribute("href");
+
+                    const target =
+                        document.getElementById(
+                            hash.slice(1)
+                        );
+
+                    if (!target) {
+                        return;
+                    }
+
+                    event.preventDefault();
+
+                    scrollToService(target, hash);
+
+                });
+
+            });
+
+            /* =====================================
+               08. OPTIMIZED SCROLL HANDLER
+            ===================================== */
+
+            function updatePage() {
+
+                ticking = false;
+
+                updateActiveService();
+
+
+            }
+
+            function requestUpdate() {
+
+                if (!ticking) {
+
+                    ticking = true;
+
+                    window.requestAnimationFrame(
+                        updatePage
+                    );
+
+                }
+
+            }
+
+            window.addEventListener(
+                "scroll",
+                requestUpdate, {
+                    passive: true
+                }
+            );
+
+            window.addEventListener(
+                "resize",
+                requestUpdate
+            );
+
+            window.addEventListener(
+                "orientationchange",
+                requestUpdate
+            );
+
+            /* =====================================
+               09. DYNAMIC HEADER OBSERVER
+            ===================================== */
+
+            let resizeObserver = null;
+
+            if ("ResizeObserver" in window) {
+
+                resizeObserver = new ResizeObserver(() => {
+
+                    requestUpdate();
+
+                });
+
+                resizeObserver.observe(serviceNav);
+
+                if (headerContainer) {
+
+                    resizeObserver.observe(
+                        headerContainer
+                    );
+
+                    headerContainer
+                        .querySelectorAll(
+                            "header, .site-header"
+                        )
+                        .forEach(element => {
+
+                            resizeObserver.observe(element);
+
+                        });
+
+                }
+
+            }
+
+            if (
+                headerContainer &&
+                "MutationObserver" in window
+            ) {
+
+                const headerObserver =
+                    new MutationObserver(() => {
+
+                        if (resizeObserver) {
+
+                            headerContainer
+                                .querySelectorAll(
+                                    "header, .site-header"
+                                )
+                                .forEach(element => {
+
+                                    resizeObserver.observe(
+                                        element
+                                    );
+
+                                });
+
+                        }
+
+                        requestUpdate();
+
+                    });
+
+                headerObserver.observe(
+                    headerContainer, {
+                        childList: true,
+                        subtree: true
+                    }
+                );
+
+            }
+
+            /* =====================================
+               10. IMAGE LOAD HANDLING
+            ===================================== */
+
+            const serviceImages =
+                document.querySelectorAll(
+                    ".service-visual img"
+                );
+
+            serviceImages.forEach(image => {
+
+                image.addEventListener(
+                    "load",
+                    requestUpdate, {
+                        once: true
+                    }
+                );
+
+                image.addEventListener(
+                    "error",
+                    requestUpdate, {
+                        once: true
+                    }
+                );
+
+            });
+
+            /* =====================================
+               11. INITIAL HASH NAVIGATION
+            ===================================== */
+
+            window.addEventListener("load", () => {
+
+                updateStickyOffsets();
+
+                const hash =
+                    window.location.hash;
+
+                if (hash) {
+
+                    const target =
+                        document.getElementById(
+                            hash.slice(1)
+                        );
+
+                    if (
+                        target &&
+                        target.classList.contains(
+                            "service-panel"
+                        )
+                    ) {
+
+                        const targetPosition =
+                            target.getBoundingClientRect().top +
+                            window.scrollY -
+                            headerHeight -
+                            navigationHeight -
+                            20;
+
+                        window.scrollTo({
+
+                            top: Math.max(
+                                0,
+                                targetPosition
+                            ),
+
+                            behavior: "auto"
+
+                        });
+
+                    }
+
+                }
+
+                requestUpdate();
+
+            });
+
+            /* Handle browser back and forward */
+
+            window.addEventListener(
+                "popstate",
+                requestUpdate
+            );
+
+            /* =====================================
+               12. INITIALIZE
+            ===================================== */
+
+            updateStickyOffsets();
+
+            requestUpdate();
+
+        })();
+    </script>
+
+</body>
+
+</html>

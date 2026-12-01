@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Contact NEST | Business Enquiries & Career Opportunities</title>
+    <meta name="description" content="Connect with North Eastern Services for Technology for software development, AI data services, telecom implementation, market research, partnerships and career enquiries.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --bg: #f3f6f1;
+            --surface: #fff;
+            --ink: #12302f;
+            --muted: #4b6462;
+            --line: #cddbd2;
+            --accent: #1f7a5a;
+            --accent-ink: #fff;
+            --brass: #d99a2b;
+            --dark: #12302f;
+            --dark-ink: #eaf3ec;
+            --hd: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+            --bd: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+        
+        @media(prefers-color-scheme:dark) {
+             :root:not([data-theme="light"]) {
+                --bg: #0d1f1f;
+                --surface: #143030;
+                --ink: #e6f1e9;
+                --muted: #9bb5ae;
+                --line: #254746;
+                --accent: #4fc49b;
+                --accent-ink: #06201a;
+                --brass: #f0b94a;
+                --dark: #091616;
+                --dark-ink: #e6f1e9
+            }
+        }
+        
+         :root[data-theme="dark"] {
+            --bg: #0d1f1f;
+            --surface: #143030;
+            --ink: #e6f1e9;
+            --muted: #9bb5ae;
+            --line: #254746;
+            --accent: #4fc49b;
+            --accent-ink: #06201a;
+            --brass: #f0b94a;
+            --dark: #091616;
+            --dark-ink: #e6f1e9
+        }
+        
+        *,
+        *::before,
+        *::after {
+            box-sizing: inherit
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+        
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 400 1.0625rem/1.65 var(--bd)
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            background: var(--bg);
+            z-index: 30
+        }
+        
+        .shell {
+            width: min(1120px, 100% - 40px);
+            margin-inline: auto
+        }
+        
+        a {
+            color: inherit
+        }
+        
+         :focus-visible {
+            outline: 3px solid var(--brass);
+            outline-offset: 3px;
+            border-radius: 4px
+        }
+        
+        h1,
+        h2,
+        h3 {
+            font-family: var(--hd);
+            line-height: 1.08;
+            margin: 0 0 .5em;
+            letter-spacing: -.02em
+        }
+        
+        h1 {
+            font-size: clamp(2.4rem, 6vw, 4.6rem);
+            font-weight: 700
+        }
+        
+        h2 {
+            font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+            font-weight: 700
+        }
+        
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 500
+        }
+        
+        p {
+            margin: 0 0 1em;
+            max-width: 62ch
+        }
+        
+        header.top {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 20;
+            background: color-mix(in srgb, var(--bg) 88%, transparent);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line)
+        }
+        
+        header.top .shell {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            gap: 16px
+        }
+        
+        .logo {
+            font: 700 1.3rem var(--hd);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+        
+        .logo i {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: var(--accent);
+            display: grid;
+            place-items: center;
+            color: var(--accent-ink);
+            font: 700 .9rem var(--hd);
+            font-style: normal
+        }
+        
+        nav {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+        
+        nav a {
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: .95rem;
+            color: var(--muted)
+        }
+        
+        nav a:hover,
+        nav a.on {
+            background: var(--surface);
+            color: var(--ink)
+        }
+        
+        #theme {
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--ink);
+            border-radius: 999px;
+            width: 38px;
+            height: 38px;
+            cursor: pointer;
+            font-size: 1rem
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: var(--accent-ink);
+            border: 0;
+            border-radius: 999px;
+            padding: 14px 26px;
+            font: 600 1rem var(--bd);
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px -8px var(--accent)
+        }
+        
+        .btn.ghost {
+            background: transparent;
+            color: var(--ink);
+            border: 1.5px solid var(--ink)
+        }
+        
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(56px, 10vw, 120px) 0 clamp(48px, 7vw, 90px);
+            background: radial-gradient(520px circle at var(--mx, 70%) var(--my, 30%), color-mix(in srgb, var(--accent) 28%, transparent), transparent 60%)
+        }
+        
+        .hero .kick {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 18px
+        }
+        
+        .hero h1 {
+            max-width: 15ch
+        }
+        
+        .hero .copy {
+            max-width: 56ch;
+            color: var(--muted);
+            font-size: 1.2rem
+        }
+        
+        .hero-in {
+            animation: rise .9s cubic-bezier(.2, .8, .2, 1) both
+        }
+        
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(24px)
+            }
+        }
+        
+        section.block {
+            padding: clamp(56px, 8vw, 100px) 0
+        }
+        
+        .paths {
+            display: grid;
+            grid-template-columns: minmax(220px, 320px) 1fr;
+            gap: clamp(20px, 4vw, 56px);
+            margin-top: 32px;
+            align-items: start
+        }
+        
+        .tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+        
+        .tab {
+            text-align: left;
+            border: 1.5px solid var(--line);
+            background: var(--surface);
+            color: var(--ink);
+            border-radius: 14px;
+            padding: 16px 18px;
+            font: 500 1.05rem var(--hd);
+            cursor: pointer;
+            transition: all .2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+        
+        .tab:hover {
+            border-color: var(--accent)
+        }
+        
+        .tab[aria-selected="true"] {
+            background: var(--accent);
+            color: var(--accent-ink);
+            border-color: var(--accent);
+            transform: translateX(8px)
+        }
+        
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: clamp(24px, 4vw, 44px);
+            min-height: 280px;
+            animation: rise .45s both
+        }
+        
+        .panel[hidden] {
+            display: none
+        }
+        
+        .panel h3 {
+            font-size: 1.7rem
+        }
+        
+        .panel .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 22px
+        }
+        
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 6px 0 4px
+        }
+        
+        .chip {
+            font-size: .85rem;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 4px 12px;
+            color: var(--muted)
+        }
+        
+        .formwrap {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: clamp(24px, 5vw, 64px)
+        }
+        
+        .status {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            background: color-mix(in srgb, var(--brass) 16%, var(--surface));
+            border: 1px solid var(--brass);
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: .95rem;
+            margin-top: 20px
+        }
+        
+        form {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: clamp(20px, 4vw, 40px);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px
+        }
+        
+        .f {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-weight: 500;
+            font-size: .95rem
+        }
+        
+        .full {
+            grid-column: 1/-1
+        }
+        
+        input[type=text],
+        input[type=email],
+        input[type=tel],
+        select,
+        textarea {
+            font: inherit;
+            color: var(--ink);
+            background: var(--bg);
+            border: 1.5px solid var(--line);
+            border-radius: 12px;
+            padding: 12px 14px;
+            width: 100%;
+            transition: border-color .2s
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent)
+        }
+        
+        .f.bad input,
+        .f.bad select,
+        .f.bad textarea {
+            border-color: #c4472f
+        }
+        
+        .err {
+            color: #c4472f;
+            font-size: .85rem;
+            font-weight: 400;
+            min-height: 0
+        }
+        
+        .count {
+            font-size: .8rem;
+            color: var(--muted);
+            text-align: right;
+            font-weight: 400
+        }
+        
+        .consent {
+            flex-direction: row;
+            gap: 12px;
+            font-weight: 400;
+            font-size: .9rem;
+            color: var(--muted)
+        }
+        
+        .consent input {
+            margin-top: 4px;
+            accent-color: var(--accent);
+            width: 18px;
+            height: 18px;
+            flex: none
+        }
+        
+        .result {
+            grid-column: 1/-1;
+            border-radius: 14px;
+            padding: 16px;
+            background: var(--bg);
+            border: 1px dashed var(--accent);
+            font-size: .95rem
+        }
+        
+        .result[hidden] {
+            display: none
+        }
+        
+        .result pre {
+            white-space: pre-wrap;
+            font: inherit;
+            margin: 8px 0 12px;
+            color: var(--muted)
+        }
+        
+        .commit {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(24px, 5vw, 64px);
+            align-items: center
+        }
+        
+        .steps {
+            display: grid;
+            gap: 14px
+        }
+        
+        .step {
+            border-left: 3px solid var(--accent);
+            padding: 6px 0 6px 18px;
+            background: none;
+            text-align: left;
+            color: var(--ink);
+            border-top: 0;
+            border-right: 0;
+            border-bottom: 0;
+            font: inherit;
+            cursor: pointer;
+            width: 100%
+        }
+        
+        .step b {
+            font-family: var(--hd);
+            font-size: 1.15rem;
+            display: block
+        }
+        
+        .step span {
+            display: none;
+            color: var(--muted)
+        }
+        
+        .step[aria-expanded="true"] span {
+            display: block;
+            margin-top: 4px
+        }
+        
+        .step[aria-expanded="true"] {
+            border-color: var(--brass)
+        }
+        
+        .dark {
+            background: var(--dark);
+            color: var(--dark-ink);
+            text-align: center;
+            padding: clamp(64px, 10vw, 120px) 0
+        }
+        
+        .dark p {
+            margin-inline: auto;
+            color: color-mix(in srgb, var(--dark-ink) 78%, transparent)
+        }
+        
+        .dark .btn {
+            background: var(--brass);
+            color: #1b1405
+        }
+        
+        footer {
+            padding: 36px 0;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: .92rem
+        }
+        
+        footer .shell {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+        
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+            transform: translate(-50%, 120px);
+            background: var(--ink);
+            color: var(--bg);
+            padding: 12px 20px;
+            border-radius: 999px;
+            transition: transform .3s;
+            z-index: 40;
+            font-size: .95rem
+        }
+        
+        .toast.show {
+            transform: translate(-50%, 0)
+        }
+        
+        @media(max-width:820px) {
+            .paths,
+            .formwrap,
+            .commit {
+                grid-template-columns: 1fr
+            }
+            form {
+                grid-template-columns: 1fr
+            }
+            .tabs {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 6px
+            }
+            .tab {
+                white-space: nowrap
+            }
+            .tab[aria-selected="true"] {
+                transform: none
+            }
+            nav a:not(.keep) {
+                display: none
+            }
+        }
+        
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none!important;
+                transition: none!important;
+                scroll-behavior: auto!important
+            }
+        }
+    </style>
+
+<link rel="stylesheet" href="css/site-chrome.css">
+<script defer src="js/header.js"></script>
+<script defer src="js/footer.js"></script>
+</head>
+
+<body>
+    <div id="site-header"></div>
+<main id="top">
+        <section class="hero" id="hero">
+            <div class="shell hero-in">
+                <p class="kick">Connect with NEST</p>
+                <h1>Great possibilities begin with a conversation.</h1>
+                <div class="copy">
+                    <p>Have a business requirement, technology challenge, research project or career enquiry?</p>
+                    <p>Let’s explore how we can work together.</p>
+                </div>
+                <a class="btn" href="#paths">Start a conversation ↓</a></div>
+        </section>
+
+        <section class="block" id="paths">
+            <div class="shell">
+                <h2>Different requirements. Meaningful connections.</h2>
+                <p style="color:var(--muted)">Choose what brings you here and we’ll point you the right way.</p>
+                <div class="paths">
+                    <div class="tabs" role="tablist" aria-label="Enquiry paths"></div>
+                    <div id="panels"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="block" id="enquiry" style="background:color-mix(in srgb,var(--accent) 7%,var(--bg))">
+            <div class="shell">
+                <h2>Let’s build something meaningful.</h2>
+                <div class="formwrap">
+                    <div>
+                        <p>Every project begins with understanding.</p>
+                        <p>Tell us about your business, objectives and the challenges you want to address. Whether you have a clearly defined requirement or are exploring possibilities, we would like to understand your needs.</p>
+                        <div class="status" id="submission-status" role="status"><span aria-hidden="true">⚠</span><span>Online submissions are currently unavailable. You can still prepare your enquiry here and copy it to send through another channel.</span></div>
+                    </div>
+                    <form id="form" novalidate aria-describedby="submission-status">
+                        <h3 class="full">Enquiry form</h3>
+                        <label class="f">Full name<input type="text" name="name" required autocomplete="name"><span class="err"></span></label>
+                        <label class="f">Company / organization<input type="text" name="org" autocomplete="organization"><span class="err"></span></label>
+                        <label class="f">Email address<input type="email" name="email" required autocomplete="email"><span class="err"></span></label>
+                        <label class="f">Mobile number<input type="tel" name="tel" autocomplete="tel"><span class="err"></span></label>
+                        <label class="f">Enquiry type<select name="type" id="type" required><option value="">Select an option</option><option>Business Enquiry</option><option>Project Requirement</option><option>Partnership</option><option>Career Enquiry</option><option>General Information</option></select><span class="err"></span></label>
+                        <label class="f">Service<select name="service" id="service"><option value="">Select an option</option></select><span class="err"></span></label>
+                        <label class="f full">Tell us about your requirements<textarea name="msg" id="msg" rows="5" maxlength="1000" required></textarea><span class="count" id="count">0 / 1000</span><span class="err"></span></label>
+                        <label class="f full consent"><input type="checkbox" name="consent" required><span>I agree to the processing of the information I provide for the purpose of responding to my enquiry, in accordance with the applicable privacy notice.</span></label>
+                        <button class="btn" type="submit">Prepare my enquiry</button>
+                        <div class="result" id="result" hidden></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="block" id="commitment">
+            <div class="shell commit">
+                <div>
+                    <h2>Understanding comes first.</h2>
+                    <p>We believe that effective solutions begin with clear communication and a shared understanding of requirements.</p>
+                    <p>Our approach is to understand your objectives, explore relevant possibilities and identify a suitable direction aligned with your business needs.</p>
+                </div>
+                <div class="steps" id="steps"></div>
+            </div>
+        </section>
+
+        <section class="dark">
+            <div class="shell">
+                <h2>Technology. Collaboration. Possibility.</h2>
+                <p>North Eastern Services for Technology brings together multidisciplinary capabilities to support businesses through practical solutions, connected infrastructure and meaningful collaboration.</p>
+                <a class="btn" href="services.html">Discover our capabilities →</a></div>
+        </section>
+    </main>
+<div id="site-footer"></div>
+    <div class="toast" id="toast" role="status"></div>
+    <script>
+        const $ = s => document.querySelector(s);
+        const paths = [{
+            t: "Business & project enquiries",
+            type: "Project Requirement",
+            h: "Business & Project Enquiries",
+            p: ["Planning a new website, mobile application, custom software solution, AI data project, telecommunications implementation or research initiative?", "Connect with us to discuss your requirements and explore suitable solutions."],
+            chips: ["Websites", "Mobile apps", "Custom software", "AI data", "Telecom", "Research"],
+            cta: "Discuss a project"
+        }, {
+            t: "Partnerships & collaboration",
+            type: "Partnership",
+            h: "Partnerships & Collaboration",
+            p: ["Interested in exploring business partnerships, professional collaboration or shared opportunities?", "We welcome conversations that bring together complementary capabilities and business objectives."],
+            chips: ["Partnerships", "Collaboration"],
+            cta: "Explore collaboration"
+        }, {
+            t: "Careers & recruitment",
+            type: "Career Enquiry",
+            h: "Careers & Recruitment",
+            p: ["Looking for professional opportunities across our business domains?", "Visit our careers page to explore career areas, published vacancies and available recruitment channels."],
+            chips: ["Career areas", "Vacancies", "Recruitment"],
+            cta: "Explore careers",
+            href: "careers.html"
+        }, {
+            t: "General information",
+            type: "General Information",
+            h: "General Information",
+            p: ["Have a question about North Eastern Services for Technology or our business capabilities?", "Connect with us through our available communication channels."],
+            chips: ["About NEST", "Capabilities"],
+            cta: "Get in touch"
+        }];
+        const services = ["Website Development", "Mobile Application Development", "Custom Software Development", "CASS Solutions", "Payroll Management", "HRMS", "Business Workflow Automation", "AI/ML Data Annotation", "Data Labeling", "Telecom Implementation", "CAPI Research", "CATI Research", "Other"];
+        const tabs = $(".tabs"),
+            panels = $("#panels");
+        paths.forEach((x, i) => {
+                    const b = document.createElement("button");
+                    b.className = "tab";
+                    b.type = "button";
+                    b.role = "tab";
+                    b.id = "t" + i;
+                    b.setAttribute("aria-controls", "p" + i);
+                    b.setAttribute("aria-selected", i == 0);
+                    b.tabIndex = i ? -1 : 0;
+                    b.innerHTML = `<span>${x.t.replace("&","&amp;")}</span><span aria-hidden="true">›</span>`;
+                    tabs.append(b);
+                    const d = document.createElement("div");
+                    d.className = "panel";
+                    d.id = "p" + i;
+                    d.role = "tabpanel";
+                    d.hidden = i != 0;
+                    d.setAttribute("aria-labelledby", "t" + i);
+                    d.innerHTML = `<h3>${x.h.replace("&","&amp;")}</h3>${x.p.map(s=>`<p>${s}</p>`).join("")}<div class="chips">${x.chips.map(c=>`<span class="chip">${c}</span>`).join("")}</div><div class="actions"><a class="btn" href="${x.href||"#enquiry"}" data-type="${x.href?"":x.type}">${x.cta} ↗</a></div>`;panels.append(d);
+ b.onclick=()=>sel(i);
+ b.onkeydown=e=>{if(e.key=="ArrowDown"||e.key=="ArrowRight")sel((i+1)%4,1);if(e.key=="ArrowUp"||e.key=="ArrowLeft")sel((i+3)%4,1)};
+});
+function sel(i,f){[...tabs.children].forEach((b,j)=>{b.setAttribute("aria-selected",i==j);b.tabIndex=i==j?0:-1;panels.children[j].hidden=i!=j});if(f)tabs.children[i].focus()}
+panels.addEventListener("click",e=>{const a=e.target.closest("a[data-type]");if(a&&a.dataset.type){$("#type").value=a.dataset.type;$("#type").dispatchEvent(new Event("change"))}});
+// service options depend on enquiry type
+const sv=$("#service");services.forEach(s=>sv.add(new Option(s)));
+$("#type").onchange=e=>{const v=e.target.value;sv.disabled=v=="Career Enquiry"||v=="Partnership"||v=="General Information";if(sv.disabled)sv.value=""};
+$("#msg").oninput=e=>$("#count").textContent=e.target.value.length+" / 1000";
+// validation
+const rules={name:v=>v.trim()?"":"Enter your full name.",email:v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"":"Enter a valid email address, like name@company.com.",type:v=>v?"":"Select an enquiry type.",msg:v=>v.trim().length>=10?"":"Tell us a little more (at least 10 characters).",consent:(v,el)=>el.checked?"":"Please agree so we can respond to you."};
+const form=$("#form");
+function check(el){const r=rules[el.name];if(!r)return true;const m=r(el.value,el),f=el.closest(".f");f.classList.toggle("bad",!!m);const er=f.querySelector(".err");if(er)er.textContent=m;if(el.name=="consent"&&m)toast(m);return !m}
+form.addEventListener("blur",e=>e.target.name&&check(e.target),true);
+form.addEventListener("input",e=>{if(e.target.closest(".bad"))check(e.target)});
+form.onsubmit=e=>{e.preventDefault();const bad=[...form.elements].filter(el=>el.name&&!check(el));if(bad.length){bad[0].focus();return}
+ const d=Object.fromEntries(new FormData(form));
+ const txt=`Enquiry for NEST\nName: ${d.name}\nOrganization: ${d.org||"-"}\nEmail: ${d.email}\nMobile: ${d.tel||"-"}\nType: ${d.type}\nService: ${d.service||"-"}\n\n${d.msg}`;
+ const r=$("#result");r.hidden=false;r.innerHTML="<b>Your enquiry is ready.</b> Online submissions are currently unavailable, so copy it and send it through another channel.<pre></pre><button type='button' class='btn ghost' id='copy'>Copy enquiry</button>";r.querySelector("pre").textContent=txt;
+ $("#copy").onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Enquiry copied"),()=>toast("Copy failed. Select the text and copy it manually."))};r.scrollIntoView({block:"nearest",behavior:"smooth"})};
+// commitment steps accordion
+[["Listen","We start with your business, your objectives and the challenges you want to address."],["Explore","We look at relevant possibilities together, from a defined requirement to an open question."],["Align","We identify a suitable direction that fits your business needs."]].forEach(([a,b],i)=>{
+ const s=document.createElement("button");s.className="step";s.type="button";s.setAttribute("aria-expanded",i==0);s.innerHTML=`<b>${a}</b><span>${b}</span>`;s.onclick=()=>document.querySelectorAll(".step").forEach(x=>x.setAttribute("aria-expanded",x==s));$("#steps").append(s)});
+// hero glow follows pointer
+const hero=$("#hero");hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();hero.style.setProperty("--mx",(e.clientX-r.left)+"px");hero.style.setProperty("--my",(e.clientY-r.top)+"px")});
+// theme toggle
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600)}
+    </script>
+</body>
+
+</html>

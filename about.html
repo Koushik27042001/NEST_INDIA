@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About NEST | Our Mission, Vision &amp; Values</title>
+    <meta name="description" content="Learn about North Eastern Services for Technology, our multidisciplinary capabilities, mission, vision, core values and approach to business solutions.">
+    <style>
+         :root {
+            --bg: #070b14;
+            --bg2: #0d1424;
+            --ink: #eaf0ff;
+            --mute: #9aa8c7;
+            --line: rgba(160, 185, 255, .18);
+            --a: #38e1ff;
+            --b: #8b6bff;
+            color-scheme: dark
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+        
+        html {
+            scroll-behavior: smooth
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font: 400 17px/1.65 "Segoe UI", system-ui, sans-serif;
+            overflow-x: hidden
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+        
+        :focus-visible {
+            outline: 2px solid var(--a);
+            outline-offset: 3px
+        }
+        
+        .shell {
+            width: min(1160px, 92%);
+            margin: auto
+        }
+        
+        h1,
+        h2,
+        h3 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -.01em
+        }
+        
+        h1 {
+            font-size: clamp(2.6rem, 7vw, 5.4rem)
+        }
+        
+        h2 {
+            font-size: clamp(2rem, 4.4vw, 3.2rem);
+            margin-bottom: 1.2rem
+        }
+        
+        
+        .glow {
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle, rgba(56, 225, 255, .13), transparent 65%);
+            transform: translate(-50%, -50%);
+            left: 50%;
+            top: 50%
+        }
+        
+        .hero {
+            position: relative;
+            min-height: 92vh;
+            display: grid;
+            align-items: center;
+            overflow: hidden;
+            background: #050810
+        }
+        
+        .bg {
+            position: absolute;
+            inset: -8% 0;
+            background-size: cover;
+            background-position: center;
+            will-change: transform
+        }
+        
+        .hero .bg {
+            background-image: linear-gradient(180deg, rgba(7, 11, 20, .55), var(--bg)), url("assets/images/about/about-hero.png")
+        }
+        
+        #net {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%
+        }
+        
+        .hero .shell {
+            position: relative;
+            z-index: 2
+        }
+        
+        .kicker {
+            color: var(--a);
+            letter-spacing: .2em;
+            font-size: .8rem;
+            margin-bottom: 1.2rem
+        }
+        
+        .grad {
+            background: linear-gradient(90deg, var(--a), var(--b));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+        
+        .hero p.lead {
+            max-width: 600px;
+            margin-top: 1.5rem;
+            color: var(--mute);
+            font-size: 1.15rem
+        }
+        
+        .chips {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 2rem
+        }
+        
+        .chips a {
+            padding: 9px 18px;
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            color: var(--mute);
+            font-size: .92rem;
+            transition: .25s
+        }
+        
+        .chips a:hover {
+            color: var(--ink);
+            border-color: var(--a);
+            transform: translateY(-3px)
+        }
+        
+        .section {
+            position: relative;
+            z-index: 1;
+            padding: 110px 0
+        }
+        
+        .alt {
+            background: var(--bg2)
+        }
+        
+        .label {
+            color: var(--a);
+            font-size: .85rem;
+            letter-spacing: .14em;
+            margin-bottom: .8rem
+        }
+        
+        .cols {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 56px;
+            align-items: center
+        }
+        
+        .cols p {
+            color: var(--mute);
+            margin-bottom: 1rem;
+            max-width: 62ch
+        }
+        
+        .cols p:first-of-type {
+            color: var(--ink);
+            font-size: 1.15rem
+        }
+        
+        .frame {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            aspect-ratio: 4/3;
+            background: var(--bg2);
+            transition: transform .15s
+        }
+        
+        .frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+        
+        .link {
+            color: var(--a);
+            display: inline-block;
+            margin-top: .6rem;
+            border-bottom: 1px solid transparent
+        }
+        
+        .link:hover {
+            border-color: var(--a)
+        }
+        
+        .pull {
+            font: italic 1.35rem/1.4 Georgia, serif;
+            border-left: 3px solid var(--a);
+            padding-left: 18px;
+            margin-top: 1.6rem;
+            color: var(--ink)
+        }
+        /* mission / vision switch */
+        
+        .seg {
+            display: inline-flex;
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            padding: 4px;
+            margin: 1.2rem 0 2rem;
+            background: var(--bg2)
+        }
+        
+        .seg button {
+            background: none;
+            border: 0;
+            color: var(--mute);
+            font: inherit;
+            padding: 10px 26px;
+            border-radius: 99px;
+            cursor: pointer;
+            transition: .3s
+        }
+        
+        .seg button[aria-selected=true] {
+            background: linear-gradient(90deg, var(--a), var(--b));
+            color: #021018;
+            font-weight: 600
+        }
+        
+        .mv {
+            display: none;
+            animation: fade .5s
+        }
+        
+        .mv.on {
+            display: grid
+        }
+        
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+        }
+        /* values */
+        
+        .vals {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            margin-top: 2rem
+        }
+        
+        .vlist {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+        
+        .vb {
+            text-align: left;
+            background: none;
+            border: 1px solid var(--line);
+            color: var(--mute);
+            padding: 15px 18px;
+            border-radius: 14px;
+            font: inherit;
+            cursor: pointer;
+            transition: .25s
+        }
+        
+        .vb:hover {
+            color: var(--ink);
+            border-color: var(--a)
+        }
+        
+        .vb[aria-selected=true] {
+            color: var(--ink);
+            border-color: var(--a);
+            background: linear-gradient(90deg, rgba(56, 225, 255, .14), rgba(139, 107, 255, .1));
+            transform: translateX(8px)
+        }
+        
+        .vp {
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 40px;
+            background: rgba(13, 20, 36, .7);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 260px;
+            position: relative;
+            overflow: hidden
+        }
+        
+        .vp h3 {
+            font-size: 2.4rem;
+            margin-bottom: .8rem
+        }
+        
+        .vp p {
+            color: var(--mute);
+            max-width: 52ch;
+            font-size: 1.1rem
+        }
+        
+        .vp .big {
+            position: absolute;
+            right: 20px;
+            bottom: -30px;
+            font: 700 9rem Georgia, serif;
+            color: rgba(56, 225, 255, .07);
+            pointer-events: none
+        }
+        
+        .vp>*:not(.big) {
+            animation: fade .4s
+        }
+        /* strength cards */
+        
+        .grid4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 2rem
+        }
+        
+        .card {
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 26px;
+            background: var(--bg);
+            position: relative;
+            overflow: hidden;
+            transition: .3s;
+            min-height: 250px
+        }
+        
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(260px at var(--x, 50%) var(--y, 0), rgba(56, 225, 255, .18), transparent);
+            opacity: 0;
+            transition: .3s
+        }
+        
+        .card:hover::before {
+            opacity: 1
+        }
+        
+        .card:hover {
+            border-color: var(--a);
+            transform: translateY(-4px)
+        }
+        
+        .card>* {
+            position: relative
+        }
+        
+        .card h3 {
+            font-size: 1.35rem;
+            margin-bottom: .6rem
+        }
+        
+        .card p {
+            color: var(--mute);
+            font-size: .95rem
+        }
+        
+        .sum {
+            margin-top: 2rem;
+            color: var(--mute);
+            max-width: 70ch
+        }
+        /* process stepper */
+        
+        .steps {
+            display: flex;
+            margin: 2.4rem 0 1.6rem;
+            position: relative
+        }
+        
+        .steps::before {
+            content: "";
+            position: absolute;
+            left: 5%;
+            right: 5%;
+            top: 19px;
+            height: 2px;
+            background: var(--line)
+        }
+        
+        .steps i {
+            position: absolute;
+            left: 5%;
+            top: 19px;
+            height: 2px;
+            width: 0;
+            background: linear-gradient(90deg, var(--a), var(--b));
+            transition: width .5s
+        }
+        
+        .st {
+            flex: 1;
+            background: none;
+            border: 0;
+            color: var(--mute);
+            font: inherit;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            position: relative
+        }
+        
+        .st b {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--bg);
+            border: 2px solid var(--line);
+            font-weight: 600;
+            transition: .3s
+        }
+        
+        .st.done b {
+            border-color: var(--a);
+            color: var(--a)
+        }
+        
+        .st[aria-selected=true] {
+            color: var(--ink)
+        }
+        
+        .st[aria-selected=true] b {
+            background: linear-gradient(135deg, var(--a), var(--b));
+            color: #021018;
+            border-color: transparent;
+            transform: scale(1.18)
+        }
+        
+        .sbox {
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 34px;
+            background: var(--bg2);
+            display: flex;
+            justify-content: space-between;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+        
+        .sbox h3 {
+            font-size: 2rem;
+            margin-bottom: .5rem
+        }
+        
+        .sbox p {
+            color: var(--mute);
+            max-width: 56ch
+        }
+        
+        .nav2 {
+            display: flex;
+            gap: 10px
+        }
+        
+        .nav2 button {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: none;
+            color: var(--ink);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: .25s
+        }
+        
+        .nav2 button:hover {
+            border-color: var(--a);
+            color: var(--a)
+        }
+        
+        .clients {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 2rem;
+            list-style: none
+        }
+        
+        .clients li {
+            padding: 16px 26px;
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            transition: .25s
+        }
+        
+        .clients li:hover {
+            border-color: var(--b);
+            background: rgba(139, 107, 255, .12);
+            transform: translateY(-3px)
+        }
+        
+        .cta {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 140px 0
+        }
+        
+        .cta .bg {
+            background-image: linear-gradient(180deg, var(--bg), rgba(7, 11, 20, .5), var(--bg)), url("assets/telecommunication_services/Satellite%20Network%20at%20Sunset.png")
+        }
+        
+        .cta .shell {
+            position: relative;
+            z-index: 2
+        }
+        
+        .cta p {
+            max-width: 620px;
+            margin: 0 auto 1.4rem;
+            color: var(--mute)
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--a), var(--b));
+            color: #021018;
+            font-weight: 600;
+            transition: .25s
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(56, 225, 255, .25)
+        }
+        
+        .rv {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity .8s, transform .8s
+        }
+        
+        .rv.in {
+            opacity: 1;
+            transform: none
+        }
+        
+        @media(max-width:900px) {
+            .cols,
+            .vals {
+                grid-template-columns: 1fr
+            }
+            .grid4 {
+                grid-template-columns: 1fr 1fr
+            }
+            .vlist {
+                flex-direction: row;
+                overflow-x: auto
+            }
+            .vb {
+                white-space: nowrap
+            }
+            .vb[aria-selected=true] {
+                transform: none
+            }
+            .glow {
+                display: none
+            }
+            .st span {
+                font-size: .78rem
+            }
+            .sbox {
+                flex-direction: column;
+                align-items: flex-start
+            }
+        }
+        
+        @media(max-width:560px) {
+            .grid4 {
+                grid-template-columns: 1fr
+            }
+        }
+        
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none!important;
+                transition: none!important
+            }
+            .rv {
+                opacity: 1;
+                transform: none
+            }
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+<link rel="stylesheet" href="css/site-chrome.css">
+<script defer src="js/header.js"></script>
+<script defer src="js/footer.js"></script>
+</head>
+
+<body>
+    
+    <div class="glow" id="glow"></div>
+    <div id="site-header"></div>
+<main>
+        <section class="hero">
+            <div class="bg" data-speed=".25"></div><canvas id="net" aria-hidden="true"></canvas>
+            <div class="shell">
+                <p class="kicker">ABOUT NORTH EASTERN SERVICES FOR TECHNOLOGY</p>
+                <h1>Progress begins <span class="grad">with purpose.</span></h1>
+                <p class="lead">Connecting technology, infrastructure, intelligence and people to create meaningful solutions for an evolving world.</p>
+                <div class="chips"><a href="#mission">Mission &amp; vision</a><a href="#values">Our values</a><a href="#strength">Our strengths</a><a href="#process">How we work</a></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="shell">
+                <p class="label rv">Our identity</p>
+                <h2 class="rv">More than technology. A connected approach.</h2>
+                <div class="cols rv">
+                    <div>
+                        <p>North Eastern Services for Technology (NEST) is a multidisciplinary company focused on delivering practical business solutions across digital technology, artificial intelligence data services, telecommunications and market research.</p>
+                        <p>We understand that modern organizations require more than individual technology services. They need reliable systems, meaningful information, connected infrastructure and capable people who can bring these elements together.</p>
+                        <p>Our capabilities span digital development, business process solutions, intelligent data preparation, network implementation and structured research operations.</p>
+                        <p>By combining technical knowledge with operational understanding, we aim to support businesses in overcoming challenges, improving efficiency and exploring new opportunities.</p>
+                        <p class="pull">At NEST, technology is not simply a service. It is a means of enabling meaningful progress.</p>
+                    </div>
+                    <div class="frame tilt"><img src="assets/web_dev/Modern%20Software%20Development%20Workspace.png" alt="" loading="lazy"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section alt" id="mission">
+            <div class="shell">
+                <p class="label rv">Our mission and vision</p>
+                <h2 class="rv">Where we are going, and how we get there.</h2>
+                <div class="seg rv" role="tablist" aria-label="Mission or vision"><button role="tab" id="mt" aria-selected="true" aria-controls="mp">Mission</button><button role="tab" id="vt" aria-selected="false" aria-controls="vp">Vision</button></div>
+                <div class="cols mv on" id="mp" role="tabpanel" aria-labelledby="mt">
+                    <div>
+                        <h3 style="font-size:2rem;margin-bottom:1rem">Creating solutions that move businesses forward.</h3>
+                        <p>Our mission is to empower organizations through practical technology, reliable infrastructure implementation, structured data services and professional operational support.</p>
+                        <p>We aim to simplify complex business requirements, strengthen operational capabilities and deliver solutions that contribute to long-term value.</p>
+                        <p>Through continuous learning, collaboration and quality-focused execution, we strive to create meaningful outcomes for the organizations and individuals we work with.</p>
+                    </div>
+                    <div class="frame tilt"><img src="assets/web_dev/Connected%20Business%20Dashboard%20Network.png" alt="" loading="lazy"></div>
+                </div>
+                <div class="cols mv" id="vp" role="tabpanel" aria-labelledby="vt">
+                    <div>
+                        <h3 style="font-size:2rem;margin-bottom:1rem">Building a more connected and intelligent future.</h3>
+                        <p>Our vision is to become a trusted multidisciplinary solutions provider, bringing together digital innovation, intelligent data, telecommunications infrastructure and research capabilities.</p>
+                        <p>We aspire to support a future where businesses can adapt confidently to technological change, make informed decisions and unlock new opportunities through connected solutions.</p>
+                    </div>
+                    <div class="frame tilt"><img src="assets/telecommunication_services/Satellite%20Network%20at%20Sunset.png" alt="" loading="lazy"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="values">
+            <div class="shell">
+                <p class="label rv">What we believe in</p>
+                <h2 class="rv">Principles that shape our work.</h2>
+                <div class="vals rv">
+                    <div class="vlist" role="tablist" aria-label="Values" id="vl"></div>
+                    <div class="vp" id="vpan" role="tabpanel" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section alt" id="strength">
+            <div class="shell">
+                <p class="label rv">Our multidisciplinary strength</p>
+                <h2 class="rv">Different capabilities. A shared commitment.</h2>
+                <p class="rv" style="color:var(--mute);max-width:60ch">Our strength lies in bringing together capabilities that address different aspects of modern business requirements.</p>
+                <div class="grid4 rv">
+                    <div class="card">
+                        <h3>Digital Engineering</h3>
+                        <p>Developing websites, mobile applications and customized software solutions that support digital transformation and business operations.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Intelligent Data</h3>
+                        <p>Preparing structured and labeled datasets that support artificial intelligence and machine learning workflows.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Connected Infrastructure</h3>
+                        <p>Supporting telecommunications network planning, deployment, integration and operational readiness.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Research &amp; Insights</h3>
+                        <p>Enabling structured data collection through digital field interviews and telephone-based research methodologies.</p>
+                    </div>
+                </div>
+                <p class="sum rv">Together, these capabilities reflect our belief that progress is driven by the connection between technology, infrastructure, information and people.</p>
+            </div>
+        </section>
+
+        <section class="section" id="process">
+            <div class="shell">
+                <p class="label rv">How we work</p>
+                <h2 class="rv">From understanding to meaningful execution.</h2>
+                <div class="rv">
+                    <div class="steps" role="tablist" aria-label="Process" id="steps"><i id="fill"></i></div>
+                    <div class="sbox">
+                        <div id="sbody" aria-live="polite"></div>
+                        <div class="nav2"><button id="prev" aria-label="Previous step">←</button><button id="next" aria-label="Next step">→</button></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section alt">
+            <div class="shell">
+                <p class="label rv">Our people</p>
+                <h2 class="rv">People make progress possible.</h2>
+                <div class="cols rv">
+                    <div>
+                        <p>Technology creates possibilities. People turn those possibilities into reality.</p>
+                        <p>Our multidisciplinary environment brings together individuals with different skills, experiences and professional interests.</p>
+                        <p>We value curiosity, collaboration, responsibility and a willingness to learn. By encouraging individuals to develop their abilities and contribute their perspectives, we aim to create an environment where professional growth and
+                            meaningful work go hand in hand.</p>
+                        <a class="link" href="careers.html#life">Discover life at NEST</a></div>
+                    <div class="frame tilt"><img src="assets/images/about/about-hero.png" alt="" loading="lazy"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="shell">
+                <p class="label rv">Our relationships</p>
+                <h2 class="rv">Moving forward, together.</h2>
+                <p class="rv" style="color:var(--mute);max-width:60ch">We believe strong business relationships are built on understanding, collaboration and shared objectives. Our clients include:</p>
+                <ul class="clients rv">
+                    <li>Dhruv Research</li>
+                    <li>E-Solution Infotech Private Limited</li>
+                    <li>Marvelacts Private Limited</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="bg" data-speed=".2"></div>
+            <div class="shell">
+                <p class="label rv">Looking ahead</p>
+                <h2 class="rv">The future is what we build together.</h2>
+                <p class="rv">As technology and business environments continue to evolve, we remain focused on exploring possibilities, strengthening capabilities and delivering meaningful solutions.</p>
+                <a class="btn rv" href="services.html">Explore our services</a></div>
+        </section>
+    </main>
+<div id="site-footer"></div>
+    <script>
+        const $ = s => document.querySelector(s),
+            $$ = s => [...document.querySelectorAll(s)];
+        /* parallax and reveal */
+        const bgs = $$(".bg");
+
+        function onS() {
+            
+            bgs.forEach(b => {
+                const r = b.parentElement.getBoundingClientRect();
+                if (r.bottom > 0 && r.top < innerHeight) b.style.transform = `translateY(${-r.top*b.dataset.speed}px)`
+            })
+        }
+        addEventListener("scroll", onS, {
+            passive: true
+        });
+        onS();
+        const io = new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add("in");
+                io.unobserve(e.target)
+            }
+        }), {
+            threshold: .15
+        });
+        $$(".rv").forEach(el => io.observe(el));
+        /* cursor glow, card spotlight, tilt */
+        const gl = $("#glow");
+        addEventListener("pointermove", e => {
+            gl.style.left = e.clientX + "px";
+            gl.style.top = e.clientY + "px"
+        });
+        $$(".card").forEach(c => c.addEventListener("pointermove", e => {
+            const r = c.getBoundingClientRect();
+            c.style.setProperty("--x", e.clientX - r.left + "px");
+            c.style.setProperty("--y", e.clientY - r.top + "px")
+        }));
+        $$(".tilt").forEach(f => {
+            f.addEventListener("pointermove", e => {
+                const r = f.getBoundingClientRect(),
+                    x = (e.clientX - r.left) / r.width - .5,
+                    y = (e.clientY - r.top) / r.height - .5;
+                f.style.transform = `perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`
+            });
+            f.addEventListener("pointerleave", () => f.style.transform = "")
+        });
+        /* mission / vision */
+        [
+            ["mt", "mp"],
+            ["vt", "vp"]
+        ].forEach(([t, p]) => $("#" + t).onclick = () => {
+            [
+                ["mt", "mp"],
+                ["vt", "vp"]
+            ].forEach(([a, b]) => {
+                $("#" + a).setAttribute("aria-selected", a == t);
+                $("#" + b).classList.toggle("on", b == p)
+            })
+        });
+        /* values */
+        const V = [
+            ["Integrity", "We believe in professional conduct, transparency and responsibility throughout our business relationships."],
+            ["Innovation", "We encourage practical thinking, curiosity and continuous improvement to address changing business and technological requirements."],
+            ["Quality", "We focus on consistency, accuracy and attention to detail across our development, implementation and operational services."],
+            ["Collaboration", "We believe meaningful outcomes are achieved through shared understanding, teamwork and effective communication."],
+            ["Adaptability", "We embrace evolving technologies, changing business environments and new opportunities for professional growth."],
+            ["Commitment", "We approach every requirement with responsibility and a focus on delivering meaningful results."]
+        ];
+        const vl = $("#vl"),
+            vpan = $("#vpan");
+        V.forEach((v, i) => vl.insertAdjacentHTML("beforeend", `<button class="vb" role="tab" aria-selected="${i==0}" data-i="${i}">${v[0]}</button>`));
+
+        function val(i) {
+            $$(".vb").forEach((b, j) => b.setAttribute("aria-selected", j == i));
+            vpan.innerHTML = `<span class="big" aria-hidden="true">${V[i][0][0]}</span><h3>${V[i][0]}</h3><p>${V[i][1]}</p>`
+        }
+        vl.addEventListener("click", e => {
+            const b = e.target.closest(".vb");
+            if (b) val(+b.dataset.i)
+        });
+        vl.addEventListener("pointerover", e => {
+            const b = e.target.closest(".vb");
+            if (b && e.pointerType == "mouse") val(+b.dataset.i)
+        });
+        val(0);
+        /* process stepper */
+        const S = [
+            ["Understand", "We begin by understanding the business requirement, operational challenges and expected outcomes."],
+            ["Strategize", "We identify a suitable approach, define the scope and establish an execution strategy aligned with the requirement."],
+            ["Implement", "We bring together relevant technical and operational capabilities to execute the planned solution."],
+            ["Validate", "We review deliverables, evaluate quality and assess alignment with defined requirements."],
+            ["Evolve", "We encourage continuous improvement based on feedback, changing requirements and emerging opportunities."]
+        ];
+        const st = $("#steps");
+        let si = 0;
+        S.forEach((s, i) => st.insertAdjacentHTML("beforeend", `<button class="st" role="tab" data-i="${i}"><b>${i+1}</b><span>${s[0]}</span></button>`));
+
+        function step(i) {
+            si = (i + S.length) % S.length;
+            $$(".st").forEach((b, j) => {
+                b.setAttribute("aria-selected", j == si);
+                b.classList.toggle("done", j < si)
+            });
+            $("#fill").style.width = si / (S.length - 1) * 90 + "%";
+            $("#sbody").innerHTML = `<h3>${S[si][0]}</h3><p>${S[si][1]}</p>`
+        }
+        st.addEventListener("click", e => {
+            const b = e.target.closest(".st");
+            if (b) step(+b.dataset.i)
+        });
+        $("#next").onclick = () => step(si + 1);
+        $("#prev").onclick = () => step(si - 1);
+        step(0);
+        /* hero particle network */
+        const cv = $("#net"),
+            cx = cv.getContext("2d");
+        let W, H, P = [],
+            m = {
+                x: -999,
+                y: -999
+            };
+
+        function size() {
+            W = cv.width = cv.offsetWidth;
+            H = cv.height = cv.offsetHeight;
+            P = Array.from({
+                length: Math.min(80, W / 16 | 0)
+            }, () => ({
+                x: Math.random() * W,
+                y: Math.random() * H,
+                vx: (Math.random() - .5) * .4,
+                vy: (Math.random() - .5) * .4
+            }))
+        }
+        size();
+        addEventListener("resize", size);
+        cv.parentElement.addEventListener("pointermove", e => {
+            const r = cv.getBoundingClientRect();
+            m.x = e.clientX - r.left;
+            m.y = e.clientY - r.top
+        });
+        cv.parentElement.addEventListener("pointerleave", () => m.x = -999);
+        if (!matchMedia("(prefers-reduced-motion:reduce)").matches)(function draw() {
+            cx.clearRect(0, 0, W, H);
+            for (const p of P) {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0 || p.x > W) p.vx *= -1;
+                if (p.y < 0 || p.y > H) p.vy *= -1;
+                const dx = p.x - m.x,
+                    dy = p.y - m.y,
+                    d = Math.hypot(dx, dy);
+                if (d < 140) {
+                    p.x += dx / d * 1.6;
+                    p.y += dy / d * 1.6
+                }
+                cx.fillStyle = "rgba(56,225,255,.8)";
+                cx.beginPath();
+                cx.arc(p.x, p.y, 1.6, 0, 6.3);
+                cx.fill()
+            }
+            for (let i = 0; i < P.length; i++)
+                for (let j = i + 1; j < P.length; j++) {
+                    const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y);
+                    if (d < 120) {
+                        cx.strokeStyle = `rgba(139,107,255,${.35*(1-d/120)})`;
+                        cx.beginPath();
+                        cx.moveTo(P[i].x, P[i].y);
+                        cx.lineTo(P[j].x, P[j].y);
+                        cx.stroke()
+                    }
+                }
+            requestAnimationFrame(draw)
+        })();
+    </script>
+</body>
+
+</html>
