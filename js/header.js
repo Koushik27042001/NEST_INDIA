@@ -35,14 +35,51 @@
   currentLink?.setAttribute('aria-current', 'page');
   menu.classList.toggle('services-current', currentPage === 'services.html');
 
+  let closeTimer;
+  let pinned = false;
+
+  function closeMenu() {
+    clearTimeout(closeTimer);
+    pinned = false;
+    menu.open = false;
+  }
+
+  menu.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse') return;
+    clearTimeout(closeTimer);
+    menu.open = true;
+  });
+
+  menu.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse' || pinned) return;
+    closeTimer = setTimeout(() => {
+      if (!menu.contains(document.activeElement)) closeMenu();
+    }, 200);
+  });
+
+  trigger.addEventListener('click', event => {
+    event.preventDefault();
+    if (pinned || (menu.open && event.detail === 0)) {
+      closeMenu();
+      return;
+    }
+    clearTimeout(closeTimer);
+    pinned = true;
+    menu.open = true;
+  });
+
+  menu.addEventListener('focusout', event => {
+    if (!menu.contains(event.relatedTarget) && !menu.matches(':hover')) closeMenu();
+  });
+
   document.addEventListener('click', event => {
     if (menu.open && (!menu.contains(event.target) || event.target.closest('.services-dropdown a'))) {
-      menu.open = false;
+      closeMenu();
     }
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !menu.open) return;
-    menu.open = false;
+    closeMenu();
     trigger.focus();
   });
 })();
