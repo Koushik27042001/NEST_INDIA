@@ -4,6 +4,18 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        try {
+            const timestamp = Number(sessionStorage.getItem("nest-india-transition"));
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (timestamp > 0 && Date.now() - timestamp < 15000 && !reducedMotion) {
+                document.documentElement.classList.add("ni-arriving");
+                setTimeout(() => document.documentElement.classList.remove("ni-arriving"), 4000);
+            }
+        } catch (error) {}
+    </script>
+    <link rel="stylesheet" href="css/page-transition.css">
+    <script defer src="js/page-transition.js"></script>
     <title>NEST | Technology, Telecom, AI &amp; Business Solutions</title>
     <meta name="description" content="NEST delivers web and mobile development, custom software, AI data annotation, telecom implementation and CAPI/CATI market research solutions.">
     <style>
@@ -521,6 +533,60 @@
                 scroll-behavior: auto
             }
         }
+        .home-trust,
+        .home-process {
+            background: var(--bg2);
+        }
+
+        .home-trust > .shell > p:not(.label),
+        #our-work > .shell > p:not(.label),
+        #testimonials p,
+        .process-grid p {
+            color: var(--mute);
+        }
+
+        .partner-grid,
+        .work-grid,
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .partner-grid {
+            padding: 0;
+            list-style: none;
+        }
+
+        .partner-grid li {
+            padding: 1rem;
+            border: 1px solid var(--line);
+        }
+
+        .partner-logo {
+            display: grid;
+            place-items: center;
+            height: 112px;
+            margin-bottom: 1rem;
+            padding: .85rem;
+            background: #fff;
+        }
+
+        .partner-logo img {
+            display: block;
+            max-width: 100%;
+            max-height: 84px;
+            object-fit: contain;
+        }
+
+        .partner-grid span { display: block; color: var(--mute); }
+        .work-grid article { display: flex; flex-direction: column; gap: .65rem; }
+        .work-grid article .link { align-self: flex-start; margin-top: auto; }
+        .work-grid img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+        .process-grid { padding-left: 1.5rem; }
+        .process-grid li { padding: .75rem; border-top: 1px solid var(--line); }
+        .process-grid li::marker { color: var(--a); font-weight: 700; }
     </style>
 <link rel="stylesheet" href="css/site-chrome.css">
 <script defer src="js/header.js"></script>
@@ -532,7 +598,7 @@
     <div class="glow" id="glow"></div>
     <div id="site-header"></div>
 <main>
-        <section class="hero">
+        <section id="hero" class="hero">
             <div class="bg" data-speed=".25"></div><canvas id="net" aria-hidden="true"></canvas>
             <div class="shell">
                 <p class="kicker">NORTH EASTERN SERVICES FOR TECHNOLOGY</p>
@@ -544,9 +610,22 @@
             </div>
             <span class="scroll" aria-hidden="true"></span></section>
 
-        <section class="section">
+        <section class="section home-trust" id="trusted-clients" aria-labelledby="trusted-heading">
             <div class="shell">
-                <p class="label rv">Who we are</p>
+                <p class="label">Our Trusted Partners</p>
+                <h2 id="trusted-heading">Trusted by Businesses That Think Ahead.</h2>
+                <p>Strong partnerships. Shared ambitions. Meaningful results.</p>
+                <ul class="partner-grid">
+                    <li><div class="partner-logo"><img src="assets/client_logo/dhruv_logo.webp" alt="" loading="lazy"></div><strong>Dhruv Research</strong></li>
+                    <li><div class="partner-logo"><img src="assets/client_logo/ESOLUTION_LOGO-removebg-preview-2.png" alt="" loading="lazy"></div><strong>E-Solution Infotech</strong><span>Private Limited</span></li>
+                    <li><div class="partner-logo"><img src="assets/client_logo/marvelects_logo.png" alt="" loading="lazy"></div><strong>Marvelacts</strong><span>Private Limited</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="about-nest" class="section">
+            <div class="shell">
+                <p class="label rv">About NEST</p>
                 <h2 class="rv">Technology with purpose. Solutions with impact.</h2>
                 <div class="cols rv">
                     <div>
@@ -562,9 +641,9 @@
             </div>
         </section>
 
-        <section class="section" style="background:var(--bg2)">
+        <section id="our-services" class="section" style="background:var(--bg2)">
             <div class="shell">
-                <p class="label rv">Our capabilities</p>
+                <p class="label rv">Our Services</p>
                 <h2 class="rv">Different disciplines. One connected vision.</h2>
                 <p class="rv" style="color:var(--mute);max-width:60ch">We deliver a diverse range of technology and operational services designed to support businesses across industries.</p>
                 <div class="caps rv">
@@ -574,21 +653,37 @@
             </div>
         </section>
 
-        <section class="band">
-            <div class="bg" data-speed=".18"></div>
+        <section class="section" id="our-work">
             <div class="shell">
-                <div class="glass rv">
-                    <p class="label">Technology in motion</p>
-                    <h2>Built for a world that never stands still.</h2>
-                    <p>Businesses are constantly evolving. Technology, infrastructure and information must evolve with them.</p>
-                    <p>At NEST, we bring together technical expertise, operational capabilities and human intelligence to support businesses in navigating change and discovering new possibilities.</p>
-                    <p>We focus on solutions that are practical today and adaptable for tomorrow.</p><a class="link" href="services.html">Discover our capabilities</a></div>
+                <p class="label">Our Work</p>
+                <h2>Featured project concepts</h2>
+                <p>Explore examples of the kinds of projects NEST can support.</p>
+                <div class="work-grid">
+                    <article class="card">
+                        <img src="assets/web_dev/Connected%20Business%20Dashboard%20Network.png" alt="" loading="lazy">
+                        <h3>Business operations dashboard</h3>
+                        <p>Bring operational data, reports and approvals together in one workspace.</p>
+                        <a class="link" href="services.html#software">Explore custom software</a>
+                    </article>
+                    <article class="card">
+                        <img src="assets/web_dev/Machine%20Learning%20Annotation%20Workflow.png" alt="" loading="lazy">
+                        <h3>AI dataset preparation</h3>
+                        <p>Organize, annotate and review training data against project-specific guidelines.</p>
+                        <a class="link" href="services.html#ai">Explore AI data services</a>
+                    </article>
+                    <article class="card">
+                        <img src="assets/telecommunication_services/Golden%20Hour%20Telecom%20Connection.png" alt="" loading="lazy">
+                        <h3>Telecom network rollout</h3>
+                        <p>Plan site surveys, equipment integration, testing and operational handover.</p>
+                        <a class="link" href="services.html#telecom">Explore telecom implementation</a>
+                    </article>
+                </div>
             </div>
         </section>
 
-        <section class="section">
+        <section id="why-nest" class="section">
             <div class="shell">
-                <p class="label rv">The NEST approach</p>
+                <p class="label rv">Why Choose NEST</p>
                 <h2 class="rv">A better way to move forward.</h2>
                 <div class="grid4 rv">
                     <div class="card">
@@ -611,35 +706,28 @@
             </div>
         </section>
 
-        <section class="section" style="background:var(--bg2)">
+        <section class="section home-process" id="development-process">
             <div class="shell">
-                <p class="label rv">Our clients</p>
-                <h2 class="rv">Relationships that drive progress.</h2>
-                <p class="rv" style="color:var(--mute);max-width:60ch">Meaningful business relationships are built through collaboration, understanding and a shared commitment to progress. We value the opportunity to work with organizations across diverse business environments.</p>
-                <ul class="clients rv">
-                    <li>Dhruv Research</li>
-                    <li>E-Solution Infotech Private Limited</li>
-                    <li>Marvelacts Private Limited</li>
-                </ul>
+                <p class="label">Our Development Process</p>
+                <h2>From requirements to delivery.</h2>
+                <ol class="process-grid">
+                    <li><h3>Understand</h3><p>Clarify the business requirements, challenges and expected outcomes.</p></li>
+                    <li><h3>Plan</h3><p>Define the scope and agree on an approach that fits the requirements.</p></li>
+                    <li><h3>Implement</h3><p>Bring the relevant technical and operational teams together to deliver the plan.</p></li>
+                    <li><h3>Validate</h3><p>Review the deliverables for quality and check them against the agreed scope.</p></li>
+                    <li><h3>Improve</h3><p>Use feedback to guide refinements and respond to changing requirements.</p></li>
+                </ol>
             </div>
         </section>
 
-        <section class="section">
+        <section class="section" id="testimonials">
             <div class="shell">
-                <p class="label rv">People &amp; possibilities</p>
-                <h2 class="rv">Your potential. Our shared future.</h2>
-                <div class="cols rv">
-                    <div>
-                        <p>Behind every meaningful solution are people who bring curiosity, expertise and determination to their work.</p>
-                        <p>At NEST, we believe in creating opportunities for individuals to explore their potential, develop practical skills and contribute across diverse professional domains.</p>
-                        <p>Whether your interests lie in technology, artificial intelligence, telecommunications, research or business operations, discover where your next journey could begin.</p>
-                        <a class="link" href="careers.html">Explore careers</a></div>
-                    <div class="frame tilt"><img src="assets/images/careers/careers-hero.png" alt="" loading="lazy"></div>
-                </div>
+                <h2>Client Testimonials</h2>
+                <p>Client testimonials are not yet available.</p>
             </div>
         </section>
 
-        <section class="cta">
+        <section id="contact-cta" class="cta">
             <div class="bg" data-speed=".2"></div>
             <div class="shell">
                 <p class="label rv">Let’s connect</p>
@@ -811,9 +899,9 @@
                 const dx = p.x - m.x,
                     dy = p.y - m.y,
                     d = Math.hypot(dx, dy);
-                if (d < 140) {
-                    p.x += dx / d * 1.6;
-                    p.y += dy / d * 1.6
+                if (d > 0.001 && d < 140) {
+                    p.x += (dx / d) * 1.6;
+                    p.y += (dy / d) * 1.6
                 }
                 cx.fillStyle = "rgba(56,225,255,.8)";
                 cx.beginPath();

@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Enter North Eastern Services for Technology.">
     <title>NEST | North Eastern Services for Technology</title>
+    <link rel="stylesheet" href="css/page-transition.css">
+    <script defer src="js/page-transition.js"></script>
     <style>
          :root {
             --bg: #05080f;
@@ -205,34 +207,39 @@
             pointer-events: none;
             background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 40%), rgba(56, 225, 255, .14), transparent 70%)
         }
-        /* page transition curtain */
-        
-        .entry-curtain {
+        .get-started-btn {
             position: absolute;
-            inset: 0;
-            z-index: 10;
-            background: linear-gradient(120deg, #0b1226, #1a1245);
-            transform: translateY(101%);
-            pointer-events: none;
-            transition: transform .75s cubic-bezier(.7, 0, .2, 1);
-            display: grid;
-            place-items: center
+            z-index: 4;
+            top: calc(18px + env(safe-area-inset-top));
+            right: calc(18px + env(safe-area-inset-right));
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            min-height: 48px;
+            padding: 14px 28px;
+            color: #ffffff;
+            background: rgba(8, 18, 28, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 50px;
+            backdrop-filter: blur(15px);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.35s ease
         }
-        
-        .entry-curtain::after {
-            content: "NEST.";
-            font: 700 clamp(2rem, 6vw, 4rem) Georgia, serif;
-            letter-spacing: .06em;
-            opacity: 0;
-            transition: opacity .4s .35s
+
+        .get-started-btn span {
+            transition: transform 0.35s ease
         }
-        
-        .leaving .entry-curtain {
-            transform: none
+
+        .get-started-btn:hover {
+            background: #ffffff;
+            color: #07111c;
+            border-color: #ffffff;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.15)
         }
-        
-        .leaving .entry-curtain::after {
-            opacity: 1
+
+        .get-started-btn:hover span {
+            transform: translateX(5px)
         }
         
         @media(max-width:760px) {
@@ -293,8 +300,10 @@
         </div>
 
         <div class="hint" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-        <a class="entry-link" id="go" href="home.html">Get started with NEST <span aria-hidden="true">→</span></a>
-        <div class="entry-curtain" aria-hidden="true"></div>
+        <a class="get-started-btn" id="go" href="home.html" data-ni-transition>
+            Get started with NEST
+            <span aria-hidden="true">→</span>
+        </a>
     </main>
 
     <script>
@@ -353,13 +362,6 @@
             });
             go.addEventListener("pointerleave", () => go.style.transform = "");
 
-            /* enter: curtain rises, then go to the home page */
-            go.addEventListener("click", e => {
-                if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-                e.preventDefault();
-                document.body.classList.add("leaving");
-                setTimeout(() => location.href = go.href, reduce ? 0 : 900);
-            });
             addEventListener("keydown", e => {
                 if (e.key === "Enter" && document.activeElement === document.body) go.click()
             });
