@@ -2,7 +2,7 @@
   const mount = document.getElementById('site-footer');
   if (!mount) return;
 
-  mount.innerHTML = `<footer class="site-footer"><div class="site-frame site-footer-grid"><div><a href="index.html" class="site-wordmark" aria-label="NEST entry page"><img src="assets/NEST_India_Logo.svg" alt="NEST India" width="1678" height="937"></a><p>North Eastern Services for Technology</p><p>Technology with purpose. Solutions with impact.</p><p>We bring together digital innovation, intelligent data, telecommunications infrastructure and research capabilities to support evolving business requirements.</p></div>
+  mount.innerHTML = `<footer class="site-footer"><div class="site-frame site-footer-grid"><div><a href="index.html" class="site-wordmark" aria-label="NEST entry page"><img src="assets/NEST_India_Logo.svg" alt="NEST India" width="1454" height="465"></a><p>North Eastern Services for Technology</p><p>Technology with purpose. Solutions with impact.</p><p>We bring together digital innovation, intelligent data, telecommunications infrastructure and research capabilities to support evolving business requirements.</p></div>
 <nav aria-label="Explore NEST">
 <h2>Explore NEST</h2><a href="home.html">Home</a><a href="about.html">About Us</a><a href="services.html">Our Services</a><a href="careers.html">Careers</a><a href="contact.html">Contact Us</a></nav>
 <nav aria-label="Our Capabilities">
