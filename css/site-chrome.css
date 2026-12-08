@@ -31,12 +31,12 @@
 
 .site-wordmark img {
   display: block;
-  width: clamp(5.5rem, 9vw, 7rem);
+  width: clamp(11rem, 16vw, 13rem);
   height: auto;
 }
 
 .site-footer .site-wordmark img {
-  width: clamp(8rem, 12vw, 10rem);
+  width: clamp(11rem, 14vw, 13rem);
 }
 
 .site-header nav {
