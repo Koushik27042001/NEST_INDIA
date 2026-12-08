@@ -35,6 +35,10 @@
   height: auto;
 }
 
+.site-footer .site-wordmark img {
+  width: clamp(8rem, 12vw, 10rem);
+}
+
 .site-header nav {
   display: flex;
   flex-wrap: wrap;
