@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="icon" href="assets/favicon.png" type="image/png">
     <title>Contact NEST | Business Enquiries & Career Opportunities</title>
     <meta name="description" content="Connect with North Eastern Services for Technology for software development, AI data services, telecom implementation, market research, partnerships and career enquiries.">
     <meta name="robots" content="index, follow">
@@ -332,6 +333,52 @@
             gap: 8px;
             margin: 6px 0 4px
         }
+
+        .office-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 28px
+        }
+
+        .office-details article,
+        .next-card {
+            padding: clamp(22px, 3vw, 32px);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 18px
+        }
+
+        .office-details h3,
+        .next-card h3 {
+            margin-bottom: 12px
+        }
+
+        .office-details address {
+            color: var(--muted);
+            font-style: normal
+        }
+
+        .next-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 28px
+        }
+
+        .next-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start
+        }
+
+        .next-card p {
+            color: var(--muted)
+        }
+
+        .next-card .btn {
+            margin-top: auto
+        }
         
         .chip {
             font-size: .85rem;
@@ -561,6 +608,10 @@
             .commit {
                 grid-template-columns: 1fr
             }
+            .office-details,
+            .next-grid {
+                grid-template-columns: 1fr
+            }
             form {
                 grid-template-columns: 1fr
             }
@@ -645,6 +696,22 @@
             </div>
         </section>
 
+        <section class="block" id="office">
+            <div class="shell">
+                <h2>Visit our office.</h2>
+                <div class="office-details">
+                    <article>
+                        <h3>Office location</h3>
+                        <address>EN 37, Salt Lake Sector 5, MRAJ Premier Building, 4th Floor, Kolkata - 700091</address>
+                    </article>
+                    <article>
+                        <h3>Opening hours</h3>
+                        <p>9:00 AM to 7:00 PM</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <section class="block" id="commitment">
             <div class="shell commit">
                 <div>
@@ -653,6 +720,36 @@
                     <p>Our approach is to understand your objectives, explore relevant possibilities and identify a suitable direction aligned with your business needs.</p>
                 </div>
                 <div class="steps" id="steps"></div>
+            </div>
+        </section>
+
+        <section class="block" id="more-help" style="background:color-mix(in srgb,var(--accent) 7%,var(--bg))">
+            <div class="shell">
+                <p class="kick">Need something else?</p>
+                <h2>Looking for Something Else?</h2>
+                <p style="color:var(--muted)">To help you receive a faster response, please choose the page that best matches your enquiry.</p>
+                <div class="next-grid">
+                    <article class="next-card">
+                        <h3>Customer or Product Support</h3>
+                        <p>For assistance with an existing product, account, payment, technical issue, or active service.</p>
+                        <a class="btn" href="#enquiry">Contact us</a>
+                    </article>
+                    <article class="next-card">
+                        <h3>Become a Partner</h3>
+                        <p>For referral, business, technology, or strategic partnership opportunities.</p>
+                        <a class="btn" href="#paths">Explore partnerships</a>
+                    </article>
+                    <article class="next-card">
+                        <h3>Explore Business Solutions</h3>
+                        <p>Learn more about NEST India’s software, HRMS, payroll, BPO, AI, telecom and research services.</p>
+                        <a class="btn" href="services.html">Explore our solutions</a>
+                    </article>
+                    <article class="next-card">
+                        <h3>Careers at NEST India</h3>
+                        <p>View current job openings and learn more about working with us.</p>
+                        <a class="btn" href="careers.html">Explore careers</a>
+                    </article>
+                </div>
             </div>
         </section>
 
