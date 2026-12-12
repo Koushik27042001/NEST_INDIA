@@ -33,6 +33,19 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Configure public website
+        env:
+          API_ORIGIN: ${{ vars.API_ORIGIN }}
+          SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+          PORTAL_ORIGIN: ${{ vars.PORTAL_ORIGIN }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const { API_ORIGIN: api, SITE_KEY: siteKey, PORTAL_ORIGIN: portal } = process.env;
+          if (!siteKey || ![api, portal].every(url => url.startsWith('https://') && new URL(url).origin === url)) throw Error('Configure Pages variables');
+          fs.writeFileSync('js/backend-config.js', 'window.NestConfig = ' + JSON.stringify({ api, siteKey }));
+          fs.writeFileSync('staff.html', fs.readFileSync('staff.html','utf8').replaceAll('https://portal.nestindia.net', portal));
+          NODE
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

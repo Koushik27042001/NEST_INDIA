@@ -80,11 +80,11 @@ h2{font-size:clamp(2rem,4.4vw,3.2rem);margin-bottom:1.2rem}
 .sbox h3{font-size:2rem;margin-bottom:.5rem}.sbox p{color:var(--mute);max-width:56ch}
 .nav2{display:flex;gap:10px}.nav2 button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:1.1rem;cursor:pointer;transition:.25s}
 .nav2 button:hover{border-color:var(--a);color:var(--a)}
-/* form (kept unavailable, as in the original) */
+/* Recruitment */
 form{border:1px solid var(--line);border-radius:20px;padding:30px;background:var(--bg2)}
 form h3{font-size:1.6rem;margin-bottom:.4rem}
 #submission-status{color:var(--a);font-size:.92rem;margin-bottom:1.2rem}
-fieldset{border:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;opacity:.55}
+fieldset{border:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 label{display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:var(--mute)}
 .full-field{grid-column:1/-1}.consent{flex-direction:row;gap:10px;align-items:flex-start}
@@ -156,7 +156,7 @@ form button{grid-column:1/-1;justify-self:start}
 
 <section class="section" id="openings"><div class="shell"><p class="label rv">Current openings</p><h2 class="rv">Your next opportunity could begin here.</h2>
 <p class="intro rv" style="margin-bottom:2rem">Discover available career opportunities across our business domains.</p>
-<div class="open rv"><div><p><span class="pulse" aria-hidden="true"></span>We do not have any published vacancies at the moment.</p><p>However, we welcome expressions of interest from individuals who would like to explore future opportunities with NEST.</p></div><a class="btn main" href="#application">Express your interest</a></div></div></section>
+<div data-feed="vacancies" hidden></div><div class="open rv"><div><p><span class="pulse" aria-hidden="true"></span>We do not have any published vacancies at the moment.</p><p>However, we welcome expressions of interest from individuals who would like to explore future opportunities with NEST.</p></div><a class="btn main" href="#application">Express your interest</a></div></div></section>
 
 <section class="section alt"><div class="shell"><p class="label rv">Our hiring journey</p><h2 class="rv">From possibility to opportunity.</h2>
 <div class="rv"><div class="steps" role="tablist" aria-label="Hiring journey" id="steps"><i id="fill"></i></div>
@@ -168,16 +168,16 @@ form button{grid-column:1/-1;justify-self:start}
 <p>Your next opportunity may not always be listed today.</p>
 <p>If you are passionate about technology, telecommunications, artificial intelligence data services, research or business operations, we would like to learn more about your professional interests.</p>
 <p>Share your profile and tell us where you would like to contribute.</p></div>
-<form aria-describedby="submission-status"><h3>Application Form</h3><p id="submission-status">Online submissions are currently unavailable.</p>
-<fieldset disabled><legend>Application Form fields</legend>
-<label>Full Name<input type="text"></label><label>Email Address<input type="email"></label>
-<label>Mobile Number<input type="tel"></label>
-<label>Preferred Career Domain<select id="fdom"><option value="">Select an option</option></select></label>
-<label>Highest Qualification<input type="text"></label><label>Experience Level<input type="text"></label>
-<label>Current Location<input type="text"></label><label>Upload Resume<input type="file"></label>
-<label class="full-field">Tell Us About Yourself<textarea rows="4"></textarea></label>
-<label class="full-field consent"><input type="checkbox"><span>I agree to the processing of the information I provide for recruitment-related communication and evaluation, in accordance with the applicable privacy notice.</span></label>
-<button class="btn main" type="submit">Submit your interest</button></fieldset></form></div></div></section>
+<form aria-describedby="submission-status"><h3>Application Form</h3><p id="submission-status" role="status"></p>
+<fieldset disabled><legend>Application Form fields</legend><label>Submission type<select name="mode"><option value="applications">Career application</option><option value="interviews">Interview registration</option></select></label><label>Vacancy<select name="vacancy"><option value="">General interest</option></select></label><label>Interview availability<input name="availability" maxlength="120" required disabled></label>
+<label>Full Name<input name="name" required type="text"></label><label>Email Address<input name="email" required type="email"></label>
+<label>Mobile Number<input name="phone" type="tel"></label>
+<label>Preferred Career Domain<select name="domain" required id="fdom"><option value="">Select an option</option></select></label>
+<label>Highest Qualification<input name="qualification" type="text"></label><label>Experience Level<input name="experience" type="text"></label>
+<label>Current Location<input name="location" type="text"></label><label>Resume (PDF up to 2 MB)<input name="resume" accept="application/pdf" type="file"></label>
+<label class="full-field">Tell Us About Yourself<textarea name="message" rows="4"></textarea></label>
+<label class="full-field consent"><input name="consent" required type="checkbox"><span>I agree to the processing of the information I provide for recruitment-related communication and evaluation, in accordance with the applicable privacy notice.</span></label>
+<button class="btn main" type="submit">Submit</button></fieldset></form></div></div></section>
 
 <section class="cta"><div class="bg" data-speed=".2"></div><div class="shell"><p class="label rv">Build your future</p><h2 class="rv">The future is built by people.</h2>
 <div class="ask rv"><span>Bring your curiosity.</span><span>Bring your skills.</span><span>Bring your ambition.</span></div>
@@ -242,4 +242,4 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(function draw(){cx.cl
  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<120){cx.strokeStyle=`rgba(139,107,255,${.35*(1-d/120)})`;cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}
  requestAnimationFrame(draw)})();
 </script>
-</body></html>
+<script defer src="js/backend-config.js"></script><script defer src="js/backend.js"></script></body></html>

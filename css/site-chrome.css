@@ -104,6 +104,7 @@
 .site-footer nav > a { display: block; width: fit-content; margin-block: .5rem; color: inherit; }
 .site-footer nav > a:hover { text-decoration: underline; }
 .site-footer-legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; border-top: 1px solid #ffffff45; }
+.site-footer-legal a { color: inherit; }
 
 @media (max-width: 760px) {
   .site-header .site-frame { align-items: flex-start; flex-direction: column; gap: .15rem; padding-block: .65rem; }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Share private feedback about your experience working with a NEST India team member.">
+    <title>Employee Feedback | NEST India</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/site-chrome.css">
+    <script src="js/backend-config.js"></script>
+    <script defer src="js/backend.js"></script>
+    <script defer src="js/header.js"></script>
+    <script defer src="js/footer.js"></script>
+    <script defer src="js/feedback.js"></script>
+    <style>
+        :root { color-scheme: light; --bg: #f3f6f1; --surface: #fff; --ink: #12302f; --muted: #4b6462; --line: #cddbd2; --accent: #1f7a5a; --accent-ink: #fff; font-family: "Segoe UI", system-ui, sans-serif; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.6; }
+        main { width: min(720px, calc(100% - 2rem)); margin: clamp(2.5rem, 7vw, 5rem) auto; }
+        .eyebrow { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+        h1 { margin: .4rem 0 1rem; font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.05; }
+        .intro { color: var(--muted); max-width: 60ch; }
+        form { margin-top: 2rem; padding: clamp(1.25rem, 4vw, 2.25rem); background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; display: grid; gap: 1rem; }
+        label { display: grid; gap: .4rem; font-weight: 600; }
+        input, select, textarea { width: 100%; padding: .8rem .9rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--bg); color: var(--ink); font: inherit; }
+        textarea { resize: vertical; }
+        .consent { display: flex; align-items: flex-start; gap: .65rem; font-weight: 400; }
+        .consent input { width: auto; margin-top: .35rem; }
+        button { width: fit-content; padding: .8rem 1.2rem; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 700; cursor: pointer; }
+        button:disabled { opacity: .65; cursor: wait; }
+        #feedback-status { min-height: 1.5em; color: var(--muted); }
+        #feedback-status[data-state="error"] { color: #a32323; }
+        #feedback-status[data-state="success"] { color: var(--accent); }
+        .honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+    </style>
+</head>
+<body>
+    <div id="site-header"></div>
+    <main>
+        <p class="eyebrow">Your feedback matters</p>
+        <h1>Review your experience with a NEST team member.</h1>
+        <p class="intro">Share constructive feedback privately. Submitted reviews can be seen only by the employee they concern and NEST administrators.</p>
+        <form id="review-form">
+            <label for="employee">NEST employee
+                <select id="employee" name="employeeId" required>
+                    <option value="">Loading employees…</option>
+                </select>
+            </label>
+            <label for="reviewer-name">Your name
+                <input id="reviewer-name" name="reviewerName" type="text" maxlength="120" autocomplete="name" required>
+            </label>
+            <label for="rating">Rating
+                <select id="rating" name="rating" required>
+                    <option value="">Choose a rating</option>
+                    <option value="5">5 — Excellent</option>
+                    <option value="4">4 — Very good</option>
+                    <option value="3">3 — Good</option>
+                    <option value="2">2 — Needs improvement</option>
+                    <option value="1">1 — Poor</option>
+                </select>
+            </label>
+            <label for="comments">Your review
+                <textarea id="comments" name="comments" rows="6" minlength="10" maxlength="2000" required></textarea>
+            </label>
+            <label class="consent">
+                <input name="consent" type="checkbox" required>
+                <span>I agree that NEST India may process this feedback and share it privately with the employee and authorized administrators as described in the <a href="privacy.html">Privacy Notice</a>.</span>
+            </label>
+            <label class="honeypot" aria-hidden="true">Leave this field empty
+                <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </label>
+            <button type="submit">Submit private review</button>
+            <p id="feedback-status" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+    <div id="site-footer"></div>
+</body>
+</html>

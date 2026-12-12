@@ -506,6 +506,14 @@
             margin: 8px 0 12px;
             color: var(--muted)
         }
+
+        .honeypot {
+            position: absolute;
+            left: -10000px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden
+        }
         
         .commit {
             display: grid;
@@ -677,7 +685,7 @@
                     <div>
                         <p>Every project begins with understanding.</p>
                         <p>Tell us about your business, objectives and the challenges you want to address. Whether you have a clearly defined requirement or are exploring possibilities, we would like to understand your needs.</p>
-                        <div class="status" id="submission-status" role="status"><span aria-hidden="true">ℹ</span><span>Submitting this form opens your email app with your enquiry addressed to business@nestindia.net. The message is sent only after you press Send in your email app.</span></div>
+                        <div class="status" id="submission-status" role="status"><span aria-hidden="true">ℹ</span><span>Enquiries submitted here are securely stored and emailed to business@nestindia.net.</span></div>
                     </div>
                     <form id="form" novalidate aria-describedby="submission-status">
                         <h3 class="full">Enquiry form</h3>
@@ -688,8 +696,9 @@
                         <label class="f">Enquiry type<select name="type" id="type" required><option value="">Select an option</option><option>Business Enquiry</option><option>Project Requirement</option><option>Partnership</option><option>Career Enquiry</option><option>General Information</option></select><span class="err"></span></label>
                         <label class="f">Service<select name="service" id="service"><option value="">Select an option</option></select><span class="err"></span></label>
                         <label class="f full">Tell us about your requirements<textarea name="msg" id="msg" rows="5" maxlength="1000" required></textarea><span class="count" id="count">0 / 1000</span><span class="err"></span></label>
-                        <label class="f full consent"><input type="checkbox" name="consent" required><span>I agree to the processing of the information I provide for the purpose of responding to my enquiry, in accordance with the applicable privacy notice.</span></label>
-                        <button class="btn" type="submit">Continue to email</button>
+                        <label class="f full consent"><input type="checkbox" name="consent" required><span>I agree to the processing of my enquiry details as described in the <a href="privacy.html">Privacy Notice</a>.</span></label>
+                        <label class="honeypot" aria-hidden="true">Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                        <button class="btn" type="submit">Send enquiry</button>
                         <div class="result" id="result" hidden></div>
                     </form>
                 </div>
@@ -762,8 +771,13 @@
     </main>
 <div id="site-footer"></div>
     <div class="toast" id="toast" role="status"></div>
+    <script src="js/backend-config.js"></script>
+    <script src="js/backend.js"></script>
     <script>
         const $ = s => document.querySelector(s);
+        if (!window.NestBackend.isConfigured()) {
+            $("#submission-status").lastElementChild.textContent = "The enquiry system is not configured yet. Please email business@nestindia.net directly for now.";
+        }
         const paths = [{
             t: "Business & project enquiries",
             type: "Project Requirement",
@@ -830,16 +844,20 @@ const form=$("#form");
 function check(el){const r=rules[el.name];if(!r)return true;const m=r(el.value,el),f=el.closest(".f");f.classList.toggle("bad",!!m);const er=f.querySelector(".err");if(er)er.textContent=m;if(el.name=="consent"&&m)toast(m);return !m}
 form.addEventListener("blur",e=>e.target.name&&check(e.target),true);
 form.addEventListener("input",e=>{if(e.target.closest(".bad"))check(e.target)});
-form.onsubmit=e=>{e.preventDefault();const bad=[...form.elements].filter(el=>el.name&&!check(el));if(bad.length){bad[0].focus();return}
+form.onsubmit=async e=>{e.preventDefault();const bad=[...form.elements].filter(el=>el.name&&el.name!=="website"&&!check(el));if(bad.length){bad[0].focus();return}
  const d=Object.fromEntries(new FormData(form));
  const txt=`Enquiry for NEST\nName: ${d.name}\nOrganization: ${d.org||"-"}\nEmail: ${d.email}\nMobile: ${d.tel||"-"}\nType: ${d.type}\nService: ${d.service||"-"}\n\n${d.msg}`;
- const subject=`NEST enquiry: ${d.type}`;
- const mailto=`mailto:business@nestindia.net?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(txt)}`;
- const r=$("#result");r.hidden=false;r.replaceChildren();
- const notice=document.createElement("p");notice.textContent="Your email app will open with this enquiry addressed to business@nestindia.net. It has not been sent until you press Send.";r.append(notice);
- const send=document.createElement("a");send.className="btn";send.href=mailto;send.textContent="Open email to send enquiry";r.append(send);
- const preview=document.createElement("pre");preview.textContent=txt;r.append(preview);
- const copy=document.createElement("button");copy.type="button";copy.className="btn ghost";copy.textContent="Copy enquiry";copy.onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Enquiry copied"),()=>toast("Copy failed. Select the text and copy it manually."))};r.append(copy);
+ const r=$("#result"),button=form.querySelector('button[type="submit"]');
+ function showMailFallback(message){r.hidden=false;r.replaceChildren();const note=document.createElement("p");note.textContent=message;r.append(note);const link=document.createElement("a");link.className="btn";link.href=`mailto:business@nestindia.net?subject=${encodeURIComponent(`NEST enquiry: ${d.type}`)}&body=${encodeURIComponent(txt)}`;link.textContent="Email your enquiry manually";r.append(link)}
+ button.disabled=true;button.textContent="Sending…";
+ try {
+  const result=await window.NestBackend.submitInquiry({name:d.name,organization:d.org,email:d.email,phone:d.tel,inquiryType:d.type,service:d.service,message:d.msg,consent:d.consent==="on",website:d.website});
+  if(result.saved&&result.emailSent){r.hidden=false;r.textContent=result.message;form.reset();$("#count").textContent="0 / 1000"}
+  else if(result.saved){showMailFallback(`${result.message} Your enquiry is saved; use this link to send the email manually.`)}
+  else {showMailFallback("We could not confirm that your enquiry was delivered. You can email it directly instead.")}
+ } catch(error) {
+  showMailFallback(`${error.message} Your enquiry was not confirmed as saved. You can email it directly instead.`);
+ } finally {button.disabled=false;button.textContent="Send enquiry"}
  r.scrollIntoView({block:"nearest",behavior:"smooth"})};
 // commitment steps accordion
 [["Listen","We start with your business, your objectives and the challenges you want to address."],["Explore","We look at relevant possibilities together, from a defined requirement to an open question."],["Align","We identify a suitable direction that fits your business needs."]].forEach(([a,b],i)=>{
