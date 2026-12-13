@@ -31,9 +31,9 @@
   }
   window.NestBackend = {
     isConfigured: () => Boolean(siteKey),
-    getEmployees: () => request("employees"),
+    getReviews: () => request("testimonials"),
     submitInquiry: fields => request("enquiries", fields),
-    submitEmployeeReview: fields => request("reviews", fields),
+    submitReview: fields => request("testimonials", fields),
   };
   init();
 

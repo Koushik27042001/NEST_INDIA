@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Write a review | NEST India</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/site-chrome.css">
+    <script src="js/backend-config.js"></script>
+    <script defer src="js/backend.js"></script>
+    <script defer src="js/header.js"></script>
+    <script defer src="js/footer.js"></script>
+    <script defer src="js/feedback.js"></script>
+    <link rel="stylesheet" href="css/reviews.css">
+</head>
+<body>
+    <div id="site-header"></div>
+    <main class="submission">
+        <header class="intro">
+            <p class="eyebrow">NEST India / Feedback</p>
+            <h1>Write a review</h1>
+            <p>Tell us what went well and where we could improve.</p>
+        </header>
+        <form id="review-form">
+            <section class="review">
+            <label for="reviewer-name">Your public name
+                <input id="reviewer-name" name="reviewerName" type="text" maxlength="120" autocomplete="name" required>
+            </label>
+            <label>Role or job title (optional)
+                <input type="text" name="role" maxlength="80" autocomplete="organization-title" placeholder="For example, Project Coordinator">
+            </label>
+            <fieldset>
+                <legend>Overall rating</legend>
+                <div class="ratings">
+                    <label><input type="radio" name="rating" value="1" required><span>1 &#9733;</span>Poor</label>
+                    <label><input type="radio" name="rating" value="2" required><span>2 &#9733;</span>Fair</label>
+                    <label><input type="radio" name="rating" value="3" required><span>3 &#9733;</span>Good</label>
+                    <label><input type="radio" name="rating" value="4" required><span>4 &#9733;</span>Very good</label>
+                    <label><input type="radio" name="rating" value="5" required><span>5 &#9733;</span>Excellent</label>
+                </div>
+            </fieldset>
+            <label for="comments">Your review
+                <textarea id="comments" name="comments" rows="4" placeholder="Describe a specific interaction or share a suggestion." aria-describedby="limit" minlength="10" maxlength="2000" required></textarea>
+            </label>
+            <small id="limit">Minimum 10 characters <output for="comments">0 / 2000</output></small>
+            <label class="consent">
+                <input name="consent" type="checkbox" required>
+                <span>I agree that NEST India may publish my name, role, rating and review on its website after approval. I have read the <a href="privacy.html">Privacy Notice</a>.</span>
+            </label>
+            <label class="honeypot" aria-hidden="true">Leave this field empty
+                <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </label>
+            <button type="submit" disabled>Submit review</button>
+            <p id="feedback-status" role="status" aria-live="polite"></p>
+            </section>
+        </form>
+    </main>
+    <div id="site-footer"></div>
+</body>
+</html>

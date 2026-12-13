@@ -2,7 +2,6 @@
   const form = document.getElementById("review-form");
   if (!form) return;
 
-  const team = document.getElementById("employee");
   const status = document.getElementById("feedback-status");
   const button = form.querySelector('button[type="submit"]');
 
@@ -17,38 +16,6 @@
     status.dataset.state = state || "";
   }
 
-  async function loadEmployees() {
-    try {
-      const employees = await window.NestBackend.getEmployees();
-      team.replaceChildren();
-      for (const { id, display_name: name } of employees) {
-        const card = document.createElement("label");
-        const avatar = document.createElement("span");
-        avatar.setAttribute("aria-hidden", "true");
-        avatar.textContent = name.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join("").toUpperCase();
-        const radio = document.createElement("input");
-        radio.type = "radio";
-        radio.name = "employeeId";
-        radio.value = id;
-        radio.required = true;
-        card.append(avatar, name, radio);
-        team.append(card);
-      }
-      if (!employees.length) {
-        team.textContent = "No team members are available for review right now.";
-      } else if (!window.NestBackend.isConfigured()) {
-        showStatus("Reviews are temporarily unavailable while the security check is being set up.", "error");
-        button.disabled = true;
-      } else {
-        button.disabled = false;
-      }
-    } catch (error) {
-      team.textContent = "Team members could not be loaded.";
-      showStatus(error.message, "error");
-      button.disabled = true;
-    }
-  }
-
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (button.disabled || !form.reportValidity()) return;
@@ -58,23 +25,24 @@
     button.textContent = "Submitting…";
     showStatus("", "");
     try {
-      const result = await window.NestBackend.submitEmployeeReview({
-        employeeId: data.employeeId,
+      await window.NestBackend.submitReview({
+        role: data.role,
         reviewerName: data.reviewerName,
         rating: Number(data.rating),
         comments: data.comments,
-        consent: data.consent === "on",
+        publishConsent: data.consent === "on",
         website: data.website,
       });
-      showStatus(result.message, "success");
+      showStatus("Thank you! Your review has been submitted for approval.", "success");
       form.reset();
     } catch (error) {
       showStatus(error.message, "error");
     } finally {
       button.disabled = false;
-      button.textContent = "Submit private review";
+      button.textContent = "Submit review";
     }
   });
 
-  loadEmployees();
+  button.disabled = !window.NestBackend.isConfigured();
+  if (button.disabled) showStatus("Reviews are temporarily unavailable.", "error");
 })();
