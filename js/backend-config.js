@@ -1,1 +1,1 @@
-window.NestConfig = { api: "https://api.nestindia.net", siteKey: "" };
+window.NestConfig = { api: "https://nest-employee-tracker.onrender.com", siteKey: "" };

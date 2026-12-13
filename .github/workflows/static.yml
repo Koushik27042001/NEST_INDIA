@@ -35,16 +35,21 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Configure public website
         env:
-          API_ORIGIN: ${{ vars.API_ORIGIN }}
+          API_ORIGIN: ${{ vars.API_ORIGIN || 'https://nest-employee-tracker.onrender.com' }}
           SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
-          PORTAL_ORIGIN: ${{ vars.PORTAL_ORIGIN }}
+          PORTAL_ORIGIN: ${{ vars.PORTAL_ORIGIN || 'https://koushik27042001.github.io/Nest_employee_tracker' }}
         run: |
           node <<'NODE'
           const fs = require('node:fs');
           const { API_ORIGIN: api, SITE_KEY: siteKey, PORTAL_ORIGIN: portal } = process.env;
-          if (!siteKey || ![api, portal].every(url => url.startsWith('https://') && new URL(url).origin === url)) throw Error('Configure Pages variables');
+          if (!siteKey) throw Error('Set TURNSTILE_SITE_KEY in Actions variables');
+          const target = new URL(portal);
+          if (!api.startsWith('https://') || new URL(api).origin !== api ||
+              target.protocol !== 'https:' || target.username || target.password || target.search || target.hash)
+            throw Error('Check API_ORIGIN and PORTAL_ORIGIN');
+          const portalBase = target.href.replace(/\/+$/, '');
           fs.writeFileSync('js/backend-config.js', 'window.NestConfig = ' + JSON.stringify({ api, siteKey }));
-          fs.writeFileSync('staff.html', fs.readFileSync('staff.html','utf8').replaceAll('https://portal.nestindia.net', portal));
+          fs.writeFileSync('staff.html', fs.readFileSync('staff.html','utf8').replaceAll('https://portal.nestindia.net', portalBase));
           NODE
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

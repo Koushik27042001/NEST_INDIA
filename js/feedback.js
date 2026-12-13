@@ -18,7 +18,10 @@
       employees.forEach((employee) => {
         employeeSelect.add(new Option(employee.display_name, employee.id));
       });
-      if (!employees.length) {
+      if (!window.NestBackend.isConfigured()) {
+        showStatus("Reviews are temporarily unavailable while the security check is being set up.", "error");
+        button.disabled = true;
+      } else if (!employees.length) {
         showStatus("There are no employees available for review right now.", "error");
         button.disabled = true;
       }
