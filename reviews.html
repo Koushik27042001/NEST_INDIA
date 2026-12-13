@@ -12,57 +12,41 @@
     <script defer src="js/header.js"></script>
     <script defer src="js/footer.js"></script>
     <script defer src="js/feedback.js"></script>
-    <style>
-        :root { color-scheme: light; --bg: #f3f6f1; --surface: #fff; --ink: #12302f; --muted: #4b6462; --line: #cddbd2; --accent: #1f7a5a; --accent-ink: #fff; font-family: "Segoe UI", system-ui, sans-serif; }
-        * { box-sizing: border-box; }
-        body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.6; }
-        main { width: min(720px, calc(100% - 2rem)); margin: clamp(2.5rem, 7vw, 5rem) auto; }
-        .eyebrow { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
-        h1 { margin: .4rem 0 1rem; font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.05; }
-        .intro { color: var(--muted); max-width: 60ch; }
-        form { margin-top: 2rem; padding: clamp(1.25rem, 4vw, 2.25rem); background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; display: grid; gap: 1rem; }
-        label { display: grid; gap: .4rem; font-weight: 600; }
-        input, select, textarea { width: 100%; padding: .8rem .9rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--bg); color: var(--ink); font: inherit; }
-        textarea { resize: vertical; }
-        .consent { display: flex; align-items: flex-start; gap: .65rem; font-weight: 400; }
-        .consent input { width: auto; margin-top: .35rem; }
-        button { width: fit-content; padding: .8rem 1.2rem; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 700; cursor: pointer; }
-        button:disabled { opacity: .65; cursor: wait; }
-        #feedback-status { min-height: 1.5em; color: var(--muted); }
-        #feedback-status[data-state="error"] { color: #a32323; }
-        #feedback-status[data-state="success"] { color: var(--accent); }
-        .honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
-    </style>
+    <link rel="stylesheet" href="css/reviews.css">
 </head>
 <body>
     <div id="site-header"></div>
     <main>
-        <p class="eyebrow">Your feedback matters</p>
-        <h1>Review your experience with a NEST team member.</h1>
-        <p class="intro">Share constructive feedback privately. Submitted reviews can be seen only by the employee they concern and NEST administrators.</p>
+        <header class="intro">
+            <p class="eyebrow">NEST India / Feedback</p>
+            <h1>Employee reviews</h1>
+            <p>Tell us what went well and where we could improve.</p>
+        </header>
         <form id="review-form">
-            <label for="employee">NEST employee
-                <select id="employee" name="employeeId" required>
-                    <option value="">Loading employees…</option>
-                </select>
-            </label>
+            <section class="team">
+                <h2><span>01</span> Choose a team member</h2>
+                <div id="employee" role="radiogroup" aria-label="Team member">Loading team members...</div>
+                <p class="privacy"><strong>Who can read your review?</strong>Only the employee you select and authorized NEST administrators.</p>
+            </section>
+            <section class="review">
+            <h2><span>02</span> Share your experience</h2>
             <label for="reviewer-name">Your name
                 <input id="reviewer-name" name="reviewerName" type="text" maxlength="120" autocomplete="name" required>
             </label>
-            <label for="rating">Rating
-                <select id="rating" name="rating" required>
-                    <option value="">Choose a rating</option>
-                    <option value="5">5 — Excellent</option>
-                    <option value="4">4 — Very good</option>
-                    <option value="3">3 — Good</option>
-                    <option value="2">2 — Needs improvement</option>
-                    <option value="1">1 — Poor</option>
-                </select>
-            </label>
+            <fieldset>
+                <legend>Overall rating</legend>
+                <div class="ratings">
+                    <label><input type="radio" name="rating" value="1" required><span>1 &#9733;</span>Poor</label>
+                    <label><input type="radio" name="rating" value="2" required><span>2 &#9733;</span>Fair</label>
+                    <label><input type="radio" name="rating" value="3" required><span>3 &#9733;</span>Good</label>
+                    <label><input type="radio" name="rating" value="4" required><span>4 &#9733;</span>Very good</label>
+                    <label><input type="radio" name="rating" value="5" required><span>5 &#9733;</span>Excellent</label>
+                </div>
+            </fieldset>
             <label for="comments">Your review
-                <textarea id="comments" name="comments" rows="6" minlength="10" maxlength="2000" required></textarea>
+                <textarea id="comments" name="comments" rows="4" placeholder="Describe a specific interaction or share a suggestion." aria-describedby="limit" minlength="10" maxlength="2000" required></textarea>
             </label>
+            <small id="limit">Minimum 10 characters <output for="comments">0 / 2000</output></small>
             <label class="consent">
                 <input name="consent" type="checkbox" required>
                 <span>I agree that NEST India may process this feedback and share it privately with the employee and authorized administrators as described in the <a href="privacy.html">Privacy Notice</a>.</span>
@@ -70,8 +54,9 @@
             <label class="honeypot" aria-hidden="true">Leave this field empty
                 <input type="text" name="website" tabindex="-1" autocomplete="off">
             </label>
-            <button type="submit">Submit private review</button>
+            <button type="submit" disabled>Submit private review</button>
             <p id="feedback-status" role="status" aria-live="polite"></p>
+            </section>
         </form>
     </main>
     <div id="site-footer"></div>

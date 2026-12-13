@@ -8,7 +8,7 @@
     form.querySelector('[type="submit"]').before(slot);
     const script = document.createElement("script");
     script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-    script.onload = () => { widget = window.turnstile.render(slot, { sitekey: siteKey }); };
+    script.onload = () => { widget = window.turnstile.render(slot, { sitekey: siteKey, ...(form.id === "review-form" ? { size: "flexible" } : {}) }); };
     document.head.append(script);
   }
   async function request(kind, fields) {
