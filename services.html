@@ -7,9 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="assets/favicon.png" type="image/png">
 
-    <title>IT, BPO, AI &amp; Telecom Services | NEST India</title>
+    <title>Data Entry, BPO, Staffing &amp; Compliance Services | NEST India</title>
 
-    <meta name="description" content="Explore NEST India services including web development, mobile applications, HRMS, payroll, BPO, CAPI, CATI, AI data labeling and telecom implementation.">
+    <meta name="description" content="Explore NEST India’s data entry, OCR, image labelling, web support, staffing and compliance services for businesses, factories, mines and agriculture projects.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://nestindia.net/services.html">
 
@@ -945,7 +945,7 @@
                 <div class="hero-copy">
 
                     <p>
-                        From digital experiences and intelligent data to connected infrastructure and meaningful research, we deliver multidisciplinary services designed around evolving business requirements.
+                        Explore our outsourcing and business support services, from document processing and customer support to staffing, compliance and software development.
                     </p>
 
                     <a href="#web" class="service-button">
@@ -993,6 +993,9 @@
 
                 <a href="#workforce">
                     <span class="nav-number">07</span> Staffing &amp; Payroll
+                </a>
+                <a href="#business-support">
+                    <span class="nav-number">08</span> Outsourcing &amp; Business Support
                 </a>
 
             </div>
@@ -2389,6 +2392,52 @@
             </div>
         </section>
 
+        <section class="service-panel alt-section" id="business-support" aria-labelledby="support-title">
+            <div class="shell">
+                <p class="section-label">08 / Business process outsourcing (BPO)</p>
+                <h2 id="support-title">Outsourcing and business support services</h2>
+                <div class="support-details">
+                    <article id="data-entry">
+                        <h3>Data Entry &amp; Data Management</h3>
+                        <p>We enter data from forms, invoices and registers into spreadsheets or databases, standardise formats and flag duplicate or incomplete records.</p>
+                    </article>
+                    <article id="document-processing">
+                        <h3>PDF to Excel, OCR &amp; Document Processing</h3>
+                        <p>We convert PDF tables and scanned documents into editable Excel files. We use optical character recognition (OCR) to extract text and check the results against the original pages.</p>
+                    </article>
+                    <article id="image-annotation">
+                        <h3>Image Annotation &amp; Data Labelling</h3>
+                        <p>We label objects and regions in images for computer vision projects. Our team follows your annotation guidelines and checks labels for consistency across the dataset.</p>
+                    </article>
+                    <article id="customer-support">
+                        <h3>Customer Support &amp; Web Tech Support</h3>
+                        <p>We respond to customer queries, help users troubleshoot website issues and document unresolved problems for your technical team.</p>
+                    </article>
+                    <article id="staffing-solutions">
+                        <h3>Staffing Solutions &amp; Manpower Management</h3>
+                        <p>We help businesses source candidates, coordinate onboarding and track staff deployment across shifts and locations.</p>
+                    </article>
+                    <article id="hr-compliance">
+                        <h3>HR &amp; Statutory Compliance</h3>
+                        <p>We organise employee files, attendance records and payroll documents, and track deadlines for routine HR and statutory compliance tasks.</p>
+                    </article>
+                    <article id="labour-law">
+                        <h3>Labour Law &amp; Minimum Wage Compliance</h3>
+                        <p>We compare wage sheets and attendance records with the minimum wage rates your team uses and flag discrepancies for review.</p>
+                    </article>
+                    <article id="mining-factory">
+                        <h3>Mining Industry &amp; Factory Compliance Support</h3>
+                        <p>We help mine and factory teams maintain site registers, organise contractor records and prepare documentation for compliance reviews.</p>
+                    </article>
+                    <article id="agriculture-support">
+                        <h3>Agriculture Department-related Support Services</h3>
+                        <p>We help teams working on agriculture department projects digitise field forms, consolidate survey data and prepare reports for submission.</p>
+                    </article>
+                </div>
+                <a class="service-button" href="contact.html#enquiry">Discuss your project <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+
         <!-- ==========================================
              FINAL CALL TO ACTION
         =========================================== -->
@@ -2973,7 +3022,7 @@
 
                     if (
                         target &&
-                        target.matches(".service-panel, .workforce-card")
+                        target.matches(".service-panel, .workforce-card, .support-details article")
                     ) {
 
                         const targetPosition =
@@ -2990,7 +3039,7 @@
                                 targetPosition
                             ),
 
-                            behavior: target.matches(".workforce-card") ? "instant" : "auto"
+                            behavior: target.matches(".service-panel") ? "auto" : "instant"
 
                         });
 
