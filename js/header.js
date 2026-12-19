@@ -5,7 +5,10 @@
   mount.innerHTML = `<header class="site-header">
   <div class="site-frame">
     <a href="index.html" class="site-wordmark" aria-label="NEST entry page"><img src="assets/NEST_India_Logo.svg" alt="NEST India" width="1454" height="465"></a>
-    <nav aria-label="Main navigation">
+    <button type="button" class="site-toggle" aria-expanded="false" aria-controls="site-navigation" aria-label="Main menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-navigation" aria-label="Main navigation">
       <a href="home.html">Home</a>
       <a href="about.html">About</a>
       <details class="services-menu">
@@ -26,12 +29,16 @@
       <a href="careers.html">Careers</a>
       <a href="reviews.html">Reviews</a>
       <a href="contact.html">Contact</a>
-      <a class="site-connect" href="contact.html#enquiry">Let’s Connect</a>
     </nav>
+    <a class="site-connect" href="contact.html#enquiry">Let’s Connect
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+    </a>
   </div>
 </header>`;
 
   const navigation = mount.querySelector('nav');
+  const toggle = mount.querySelector('.site-toggle');
+  const compact = matchMedia('(max-width: 1000px)');
   const menu = navigation.querySelector('.services-menu');
   const trigger = menu.querySelector('summary');
   const currentPage = location.pathname.split('/').pop();
@@ -48,14 +55,25 @@
     menu.open = false;
   }
 
+  function setNavigation(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    if (!open) closeMenu();
+  }
+
+  toggle.addEventListener('click', () => setNavigation(toggle.getAttribute('aria-expanded') !== 'true'));
+  compact.addEventListener('change', () => setNavigation(false));
+  mount.addEventListener('focusout', event => {
+    if (event.relatedTarget && !mount.contains(event.relatedTarget)) setNavigation(false);
+  });
+
   menu.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'mouse') return;
+    if (compact.matches || event.pointerType !== 'mouse') return;
     clearTimeout(closeTimer);
     menu.open = true;
   });
 
   menu.addEventListener('pointerleave', event => {
-    if (event.pointerType !== 'mouse' || pinned) return;
+    if (compact.matches || event.pointerType !== 'mouse' || pinned) return;
     closeTimer = setTimeout(() => {
       if (!menu.contains(document.activeElement)) closeMenu();
     }, 200);
@@ -77,13 +95,19 @@
   });
 
   document.addEventListener('click', event => {
+    if (!mount.contains(event.target) || event.target.closest('#site-header a')) setNavigation(false);
     if (menu.open && (!menu.contains(event.target) || event.target.closest('.services-dropdown a'))) {
       closeMenu();
     }
   });
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !menu.open) return;
-    closeMenu();
-    trigger.focus();
+    if (event.key !== 'Escape') return;
+    if (menu.open) {
+      closeMenu();
+      trigger.focus();
+    } else if (toggle.getAttribute('aria-expanded') === 'true') {
+      setNavigation(false);
+      toggle.focus();
+    }
   });
 })();
