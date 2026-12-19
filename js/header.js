@@ -18,6 +18,9 @@
           <li><a href="services.html#ai">AI/ML Data Services</a></li>
           <li><a href="services.html#telecom">Telecom Implementation</a></li>
           <li><a href="services.html#research">Market Research — CAPI &amp; CATI</a></li>
+          <li><a href="services.html#temp-staffing">Temp Staffing</a></li>
+          <li><a href="services.html#permanent-recruitment">Permanent Recruitment</a></li>
+          <li><a href="services.html#payroll-management">Payroll Management</a></li>
         </ul>
       </details>
       <a href="careers.html">Careers</a>
