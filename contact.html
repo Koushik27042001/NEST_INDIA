@@ -334,6 +334,20 @@
             margin: 6px 0 4px
         }
 
+        .company-contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem 1.5rem;
+            margin-top: 1rem;
+            font-style: normal;
+        }
+
+        .company-contact a {
+            color: var(--ink);
+            text-decoration: underline;
+            text-underline-offset: .25em;
+        }
+
         .office-details {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -663,6 +677,11 @@
                 <div class="copy">
                     <p>Have a business requirement, technology challenge, research project or career enquiry?</p>
                     <p>Let’s explore how we can work together.</p>
+                    <address class="company-contact">
+                        <a href="tel:+919007009361">+91 90070 09361</a>
+                        <a href="tel:+919007009341">+91 90070 09341</a>
+                        <a href="mailto:business@nestindia.net">business@nestindia.net</a>
+                    </address>
                 </div>
                 <a class="btn" href="#paths">Start a conversation ↓</a></div>
         </section>
