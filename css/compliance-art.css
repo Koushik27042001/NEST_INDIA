@@ -1,0 +1,76 @@
+.compliance-art {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    color: inherit;
+}
+.compliance-art button {
+    display: grid;
+    place-items: center;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    cursor: pointer;
+}
+.compliance-art button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+.compliance-art > img, .compliance-art .art-stage {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    position: relative;
+}
+.compliance-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    background: transparent;
+}
+.compliance-art .art-stage img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+.compliance-art .art-stage .is-current { opacity: 1; }
+.art-controls { display: flex; justify-content: center; align-items: center; }
+.art-controls button { width: 40px; height: 44px; }
+.art-controls button::before {
+    content: "";
+    display: block;
+    background: currentColor;
+}
+.art-dot::before {
+    width: 8px;
+    height: 8px;
+    border-radius: 8px;
+    opacity: .45;
+}
+.art-dot:is(:hover, :focus-visible)::before { opacity: 1; }
+.art-dot[aria-pressed="true"]::before {
+    width: 26px;
+    background: var(--art-highlight, #ff9c4a);
+    opacity: 1;
+}
+.art-toggle::before {
+    width: 12px;
+    height: 14px;
+    clip-path: polygon(0 0, 33% 0, 33% 100%, 67% 100%, 67% 0, 100% 0, 100% 100%, 0 100%);
+}
+.art-toggle.is-paused::before { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+@media (prefers-reduced-motion: no-preference) {
+    .compliance-art .art-stage img { transition: opacity .4s ease, transform .4s ease; }
+    .art-dot::before { transition: width .2s ease, opacity .2s ease; }
+    .art-stage:focus-visible .is-current { transform: translateY(-5px); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .art-stage:hover .is-current { transform: translateY(-6px) scale(1.025); }
+}

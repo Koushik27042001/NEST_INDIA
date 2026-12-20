@@ -18,7 +18,7 @@
 }
 .compliance-intro p, .compliance-copy p, .compliance-topic p { line-height: 1.7; }
 .compliance-intro .compliance-tag { color: #ffb37c; font-weight: 700; font-size: 1.12rem; }
-.compliance-banner, .compliance-topic > img {
+.compliance-topic > img {
     display: block;
     width: 100%;
     height: auto;
@@ -47,6 +47,8 @@
 .compliance-actions a:first-child:hover { background: #ffbc85; }
 .compliance-copy { align-items: start; padding-block: 2rem; }
 .compliance-copy p { margin: 0; }
+#compliance .compliance-copy { align-items: center; --art-highlight: #174e85; }
+#compliance .compliance-copy p + p { margin-top: 1rem; }
 .compliance-topic {
     padding-block: clamp(2rem, 5vw, 4rem);
     border-top: 1px solid #d1ccc2;

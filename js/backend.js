@@ -8,7 +8,12 @@
     form.querySelector('[type="submit"]').before(slot);
     const script = document.createElement("script");
     script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-    script.onload = () => { widget = window.turnstile.render(slot, { sitekey: siteKey, ...(form.id === "review-form" ? { size: "flexible" } : {}) }); };
+    script.onload = () => {
+      const options = { sitekey: siteKey };
+      if (form.id === "review-form") options.size = "flexible";
+      if (form.id === "form") options.size = slot.clientWidth < 300 ? "compact" : "flexible";
+      widget = window.turnstile.render(slot, options);
+    };
     document.head.append(script);
   }
   async function request(kind, fields) {

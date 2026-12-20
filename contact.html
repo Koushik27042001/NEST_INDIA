@@ -11,18 +11,20 @@
     <link rel="canonical" href="https://nestindia.net/contact.html">
     <style>
          :root {
-            --bg: #f3f6f1;
+            --bg: #f5f7fa;
             --surface: #fff;
-            --ink: #12302f;
-            --muted: #4b6462;
-            --line: #cddbd2;
-            --accent: #1f7a5a;
+            --ink: #102039;
+            --muted: #465971;
+            --line: #d3dce7;
+            --accent: #174e85;
+            --action-hover: #0d355e;
             --accent-ink: #fff;
             --brass: #d99a2b;
-            --dark: #12302f;
-            --dark-ink: #eaf3ec;
+            --dark: #102039;
+            --dark-ink: #eef5ff;
             --hd: var(--site-font);
             --bd: var(--site-font);
+            --art-blend: multiply;
             --section-space: clamp(3rem, 6vw, 5.5rem);
             --content-gap: clamp(1.25rem, 3vw, 2rem);
             box-sizing: border-box;
@@ -32,30 +34,34 @@
         
         @media(prefers-color-scheme:dark) {
              :root:not([data-theme="light"]) {
-                --bg: #0d1f1f;
-                --surface: #143030;
-                --ink: #e6f1e9;
-                --muted: #9bb5ae;
-                --line: #254746;
-                --accent: #4fc49b;
-                --accent-ink: #06201a;
+                --art-blend: normal;
+                --bg: #0b1421;
+                --surface: #132339;
+                --ink: #eef5ff;
+                --muted: #b7c8dd;
+                --line: #354860;
+                --accent: #91c9ff;
+                --action-hover: #c4e2ff;
+                --accent-ink: #0b1421;
                 --brass: #f0b94a;
-                --dark: #091616;
-                --dark-ink: #e6f1e9
+                --dark: #091524;
+                --dark-ink: #eef5ff
             }
         }
         
          :root[data-theme="dark"] {
-            --bg: #0d1f1f;
-            --surface: #143030;
-            --ink: #e6f1e9;
-            --muted: #9bb5ae;
-            --line: #254746;
-            --accent: #4fc49b;
-            --accent-ink: #06201a;
+            --art-blend: normal;
+            --bg: #0b1421;
+            --surface: #132339;
+            --ink: #eef5ff;
+            --muted: #b7c8dd;
+            --line: #354860;
+            --accent: #91c9ff;
+            --action-hover: #c4e2ff;
+            --accent-ink: #0b1421;
             --brass: #f0b94a;
-            --dark: #091616;
-            --dark-ink: #e6f1e9
+            --dark: #091524;
+            --dark-ink: #eef5ff
         }
         
         *,
@@ -129,112 +135,95 @@
             max-width: 62ch
         }
         
-        header.top {
-            position: sticky;
-            top: env(safe-area-inset-top, 0px);
-            z-index: 20;
-            background: color-mix(in srgb, var(--bg) 88%, transparent);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--line)
-        }
-        
-        header.top .shell {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 64px;
-            gap: 16px
-        }
-        
-        .logo {
-            font: 700 1.3rem var(--hd);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px
-        }
-        
-        .logo i {
-            width: 26px;
-            height: 26px;
-            border-radius: 7px;
-            background: var(--accent);
-            display: grid;
-            place-items: center;
-            color: var(--accent-ink);
-            font: 700 .9rem var(--hd);
-            font-style: normal
-        }
-        
-        nav {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-            flex-wrap: wrap
-        }
-        
-        nav a {
-            text-decoration: none;
-            padding: 8px 12px;
-            border-radius: 999px;
-            font-size: .95rem;
-            color: var(--muted)
-        }
-        
-        nav a:hover,
-        nav a.on {
-            background: var(--surface);
-            color: var(--ink)
-        }
-        
-        #theme {
-            border: 1px solid var(--line);
-            background: var(--surface);
-            color: var(--ink);
-            border-radius: 999px;
-            width: 38px;
-            height: 38px;
-            cursor: pointer;
-            font-size: 1rem
-        }
-        
-        .btn {
+        .btn, .tab {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            justify-content: space-between;
+            gap: 1.15rem;
+            min-height: 50px;
+            padding: .85rem 1.45rem .85rem 1.15rem;
+            border: 1px solid transparent;
+            border-radius: 2px;
+            font: 650 1rem/1.35 var(--bd);
+            text-decoration: none;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color .2s, color .2s, border-color .2s;
+        }
+
+        .btn, .tab[aria-selected="true"] {
             background: var(--accent);
             color: var(--accent-ink);
-            border: 0;
-            border-radius: 999px;
-            padding: 14px 26px;
-            font: 600 1rem var(--bd);
-            text-decoration: none;
-            cursor: pointer;
-            transition: transform .2s, box-shadow .2s
         }
-        
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px -8px var(--accent)
+
+        .btn:is(:hover, :focus-visible), .tab[aria-selected="true"]:is(:hover, :focus-visible) {
+            background: var(--action-hover);
         }
-        
-        .btn.ghost {
-            background: transparent;
-            color: var(--ink);
-            border: 1.5px solid var(--ink)
+
+        .btn:disabled { cursor: wait; opacity: .7; }
+
+        #site-header .site-connect, #site-footer .site-connect { border-radius: 2px; }
+        .site-connect > :is(svg, span) { display: none; }
+
+        .btn::after, .tab::after, .site-connect::after {
+            content: "";
+            flex: 0 0 1.25rem;
+            height: 1.25rem;
+            background: currentColor;
+            clip-path: polygon(0 45%, 80% 45%, 48% 13%, 55% 6%, 100% 50%, 55% 94%, 48% 87%, 80% 55%, 0 55%);
+            transition: transform .22s ease-out;
         }
-        
+
+        :is(.btn, .tab, .site-connect):is(:hover, :focus-visible):not(:disabled)::after {
+            transform: translateX(6px);
+        }
+
+        .hero .btn, .dark .btn {
+            background: #ff9c4a;
+            color: #0c1422;
+        }
+
+        :is(.hero, .dark) .btn:is(:hover, :focus-visible) {
+            background: #ffb878;
+        }
+
         .hero {
             position: relative;
             overflow: hidden;
             padding-block: var(--section-space);
-            background: radial-gradient(520px circle at var(--mx, 70%) var(--my, 30%), color-mix(in srgb, var(--accent) 28%, transparent), transparent 60%)
+            color: #fff;
+            background: radial-gradient(ellipse at var(--mx, 75%) var(--my, 20%), #244c74, transparent 72%), #0c192c;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 44rem;
+            aspect-ratio: 1;
+            left: -18rem;
+            bottom: -35rem;
+            border: 1px solid #ffffff12;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3rem #ffffff05, 0 0 0 6rem #ffffff05, 0 0 0 9rem #ffffff05;
+            pointer-events: none;
         }
         
         .kick {
-            color: var(--accent);
-            font-weight: 600;
-            margin-bottom: 18px
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            color: #ffb576;
+            font-size: .85rem;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .kick::before {
+            content: "";
+            width: 2.5rem;
+            height: 2px;
+            background: currentColor;
         }
         
         .hero h1 {
@@ -244,11 +233,12 @@
         
         .hero .copy {
             max-width: 56ch;
-            color: var(--muted);
+            color: #dce8f8;
             font-size: clamp(1.05rem, 1.6vw, 1.2rem)
         }
         
         .hero-in {
+            position: relative;
             display: grid;
             grid-template-columns: 1.15fr 1fr;
             align-items: center;
@@ -282,35 +272,25 @@
         }
         
         .tab {
-            text-align: left;
-            border: 1.5px solid var(--line);
             background: var(--surface);
+            border-color: var(--line);
             color: var(--ink);
-            border-radius: 14px;
-            padding: 16px 18px;
-            font: 500 1.05rem var(--hd);
-            cursor: pointer;
-            transition: all .2s;
-            display: flex;
-            justify-content: space-between;
-            align-items: center
+            min-height: 64px;
         }
-        
-        .tab:hover {
-            border-color: var(--accent)
-        }
-        
-        .tab[aria-selected="true"] {
-            background: var(--accent);
-            color: var(--accent-ink);
+
+        .tab:is(:hover, :focus-visible) {
             border-color: var(--accent);
-            transform: translateX(8px)
         }
-        
+
+        .tab[aria-selected="false"]:is(:hover, :focus-visible) {
+            color: var(--accent);
+            background: var(--bg);
+        }
+
         .panel {
             background: var(--surface);
             border: 1px solid var(--line);
-            border-radius: 22px;
+            border-radius: 8px;
             padding: clamp(24px, 4vw, 44px);
             min-height: 280px;
             animation: rise .45s both
@@ -339,18 +319,26 @@
         }
 
         .company-contact {
-            display: flex;
-            flex-wrap: wrap;
-            gap: .5rem 1.5rem;
-            margin-block: 1rem var(--content-gap);
+            display: grid;
+            gap: .5rem;
+            margin-block: 1.5rem var(--content-gap);
+            padding-top: 1.25rem;
+            border-top: 1px solid #ffffff38;
             font-style: normal;
         }
 
         .company-contact a {
-            color: var(--ink);
-            text-decoration: underline;
-            text-underline-offset: .25em;
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            width: fit-content;
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
         }
+
+        .company-contact svg { color: #ffb576; flex: none; }
+        .company-contact a:is(:hover, :focus-visible) { color: #ffb576; }
 
         .office-details {
             display: grid;
@@ -364,7 +352,7 @@
             padding: clamp(22px, 3vw, 32px);
             background: var(--surface);
             border: 1px solid var(--line);
-            border-radius: 18px
+            border-radius: 8px
         }
 
         .office-details h3,
@@ -390,6 +378,23 @@
             align-items: flex-start
         }
 
+        .next-card, .panel, form {
+            box-shadow: 0 12px 34px #10203908;
+        }
+
+        .next-card {
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .next-card:is(:hover, :focus-within) {
+            border-color: var(--accent);
+            box-shadow: 0 14px 32px #10203914;
+        }
+
+        .step:is(:hover, :focus-visible) b { color: var(--accent); }
+        .step b::after { content: "+"; float: right; }
+        .step[aria-expanded="true"] b::after { content: "−"; }
+
         .next-card p {
             color: var(--muted)
         }
@@ -401,7 +406,7 @@
         .chip {
             font-size: .85rem;
             border: 1px solid var(--line);
-            border-radius: 999px;
+            border-radius: 3px;
             padding: 4px 12px;
             color: var(--muted)
         }
@@ -416,7 +421,7 @@
         .status:not([hidden]) {
             background: color-mix(in srgb, var(--brass) 16%, var(--surface));
             border: 1px solid var(--brass);
-            border-radius: 14px;
+            border-radius: 8px;
             padding: 14px 16px;
             font-size: .95rem;
             margin-top: 20px
@@ -425,7 +430,7 @@
         form {
             background: var(--surface);
             border: 1px solid var(--line);
-            border-radius: 22px;
+            border-radius: 8px;
             padding: clamp(20px, 4vw, 40px);
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -455,7 +460,7 @@
             color: var(--ink);
             background: var(--bg);
             border: 1.5px solid var(--line);
-            border-radius: 12px;
+            border-radius: 4px;
             padding: 12px 14px;
             width: 100%;
             transition: border-color .2s
@@ -507,7 +512,7 @@
         
         .result {
             grid-column: 1/-1;
-            border-radius: 14px;
+            border-radius: 8px;
             padding: 16px;
             background: var(--bg);
             border: 1px dashed var(--accent);
@@ -533,6 +538,24 @@
             overflow: hidden
         }
         
+        .contact-art {
+            display: block;
+            width: min(100%, 32rem);
+            height: auto;
+            margin-inline: auto;
+            mix-blend-mode: var(--art-blend);
+        }
+        .formwrap .contact-art { margin-top: var(--content-gap); }
+        .commit .steps { margin-top: var(--content-gap); }
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+            .contact-art { transition: transform .3s ease; }
+            .contact-art:hover { transform: translateY(-5px); }
+        }
+        @media (max-width: 960px) {
+            .contact-art { max-width: 22rem; }
+            .formwrap .contact-art { max-width: 16rem; }
+        }
+
         .commit {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -591,10 +614,7 @@
             color: color-mix(in srgb, var(--dark-ink) 78%, transparent)
         }
         
-        .dark .btn {
-            background: var(--brass);
-            color: #1b1405
-        }
+
         
         footer {
             padding: 36px 0;
@@ -632,6 +652,7 @@
         .shell > p:last-child, .office-details p, .formwrap p:last-child, form h3 { margin-bottom: 0; }
         .err:empty { display: none; }
         .f { min-width: 0; }
+        form > div { grid-column: 1 / -1; min-width: 0; }
         form .btn { grid-column: 1 / -1; justify-self: start; }
         .dark p { margin-bottom: var(--content-gap); }
         .company-contact a { overflow-wrap: anywhere; }
@@ -644,7 +665,6 @@
                 gap: var(--content-gap)
             }
             .hero h1 { max-width: 22ch; }
-            .tab[aria-selected="true"] { transform: none; }
         }
         @media(max-width:680px) {
             .office-details,
@@ -652,6 +672,10 @@
                 grid-template-columns: 1fr
             }
             form { grid-template-columns: minmax(0, 1fr); }
+            #site-header .site-connect { font-size: .77rem; padding-inline: .55rem; gap: .3rem; }
+            #site-header .site-connect::after { flex-basis: .9rem; height: .9rem; }
+            .next-card, form { padding: 1rem; }
+            .btn { max-width: 100%; gap: .75rem; padding-inline: .8rem 1.15rem; }
             .panel { min-height: auto; padding: 1.25rem; }
         }
         
@@ -683,11 +707,11 @@
                     <p>Have a business requirement, technology challenge, research project or career enquiry?</p>
                     <p>Let’s explore how we can work together.</p>
                     <address class="company-contact">
-                        <a href="tel:+919007009361">+91 90070 09361</a>
-                        <a href="tel:+919007009341">+91 90070 09341</a>
-                        <a href="mailto:business@nestindia.net">business@nestindia.net</a>
+                        <a href="tel:+919007009361"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H4a2 2 0 0 0-2 2c0 9 8 17 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a15 15 0 0 1-7-7l2-2-2-5Z"/></svg>+91 90070 09361</a>
+                        <a href="tel:+919007009341"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H4a2 2 0 0 0-2 2c0 9 8 17 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a15 15 0 0 1-7-7l2-2-2-5Z"/></svg>+91 90070 09341</a>
+                        <a href="mailto:business@nestindia.net"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 5 10 8 10-8"/></svg>business@nestindia.net</a>
                     </address>
-                    <a class="btn" href="#paths">Start a conversation ↓</a>
+                    <a class="btn" href="#paths">Start a conversation</a>
                 </div>
             </div>
         </section>
@@ -697,7 +721,7 @@
                 <h2>Different requirements. Meaningful connections.</h2>
                 <p style="color:var(--muted)">Choose what brings you here and we’ll point you the right way.</p>
                 <div class="paths">
-                    <div class="tabs" role="tablist" aria-label="Enquiry paths"></div>
+                    <div class="tabs" role="tablist" aria-orientation="vertical" aria-label="Enquiry paths"></div>
                     <div id="panels"></div>
                 </div>
             </div>
@@ -711,6 +735,7 @@
                         <p>Every project begins with understanding.</p>
                         <p>Tell us about your business, objectives and the challenges you want to address. Whether you have a clearly defined requirement or are exploring possibilities, we would like to understand your needs.</p>
                         <p class="status" id="submission-status" role="status" hidden></p>
+                        <img class="contact-art" src="assets/contact/call-centre.webp" width="1080" height="720" loading="lazy" decoding="async" alt="Customer support representative taking a call at her laptop">
                     </div>
                     <form id="form" novalidate aria-describedby="submission-status">
                         <h3 class="full">Enquiry form</h3>
@@ -752,8 +777,9 @@
                     <h2>Understanding comes first.</h2>
                     <p>We believe that effective solutions begin with clear communication and a shared understanding of requirements.</p>
                     <p>Our approach is to understand your objectives, explore relevant possibilities and identify a suitable direction aligned with your business needs.</p>
+                    <div class="steps" id="steps"></div>
                 </div>
-                <div class="steps" id="steps"></div>
+                <img class="contact-art" src="assets/contact/customer-support.webp" width="1080" height="720" loading="lazy" decoding="async" alt="Support specialist discussing compliance requirements with a caller">
             </div>
         </section>
 
@@ -770,7 +796,7 @@
                     <article class="next-card">
                         <h3>Become a Partner</h3>
                         <p>For referral, business, technology, or strategic partnership opportunities.</p>
-                        <a class="btn" href="#paths">Explore partnerships</a>
+                        <a class="btn" href="#paths" id="partnership-link">Explore partnerships</a>
                     </article>
                     <article class="next-card">
                         <h3>Explore Business Solutions</h3>
@@ -790,7 +816,7 @@
             <div class="shell">
                 <h2>Technology. Collaboration. Possibility.</h2>
                 <p>North Eastern Services for Technology brings together multidisciplinary capabilities to support businesses through practical solutions, connected infrastructure and meaningful collaboration.</p>
-                <a class="btn" href="services.html">Discover our capabilities →</a></div>
+                <a class="btn" href="services.html">Discover our capabilities</a></div>
         </section>
     </main>
 <div id="site-footer"></div>
@@ -858,7 +884,7 @@
                     b.setAttribute("aria-controls", "p" + i);
                     b.setAttribute("aria-selected", i == 0);
                     b.tabIndex = i ? -1 : 0;
-                    b.innerHTML = `<span>${x.t.replace("&","&amp;")}</span><span aria-hidden="true">›</span>`;
+                    b.innerHTML = `<span>${x.t.replace("&","&amp;")}</span>`;
                     tabs.append(b);
                     const d = document.createElement("div");
                     d.className = "panel";
@@ -866,10 +892,11 @@
                     d.role = "tabpanel";
                     d.hidden = i != 0;
                     d.setAttribute("aria-labelledby", "t" + i);
-                    d.innerHTML = `<h3>${x.h.replace("&","&amp;")}</h3>${x.p.map(s=>`<p>${s}</p>`).join("")}<div class="chips">${x.chips.map(c=>`<span class="chip">${c}</span>`).join("")}</div><div class="actions"><a class="btn" href="${x.href||"#enquiry"}" data-type="${x.href?"":x.type}">${x.cta} ↗</a></div>`;panels.append(d);
+                    d.innerHTML = `<h3>${x.h.replace("&","&amp;")}</h3>${x.p.map(s=>`<p>${s}</p>`).join("")}<div class="chips">${x.chips.map(c=>`<span class="chip">${c}</span>`).join("")}</div><div class="actions"><a class="btn" href="${x.href||"#enquiry"}" data-type="${x.href?"":x.type}">${x.cta}</a></div>`;panels.append(d);
  b.onclick=()=>sel(i);
- b.onkeydown=e=>{if(e.key=="ArrowDown"||e.key=="ArrowRight")sel((i+1)%4,1);if(e.key=="ArrowUp"||e.key=="ArrowLeft")sel((i+3)%4,1)};
+ b.onkeydown=e=>{if(e.key.startsWith("Arrow"))e.preventDefault();if(e.key=="ArrowDown"||e.key=="ArrowRight")sel((i+1)%4,1);if(e.key=="ArrowUp"||e.key=="ArrowLeft")sel((i+3)%4,1)};
 });
+$("#partnership-link").onclick=()=>sel(1,true);
 function sel(i,f){[...tabs.children].forEach((b,j)=>{b.setAttribute("aria-selected",i==j);b.tabIndex=i==j?0:-1;panels.children[j].hidden=i!=j});if(f)tabs.children[i].focus()}
 panels.addEventListener("click",e=>{const a=e.target.closest("a[data-type]");if(a&&a.dataset.type){$("#type").value=a.dataset.type;$("#type").dispatchEvent(new Event("change"))}});
 // service options depend on enquiry type
