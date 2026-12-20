@@ -5,8 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="assets/favicon.png" type="image/png">
-    <title>About NEST India | Technology &amp; Business Solutions</title>
-    <meta name="description" content="Learn about NEST India, our multidisciplinary technology and business capabilities, and our approach to software, AI, telecom and research solutions.">
+    <title>Our Core Values &amp; Corporate Culture – NEST India</title>
+    <meta name="description" content="Discover NEST India's core values, ethical business practices, innovation, service excellence and commitment to sustainable business growth.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://nestindia.net/about.html">
     <style>
@@ -273,81 +273,72 @@
                 transform: translateY(14px)
             }
         }
-        /* values */
-        
-        .vals {
+        /* Core values */
+        #values {
+            background: #f5f8fc;
+            color: #0b2143;
+            padding-block: clamp(3rem, 6vw, 6rem);
+        }
+        #values .label {
+            color: #115d86;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .values-intro {
             display: grid;
-            grid-template-columns: 300px 1fr;
-            gap: 30px;
-            margin-top: 2rem
+            grid-template-columns: 5fr 6fr;
+            align-items: center;
+            gap: clamp(1.5rem, 4vw, 4rem);
         }
-        
-        .vlist {
-            display: flex;
-            flex-direction: column;
-            gap: 8px
+        .values-intro img {
+            display: block;
+            width: 100%;
+            height: auto;
+            mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 91%, transparent),
+                        linear-gradient(to right, transparent, #000 3%, #000 96%, transparent);
+            mask-composite: intersect;
         }
-        
-        .vb {
-            text-align: left;
-            background: none;
-            border: 1px solid var(--line);
-            color: var(--mute);
-            padding: 15px 18px;
-            border-radius: 14px;
-            font: inherit;
-            cursor: pointer;
-            transition: .25s
+        .values-intro p:not(.label), .principles p {
+            color: #40536c;
+            line-height: 1.7;
         }
-        
-        .vb:hover {
-            color: var(--ink);
-            border-color: var(--a)
+        .values-intro p + p { margin-top: 1rem; }
+        .values-heading {
+            margin-block: clamp(2.5rem, 5vw, 4rem) 1.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid #cbd7e5;
         }
-        
-        .vb[aria-selected=true] {
-            color: var(--ink);
-            border-color: var(--a);
-            background: linear-gradient(90deg, rgba(56, 225, 255, .14), rgba(139, 107, 255, .1));
-            transform: translateX(8px)
+        .values-heading h3 { font-size: clamp(1.55rem, 3vw, 2.2rem); }
+        .principles {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 2.25rem clamp(1.5rem, 3vw, 3rem);
         }
-        
-        .vp {
-            border: 1px solid var(--line);
-            border-radius: 20px;
-            padding: 40px;
-            background: rgba(13, 20, 36, .7);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            min-height: 260px;
-            position: relative;
-            overflow: hidden
+        .principles img { display: block; margin-bottom: 1rem; }
+        .principles h4 { font-size: 1.45rem; line-height: 1.25; }
+        .principles h4 span {
+            display: block;
+            margin-block: .4rem .65rem;
+            font-size: 1rem;
+            line-height: 1.45;
+            color: #115d86;
         }
-        
-        .vp h3 {
-            font-size: 2.4rem;
-            margin-bottom: .8rem
+        .principles p { font-size: 1rem; }
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+            .principles img { transition: transform .25s ease; }
+            .principles li:hover img { transform: translateY(-5px) scale(1.05); }
         }
-        
-        .vp p {
-            color: var(--mute);
-            max-width: 52ch;
-            font-size: 1.1rem
+        @media (max-width: 960px) {
+            .values-intro { grid-template-columns: minmax(0, 1fr); }
+            .values-intro img { max-width: 42rem; margin-inline: auto; }
+            .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-        
-        .vp .big {
-            position: absolute;
-            right: 20px;
-            bottom: -30px;
-            font: 700 9rem Georgia, serif;
-            color: rgba(56, 225, 255, .07);
-            pointer-events: none
+        @media (max-width: 600px) {
+            .principles { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+            .principles img { width: 64px; height: 64px; margin-bottom: .75rem; }
         }
-        
-        .vp>*:not(.big) {
-            animation: fade .4s
-        }
+
         /* strength cards */
         
         .grid4 {
@@ -589,22 +580,11 @@
         }
         
         @media(max-width:900px) {
-            .cols,
-            .vals {
+            .cols {
                 grid-template-columns: 1fr
             }
             .grid4 {
                 grid-template-columns: 1fr 1fr
-            }
-            .vlist {
-                flex-direction: row;
-                overflow-x: auto
-            }
-            .vb {
-                white-space: nowrap
-            }
-            .vb[aria-selected=true] {
-                transform: none
             }
             .glow {
                 display: none
@@ -701,14 +681,53 @@
             </div>
         </section>
 
-        <section class="section" id="values">
+        <section class="section" id="values" aria-labelledby="values-title">
             <div class="shell">
-                <p class="label rv">What we believe in</p>
-                <h2 class="rv">Principles that shape our work.</h2>
-                <div class="vals rv">
-                    <div class="vlist" role="tablist" aria-label="Values" id="vl"></div>
-                    <div class="vp" id="vpan" role="tabpanel" aria-live="polite"></div>
+                <div class="values-intro">
+                    <div>
+                        <p class="label">What We Believe In</p>
+                        <h2 id="values-title">Core Values That Drive Business Excellence</h2>
+                        <p>At NEST India, our core values define our culture, guide our decisions and shape the way we deliver business solutions. We believe in building lasting partnerships through ethical business practices, innovative technology, service excellence and professional accountability.</p>
+                        <p>From IT and BPO services to workforce management and regulatory compliance, our principles guide us in delivering reliable, scalable and sustainable solutions that support our clients' evolving business needs.</p>
+                    </div>
+                    <img src="about_assets/nest-india-core-values.webp" alt="NEST India corporate values, integrity, innovation, quality, collaboration, adaptability and commitment" width="1752" height="897" loading="lazy" decoding="async">
                 </div>
+                <div class="values-heading">
+                    <p class="label">Our six core principles</p>
+                    <h3 id="principles-title">Our Core Values &amp; Business Principles</h3>
+                </div>
+                <ul class="principles" aria-labelledby="principles-title">
+                    <li>
+                        <img src="about_assets/integrity.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
+                        <h4>Integrity <span>Building Trust Through Transparency</span></h4>
+                        <p>We uphold ethical business practices, transparency, accountability and professional responsibility in every client relationship.</p>
+                    </li>
+                    <li>
+                        <img src="about_assets/innovation.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
+                        <h4>Innovation <span>Driving Digital Transformation</span></h4>
+                        <p>We embrace emerging technologies, creative thinking and continuous improvement to deliver efficient and future-ready business solutions.</p>
+                    </li>
+                    <li>
+                        <img src="about_assets/quality.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
+                        <h4>Quality <span>Delivering Operational Excellence</span></h4>
+                        <p>We prioritise accuracy, consistency, reliability and high service standards across our technology, outsourcing and compliance solutions.</p>
+                    </li>
+                    <li>
+                        <img src="about_assets/collaboration.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
+                        <h4>Collaboration <span>Growing Together</span></h4>
+                        <p>We foster teamwork, knowledge sharing and strategic partnerships to achieve shared business objectives and sustainable growth.</p>
+                    </li>
+                    <li>
+                        <img src="about_assets/adaptability.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
+                        <h4>Adaptability <span>Evolving With Business Needs</span></h4>
+                        <p>We respond proactively to changing market conditions, regulatory requirements and technological advancements through flexible business solutions.</p>
+                    </li>
+                    <li>
+                        <img src="about_assets/commitment.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
+                        <h4>Commitment <span>Dedicated to Long-Term Success</span></h4>
+                        <p>We remain committed to client satisfaction, responsible business operations and long-term value creation through dependable service delivery.</p>
+                    </li>
+                </ul>
             </div>
         </section>
 
@@ -851,32 +870,6 @@
                 $("#" + b).classList.toggle("on", b == p)
             })
         });
-        /* values */
-        const V = [
-            ["Integrity", "We believe in professional conduct, transparency and responsibility throughout our business relationships."],
-            ["Innovation", "We encourage practical thinking, curiosity and continuous improvement to address changing business and technological requirements."],
-            ["Quality", "We focus on consistency, accuracy and attention to detail across our development, implementation and operational services."],
-            ["Collaboration", "We believe meaningful outcomes are achieved through shared understanding, teamwork and effective communication."],
-            ["Adaptability", "We embrace evolving technologies, changing business environments and new opportunities for professional growth."],
-            ["Commitment", "We approach every requirement with responsibility and a focus on delivering meaningful results."]
-        ];
-        const vl = $("#vl"),
-            vpan = $("#vpan");
-        V.forEach((v, i) => vl.insertAdjacentHTML("beforeend", `<button class="vb" role="tab" aria-selected="${i==0}" data-i="${i}">${v[0]}</button>`));
-
-        function val(i) {
-            $$(".vb").forEach((b, j) => b.setAttribute("aria-selected", j == i));
-            vpan.innerHTML = `<span class="big" aria-hidden="true">${V[i][0][0]}</span><h3>${V[i][0]}</h3><p>${V[i][1]}</p>`
-        }
-        vl.addEventListener("click", e => {
-            const b = e.target.closest(".vb");
-            if (b) val(+b.dataset.i)
-        });
-        vl.addEventListener("pointerover", e => {
-            const b = e.target.closest(".vb");
-            if (b && e.pointerType == "mouse") val(+b.dataset.i)
-        });
-        val(0);
         /* process stepper */
         const S = [
             ["Understand", "We begin by understanding the business requirement, operational challenges and expected outcomes."],
