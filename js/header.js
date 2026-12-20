@@ -25,6 +25,16 @@
           <li><a href="services.html#temp-staffing">Temp Staffing</a></li>
           <li><a href="services.html#permanent-recruitment">Permanent Recruitment</a></li>
           <li><a href="services.html#payroll-management">Payroll Management</a></li>
+          <li>
+            <details class="compliance-menu">
+              <summary>Compliance</summary>
+              <a href="compliance.html">Compliance overview</a>
+              <a href="compliance.html#labour-law">Labour Law &amp; Minimum Wage Compliance</a>
+              <a href="compliance.html#mining-factory">Mining &amp; Factory Compliance</a>
+              <a href="compliance.html#staffing-solutions">Staffing &amp; Manpower Management</a>
+              <a href="compliance.html#hr-compliance">HR &amp; Statutory Compliance</a>
+            </details>
+          </li>
         </ul>
       </details>
       <a href="careers.html">Careers</a>
@@ -45,7 +55,7 @@
   const currentPage = location.pathname.split('/').pop();
   const currentLink = [...navigation.querySelectorAll('a')].find(link => link.getAttribute('href') === currentPage);
   currentLink?.setAttribute('aria-current', 'page');
-  menu.classList.toggle('services-current', currentPage === 'services.html');
+  menu.classList.toggle('services-current', ['services.html', 'compliance.html'].includes(currentPage));
 
   let closeTimer;
   let pinned = false;
@@ -54,6 +64,7 @@
     clearTimeout(closeTimer);
     pinned = false;
     menu.open = false;
+    menu.querySelector('.compliance-menu').open = false;
   }
 
   function setNavigation(open) {

@@ -46,6 +46,7 @@
         <nav aria-label="Our Capabilities">
           <h2>Our Capabilities</h2>
           <a href="services.html#business-support">Outsourcing &amp; Business Support</a>
+          <a href="compliance.html">Compliance</a>
           <a href="services.html#workforce">Staffing &amp; Payroll</a>
           <a href="services.html#web">Web Development</a>
           <a href="services.html#apps">Mobile App Development</a>
