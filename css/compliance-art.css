@@ -60,12 +60,6 @@
     background: var(--art-highlight, #ff9c4a);
     opacity: 1;
 }
-.art-toggle::before {
-    width: 12px;
-    height: 14px;
-    clip-path: polygon(0 0, 33% 0, 33% 100%, 67% 100%, 67% 0, 100% 0, 100% 100%, 0 100%);
-}
-.art-toggle.is-paused::before { clip-path: polygon(0 0, 100% 50%, 0 100%); }
 @media (prefers-reduced-motion: no-preference) {
     .compliance-art .art-stage img { transition: opacity .4s ease, transform .4s ease; }
     .art-dot::before { transition: width .2s ease, opacity .2s ease; }

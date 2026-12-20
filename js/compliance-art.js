@@ -29,11 +29,10 @@
 
   let current = 0;
   let visible = false;
-  let paused = motion.matches;
   let timer;
-  function schedule(force = false) {
+  function schedule() {
     clearInterval(timer);
-    if (visible && !paused && !document.hidden && (force === true || !art.matches(':hover, :focus-within'))) {
+    if (visible && !motion.matches && !document.hidden && !art.matches(':hover, :focus-within')) {
       timer = setInterval(() => show(current + 1), 4500);
     }
   }
@@ -61,17 +60,6 @@
     return dot;
   });
 
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'art-toggle';
-  function setPaused(value) {
-    paused = value;
-    toggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
-    toggle.classList.toggle('is-paused', paused);
-    schedule(!paused);
-  }
-  toggle.addEventListener('click', () => setPaused(!paused));
-  controls.append(toggle);
   art.append(stage, controls);
   stage.addEventListener('click', () => show(current + 1));
   stage.addEventListener('keydown', event => {
@@ -85,11 +73,10 @@
   art.addEventListener('focusin', schedule);
   art.addEventListener('focusout', () => requestAnimationFrame(schedule));
   document.addEventListener('visibilitychange', schedule);
-  motion.addEventListener('change', () => setPaused(motion.matches));
+  motion.addEventListener('change', schedule);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     schedule();
   }).observe(art);
   show(0);
-  setPaused(paused);
 })();
