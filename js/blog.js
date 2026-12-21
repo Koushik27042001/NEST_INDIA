@@ -19,7 +19,7 @@
     image.alt = bpo ? 'BPO services reducing business operational costs' : '';
     const text = element('div');
     const excerpt = fields.body.trim().split(/\r?\n/)[0];
-    const link = element('a', 'Read article →');
+    const link = element('a', 'Read article');
     link.href = bpo ? 'blog/how-bpo-services-reduce-operational-costs/' : 'blog/article/?id=' + encodeURIComponent(_id);
     text.append(element('small', bpo ? 'Business process outsourcing' : 'NEST India'),
       element('h2', fields.title), element('p', excerpt.length > 160 ? excerpt.slice(0,157) + '…' : excerpt), link);
@@ -49,8 +49,9 @@
   if (!slider) return;
   const track = slider.querySelector('.blog-track');
   const nav = slider.querySelector('.listing-pages');
-  const pager = nav && window.listingPages(nav, showPage);
-  const controls = slider.querySelector('.blog-controls');
+  const pager = window.listingPages(nav, showPage);
+  const more = document.querySelector('.more-posts');
+  const list = more.querySelector('.post-list');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 1;
   const visiblePage = () => 1 + (Math.round(track.scrollLeft / track.clientWidth) || 0);
@@ -58,14 +59,10 @@
   function update(page, push = false) {
     current = page;
     const total = track.children.length;
-    if (pager) pager.render(page, total, null, push);
-    if (controls) {
-      controls.hidden = total < 2;
-      const [prev, next] = controls.querySelectorAll('button');
-      prev.disabled = page === 1;
-      next.disabled = page === total;
-      controls.querySelector('span').textContent = page + ' / ' + total;
-    }
+    pager.render(page, total, null, push);
+    nav.hidden = total < 2;
+    more.hidden = total < 2;
+    Array.from(list.children).forEach((link, i) => { link.hidden = i === page - 1; });
   }
 
   function showPage(page, topic, push = false) {
@@ -75,9 +72,6 @@
     update(target, push);
   }
 
-  controls?.querySelectorAll('button').forEach((button, i) => {
-    button.addEventListener('click', () => showPage(current + (i ? 1 : -1), null, true));
-  });
   track.addEventListener('keydown', event => {
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
@@ -97,7 +91,17 @@
   }).catch(() => {
     // Keep the local blog article available when the public feed is offline.
   }).finally(() => {
-    slider.hidden = !track.children.length;
-    if (!slider.hidden) showPage(pager?.read().page || 1);
+    for (const slide of track.children) {
+      const link = element('a');
+      link.href = slide.querySelector('a').href;
+      const thumbnail = slide.querySelector('img').cloneNode();
+      thumbnail.alt = '';
+      thumbnail.loading = 'lazy';
+      const text = element('div');
+      text.append(slide.querySelector('small').cloneNode(true), element('h3', slide.querySelector('h2').textContent));
+      link.append(thumbnail, text);
+      list.append(link);
+    }
+    showPage(pager.read().page);
   });
 })();

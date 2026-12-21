@@ -24,11 +24,14 @@
 </head>
 <body>
     <div id="site-header"></div>
-    <main class="insights">
+    <main class="insights blog-index">
         <div class="insights-heading">
             <div class="shell">
-                <p>NEST India / Insights</p>
-                <h1>Blog</h1>
+                <div>
+                    <p>NEST India / Insights</p>
+                    <h1>Blog</h1>
+                </div>
+                <div class="blog-intro">Practical ideas for managing outsourced work, choosing technology and improving day-to-day operations.</div>
             </div>
         </div>
         <div class="shell insights-content">
@@ -40,12 +43,16 @@
                             <small>Business process outsourcing</small>
                             <h2>How to test a document processing workflow</h2>
                             <p>Use a small batch of invoices to spot errors and measure review time before scaling up.</p>
-                            <a href="blog/document-processing-pilot/">Read article →</a>
+                            <a href="blog/document-processing-pilot/">Read article</a>
                         </div>
                     </article>
                 </div>
                 <nav class="listing-pages" aria-label="Blog pagination" hidden></nav>
             </div>
+            <section class="more-posts" aria-labelledby="more-heading" hidden>
+                <h2 id="more-heading">More articles</h2>
+                <div class="post-list"></div>
+            </section>
         </div>
     </main>
     <div id="site-footer"></div>
