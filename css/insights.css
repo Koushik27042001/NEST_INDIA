@@ -71,7 +71,21 @@
 .listing-pages a[aria-disabled] { opacity:.4; }
 .listing-pages a[href]:hover, .listing-pages a[aria-current] { background:#123b65; border-color:#123b65; color:white; }
 .listing-pages span { width:100%; text-align:center; font-size:.92rem; }
-.studies-index .insights-heading { background:linear-gradient(115deg,#17231f,#204c3e); }
+.studies-index .insights-heading {
+    background:linear-gradient(115deg,#17231f,#204c3e);
+    padding-block:clamp(1.5rem,3vw,2.75rem);
+}
+.studies-index .insights-heading .shell {
+    display:grid;
+    grid-template-columns: 4fr 6fr;
+    align-items:center;
+    gap:clamp(1rem,3vw,3rem);
+}
+.studies-index .insights-heading img { display:block; width:100%; height:auto; }
+@media (max-width:740px) {
+    .studies-index .insights-heading .shell { grid-template-columns:1fr; text-align:center; }
+    .studies-index .insights-heading img { max-width:30rem; margin-inline:auto; }
+}
 .studies-index .insights-heading p { color:#99dfb9; }
 .studies-index .case-library { margin:0; }
 .studies-index .case-grid { display:block; }
