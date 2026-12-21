@@ -36,6 +36,7 @@
   }
   window.NestBackend = {
     isConfigured: () => Boolean(siteKey),
+    getBlogs: () => request("blogs"),
     getReviews: () => request("testimonials"),
     submitInquiry: fields => request("enquiries", fields),
     submitReview: fields => request("testimonials", fields),
@@ -49,7 +50,7 @@
       if (!items.length) return;
       section.hidden = false;
       if (kind === "vacancies") document.querySelector("#openings .open").style.display = "none";
-      for (const { fields } of items) {
+      for (const { _id, fields } of items) {
         const post = document.createElement("article");
         const title = document.createElement("h3");
         title.textContent = fields.title;
@@ -57,7 +58,20 @@
         body.style.whiteSpace = "pre-wrap";
         body.textContent = fields.body;
         post.style.cssText = "margin:1rem auto;padding:1rem;border:1px solid #8794aa66;border-radius:12px;overflow-wrap:anywhere";
-        post.append(title, body);
+        if (kind === "blogs" && _id === "6b27db50f5aba9d7216a29b9") {
+          const link = document.createElement("a");
+          link.href = "blog/how-bpo-services-reduce-operational-costs/";
+          const thumbnail = new Image(1200, 630);
+          thumbnail.src = "assets/blog/bpo-operational-cost-reduction.webp";
+          thumbnail.alt = "BPO services reducing business operational costs";
+          thumbnail.loading = "lazy";
+          thumbnail.style.cssText = "display:block;width:100%;height:auto;max-width:34rem;margin-bottom:1rem";
+          link.append(thumbnail, title);
+          body.textContent = fields.body.split("\n")[0];
+          post.append(link, body);
+        } else {
+          post.append(title, body);
+        }
         if (kind === "vacancies") {
           const select = form.elements.vacancy;
           select.add(new Option(fields.title, fields.title));

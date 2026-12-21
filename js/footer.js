@@ -38,6 +38,7 @@
           <a href="home.html">Home</a>
           <a href="about.html">About Us</a>
           <a href="services.html">Our Services</a>
+          <a href="insights.html">Insights</a>
           <a href="careers.html">Careers</a>
           <a href="reviews.html">Employee Reviews</a>
           <a href="contact.html">Contact Us</a>

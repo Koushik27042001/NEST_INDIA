@@ -11,9 +11,9 @@
     <nav id="site-navigation" aria-label="Main navigation">
       <a href="home.html">Home</a>
       <a href="about.html">About</a>
-      <details class="services-menu">
+      <details class="site-menu services-menu">
         <summary>Services</summary>
-        <ul class="services-dropdown">
+        <ul class="site-dropdown services-dropdown">
           <li><a href="services.html">All services</a></li>
           <li><a href="services.html#business-support">Outsourcing &amp; Business Support</a></li>
           <li><a href="services.html#web">Web Development</a></li>
@@ -37,6 +37,14 @@
           </li>
         </ul>
       </details>
+      <details class="site-menu insights-menu">
+        <summary>Insights</summary>
+        <ul class="site-dropdown insights-dropdown">
+          <li><a href="insights.html#blog-case-studies">Blog &amp; Case Studies</a></li>
+          <li><a href="insights.html#business-guide">Business Guide</a></li>
+          <li><a href="insights.html#company-updates">Company Updates</a></li>
+        </ul>
+      </details>
       <a href="careers.html">Careers</a>
       <a href="reviews.html">Reviews</a>
       <a href="contact.html">Contact</a>
@@ -50,26 +58,37 @@
   const navigation = mount.querySelector('nav');
   const toggle = mount.querySelector('.site-toggle');
   const compact = matchMedia('(max-width: 1000px)');
-  const menu = navigation.querySelector('.services-menu');
-  const trigger = menu.querySelector('summary');
+  const menus = [...navigation.querySelectorAll('.site-menu')];
   const currentPage = location.pathname.split('/').pop();
-  const currentLink = [...navigation.querySelectorAll('a')].find(link => link.getAttribute('href') === currentPage);
-  currentLink?.setAttribute('aria-current', 'page');
-  menu.classList.toggle('services-current', ['services.html', 'compliance.html'].includes(currentPage));
-
+  let pinned;
   let closeTimer;
-  let pinned = false;
 
-  function closeMenu() {
+  function markCurrentPage() {
+    for (const link of navigation.querySelectorAll('a')) {
+      const samePage = link.pathname === location.pathname;
+      if (samePage && (!link.hash || link.hash === location.hash)) {
+        link.setAttribute('aria-current', link.hash ? 'location' : 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  }
+  markCurrentPage();
+  window.addEventListener('hashchange', markCurrentPage);
+
+  function closeMenus(except) {
     clearTimeout(closeTimer);
-    pinned = false;
-    menu.open = false;
-    menu.querySelector('.compliance-menu').open = false;
+    if (pinned !== except) pinned = null;
+    for (const menu of menus) {
+      if (menu === except) continue;
+      menu.open = false;
+      menu.querySelectorAll('details').forEach(child => child.open = false);
+    }
   }
 
   function setNavigation(open) {
     toggle.setAttribute('aria-expanded', String(open));
-    if (!open) closeMenu();
+    if (!open) closeMenus();
   }
 
   toggle.addEventListener('click', () => setNavigation(toggle.getAttribute('aria-expanded') !== 'true'));
@@ -78,45 +97,47 @@
     if (event.relatedTarget && !mount.contains(event.relatedTarget)) setNavigation(false);
   });
 
-  menu.addEventListener('pointerenter', event => {
-    if (compact.matches || event.pointerType !== 'mouse') return;
-    clearTimeout(closeTimer);
-    menu.open = true;
-  });
+  for (const menu of menus) {
+    const trigger = menu.querySelector('summary');
+    menu.classList.toggle('menu-current', [...menu.querySelectorAll('a')].some(link =>
+      link.pathname.split('/').pop() === currentPage));
 
-  menu.addEventListener('pointerleave', event => {
-    if (compact.matches || event.pointerType !== 'mouse' || pinned) return;
-    closeTimer = setTimeout(() => {
-      if (!menu.contains(document.activeElement)) closeMenu();
-    }, 200);
-  });
-
-  trigger.addEventListener('click', event => {
-    event.preventDefault();
-    if (pinned || (menu.open && event.detail === 0)) {
-      closeMenu();
-      return;
-    }
-    clearTimeout(closeTimer);
-    pinned = true;
-    menu.open = true;
-  });
-
-  menu.addEventListener('focusout', event => {
-    if (!menu.contains(event.relatedTarget) && !menu.matches(':hover')) closeMenu();
-  });
+    menu.addEventListener('pointerenter', event => {
+      if (compact.matches || event.pointerType !== 'mouse') return;
+      closeMenus(menu);
+      menu.open = true;
+    });
+    menu.addEventListener('pointerleave', event => {
+      if (compact.matches || event.pointerType !== 'mouse' || pinned === menu) return;
+      closeTimer = setTimeout(() => {
+        if (!menu.contains(document.activeElement)) menu.open = false;
+      }, 200);
+    });
+    trigger.addEventListener('click', event => {
+      event.preventDefault();
+      if (pinned === menu || (menu.open && event.detail === 0)) {
+        closeMenus();
+        return;
+      }
+      closeMenus(menu);
+      pinned = menu;
+      menu.open = true;
+    });
+    menu.addEventListener('focusout', event => {
+      if (!compact.matches && menu.open && !menu.contains(event.relatedTarget) && !menu.matches(':hover')) closeMenus();
+    });
+  }
 
   document.addEventListener('click', event => {
     if (!mount.contains(event.target) || event.target.closest('#site-header a')) setNavigation(false);
-    if (menu.open && (!menu.contains(event.target) || event.target.closest('.services-dropdown a'))) {
-      closeMenu();
-    }
+    else if (!event.target.closest('.site-menu')) closeMenus();
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
-    if (menu.open) {
-      closeMenu();
-      trigger.focus();
+    const menu = menus.find(item => item.open);
+    if (menu) {
+      closeMenus();
+      menu.querySelector('summary').focus();
     } else if (toggle.getAttribute('aria-expanded') === 'true') {
       setNavigation(false);
       toggle.focus();
