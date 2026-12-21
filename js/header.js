@@ -40,9 +40,9 @@
       <details class="site-menu insights-menu">
         <summary>Insights</summary>
         <ul class="site-dropdown insights-dropdown">
-          <li><a href="insights.html#blog-case-studies">Blog &amp; Case Studies</a></li>
-          <li><a href="insights.html#business-guide">Business Guide</a></li>
-          <li><a href="insights.html#company-updates">Company Updates</a></li>
+          <li><a href="blog/">Blog &amp; Case Studies</a></li>
+          <li><a href="business-guide/">Business Guide</a></li>
+          <li><a href="company-updates/">Company Updates</a></li>
         </ul>
       </details>
       <a href="careers.html">Careers</a>
@@ -59,15 +59,17 @@
   const toggle = mount.querySelector('.site-toggle');
   const compact = matchMedia('(max-width: 1000px)');
   const menus = [...navigation.querySelectorAll('.site-menu')];
-  const currentPage = location.pathname.split('/').pop();
+  const currentPath = location.pathname.replace(/\/index\.html$/, '/');
+  const matchesPage = link => link.pathname === currentPath ||
+    (link.pathname.endsWith('/') && currentPath.startsWith(link.pathname));
   let pinned;
   let closeTimer;
 
   function markCurrentPage() {
     for (const link of navigation.querySelectorAll('a')) {
-      const samePage = link.pathname === location.pathname;
+      const samePage = matchesPage(link);
       if (samePage && (!link.hash || link.hash === location.hash)) {
-        link.setAttribute('aria-current', link.hash ? 'location' : 'page');
+        link.setAttribute('aria-current', link.hash || link.pathname !== currentPath ? 'location' : 'page');
       } else {
         link.removeAttribute('aria-current');
       }
@@ -99,8 +101,7 @@
 
   for (const menu of menus) {
     const trigger = menu.querySelector('summary');
-    menu.classList.toggle('menu-current', [...menu.querySelectorAll('a')].some(link =>
-      link.pathname.split('/').pop() === currentPage));
+    menu.classList.toggle('menu-current', [...menu.querySelectorAll('a')].some(matchesPage));
 
     menu.addEventListener('pointerenter', event => {
       if (compact.matches || event.pointerType !== 'mouse') return;

@@ -2,98 +2,19 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Insights, Case Studies &amp; Business Guides | NEST India</title>
-    <meta name="description" content="Read NEST India’s blog, technology case studies, practical business guides and company updates.">
-    <link rel="canonical" href="https://nestindia.net/insights.html">
-    <link rel="icon" href="assets/favicon.png" type="image/png">
-    <link rel="stylesheet" href="css/site.css">
-    <link rel="stylesheet" href="css/site-chrome.css">
-    <link rel="stylesheet" href="css/typography.css">
-    <script defer src="js/header.js"></script>
-    <script defer src="js/footer.js"></script>
-    <script defer src="js/backend-config.js"></script>
-    <script defer src="js/backend.js"></script>
-    <style>
-        main { color: #102039; background: #f6f8fb; }
-        main .shell { max-width: 68rem; }
-        .intro { background: linear-gradient(115deg, #0c1422, #123b65); color: white; padding-block: clamp(3rem, 7vw, 6rem); }
-        .intro p, article small { font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-        .intro p { color: #ffb576; margin: 0; }
-        .intro h1 { margin: .5rem 0 1.6rem; }
-        .intro nav { display: flex; gap: .8rem 2rem; flex-wrap: wrap; }
-        main a { font-weight: 600; text-underline-offset: .28em; }
-        .intro a:hover { color: #ffb576; }
-        main section { padding-block: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid #cad5e4; }
-        main section:target { border-top: 3px solid #eb893e; }
-        main h2 { margin: 0 0 1.5rem; }
-        main article { background: white; padding: clamp(1.25rem, 4vw, 2.5rem); border-left: 4px solid #23639a; }
-        main article small, main article a { color: #175787; }
-        main article h3 { margin: .4rem 0 1rem; }
-        main article p, main li { max-width: 75ch; color: #40536c; }
-        main li + li { margin-top: .75rem; }
-        main ol { padding-left: 1.3rem; }
-        .feature { display: grid; grid-template-columns: 3fr 2fr; align-items: center; gap: 2rem; }
-        .feature img { display: block; width: 100%; height: auto; }
-        @media (max-width: 720px) {
-            .feature { grid-template-columns: 1fr; }
-            .feature img { max-width: 24rem; margin-inline: auto; }
-        }
-    </style>
+    <title>Insights | NEST India</title>
+    <meta name="robots" content="noindex">
+    <script>
+        const routes = {
+            '#business-guide': 'business-guide/',
+            '#company-updates': 'company-updates/'
+        };
+        location.replace(routes[location.hash] || 'blog/');
+    </script>
 </head>
 <body>
-    <div id="site-header"></div>
-    <main>
-        <div class="intro">
-            <div class="shell">
-                <p>NEST India</p>
-                <h1>Insights</h1>
-                <nav aria-label="Insights sections">
-                    <a href="#blog-case-studies">Blog &amp; Case Studies</a>
-                    <a href="#business-guide">Business Guide</a>
-                    <a href="#company-updates">Company Updates</a>
-                </nav>
-            </div>
-        </div>
-        <div class="shell">
-            <section id="blog-case-studies" aria-labelledby="blog-title">
-                <h2 id="blog-title">Blog &amp; Case Studies</h2>
-                <article class="feature">
-                    <div>
-                        <small>Website case study</small>
-                        <h3>How we adapted four illustrations for the NEST India website</h3>
-                        <p>Our compliance illustrations came in two different shapes. Cropping them to one size would have cut off parts of the artwork. We kept each image’s proportions and used a fixed display area so the text stays in place as the slides change.</p>
-                        <p>Visitors can select an illustration with the dots or use the arrow keys while the image has focus. The slideshow starts with a still image for visitors who prefer reduced motion.</p>
-                        <a href="compliance.html">View the illustrations</a>
-                    </div>
-                    <img src="assets/complieance_image/industrial-inspection.webp" width="1200" height="800" alt="Factory inspection checklist and safety helmet">
-                </article>
-                <div data-feed="blogs" hidden></div>
-            </section>
-            <section id="business-guide" aria-labelledby="guide-title">
-                <h2 id="guide-title">Business Guide</h2>
-                <article>
-                    <h3>How to prepare a document processing brief</h3>
-                    <ol>
-                        <li><strong>Describe the input.</strong> Estimate how many files arrive each month and identify the formats, languages and scan quality.</li>
-                        <li><strong>Define the output.</strong> Provide a sample spreadsheet with the required columns, date formats and one completed example using fictional data.</li>
-                        <li><strong>Agree on exceptions.</strong> Specify who reviews unreadable fields, duplicate records and missing pages.</li>
-                        <li><strong>Test a small batch.</strong> Compare the results with your sample and agree on accuracy checks and turnaround times before increasing volume.</li>
-                    </ol>
-                    <a href="services.html#document-processing">Explore document processing services</a>
-                </article>
-            </section>
-            <section id="company-updates" aria-labelledby="updates-title">
-                <h2 id="updates-title">Company Updates</h2>
-                <article>
-                    <h3>NEST India brings compliance services together</h3>
-                    <p>Our compliance page now covers labour law and minimum wages, mining and factory support, staffing, HR and statutory compliance, and agriculture department assistance.</p>
-                    <a href="compliance.html">Explore compliance services</a>
-                </article>
-                <div data-feed="content" hidden></div>
-            </section>
-        </div>
-    </main>
-    <div id="site-footer"></div>
+    <a href="blog/">Blog &amp; Case Studies</a>
+    <a href="business-guide/">Business Guide</a>
+    <a href="company-updates/">Company Updates</a>
 </body>
 </html>

@@ -33,7 +33,10 @@
         }
         
         body {
-            overflow: hidden;
+            display: grid;
+            grid-template-rows: auto 1fr;
+            min-height: 100vh;
+            min-height: 100dvh;
             font: 400 17px/1.6 "Segoe UI", system-ui, sans-serif
         }
         
@@ -49,8 +52,7 @@
         
         .entry-screen {
             position: relative;
-            height: 100vh;
-            height: 100dvh;
+            min-width: 0;
             display: grid;
             place-items: end start;
             overflow: hidden
@@ -284,10 +286,13 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="css/site-chrome.css">
+    <script defer src="js/header.js"></script>
     <link rel="stylesheet" href="css/typography.css">
 </head>
 
 <body class="entry">
+    <div id="site-header"></div>
     <main class="entry-screen" aria-label="North Eastern Services for Technology">
         <div class="film-grid" aria-hidden="true">
             <div class="film on"><video muted loop playsinline preload="none" poster="assets/images/landing/film-1.jpg" data-src="assets/landing_video/landing-page-video_1%20(1).mp4"></video></div>
@@ -315,7 +320,7 @@
                 $$ = s => [...document.querySelectorAll(s)];
             const films = $$(".film"),
                 vids = $$(".film video"),
-                dots = $(".hint i");
+                dots = $$(".hint i");
             const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
             if (!reduce) {
