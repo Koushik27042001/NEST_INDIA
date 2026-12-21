@@ -61,6 +61,7 @@
   const menus = [...navigation.querySelectorAll('.site-menu')];
   const currentPath = location.pathname.replace(/\/index\.html$/, '/');
   const matchesPage = link => link.pathname === currentPath ||
+    (link.getAttribute('href') === 'blog/' && currentPath.startsWith(new URL('case-studies/', document.baseURI).pathname)) ||
     (link.pathname.endsWith('/') && currentPath.startsWith(link.pathname));
   let pinned;
   let closeTimer;

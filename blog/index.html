@@ -16,7 +16,9 @@
     <script defer src="js/footer.js"></script>
     <script defer src="js/backend-config.js"></script>
     <script defer src="js/backend.js"></script>
+    <link rel="stylesheet" href="css/case-studies.css">
     <script defer src="js/blog.js"></script>
+    <script defer src="js/case-studies.js"></script>
 </head>
 <body>
     <div id="site-header"></div>
@@ -25,7 +27,7 @@
             <div class="shell">
                 <p>NEST India / Insights</p>
                 <h1>Blog &amp; Case Studies</h1>
-                
+                <a href="blog/#case-studies">Browse case studies ↓</a>
             </div>
         </div>
         <div class="shell insights-content">
@@ -56,6 +58,32 @@
                     <button type="button" aria-label="Next article">→</button>
                 </div>
             </div>
+            <section id="case-studies" class="case-library" aria-labelledby="case-heading">
+                <h2 id="case-heading">Case studies</h2>
+                <div class="case-filters" role="group" aria-label="Filter case studies" hidden>
+                    <button type="button" aria-pressed="true">All</button>
+                    <button type="button" aria-pressed="false">Software</button>
+                    <button type="button" aria-pressed="false">CRM</button>
+                    <button type="button" aria-pressed="false">HRMS</button>
+                    <button type="button" aria-pressed="false">AI/ML</button>
+                    <button type="button" aria-pressed="false">Telecom</button>
+                </div>
+                <p role="status" class="case-message"></p>
+                <div class="case-grid">
+                    <a class="case-card" href="case-studies/traditional-business-digital-transformation/" data-topics="Software CRM">
+                        <img src="assets/case_studies/digital-transformation.webp" alt="Transforming traditional businesses into digital enterprises through web and software development" width="1752" height="897" loading="lazy">
+                        <small>Web &amp; Software Development · Illustrative proposal</small>
+                        <h3>Transforming Traditional Businesses into Digital Enterprises</h3>
+                        <span>Read case study →</span>
+                    </a>
+                    <a class="case-card" href="blog/compliance-illustrations/" data-topics="Software">
+                        <img src="assets/complieance_image/industrial-inspection.webp" alt="Factory inspection checklist" width="1200" height="800" loading="lazy">
+                        <small>Web development · NEST India website</small>
+                        <h3>How we adapted four illustrations for the NEST India website</h3>
+                        <span>Read case study →</span>
+                    </a>
+                </div>
+            </section>
         </div>
     </main>
     <div id="site-footer"></div>
