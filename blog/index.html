@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <base href="../">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Blog &amp; Case Studies | NEST India</title>
-    <meta name="description" content="Read business articles and case studies from NEST India on outsourcing, technology and service delivery.">
+    <title>Blog | NEST India</title>
+    <meta name="description" content="Read business articles from NEST India on outsourcing, technology and service delivery.">
     <link rel="canonical" href="https://nestindia.net/blog/">
     <link rel="icon" href="assets/favicon.png">
     <link rel="stylesheet" href="css/site.css">
@@ -16,9 +16,11 @@
     <script defer src="js/footer.js"></script>
     <script defer src="js/backend-config.js"></script>
     <script defer src="js/backend.js"></script>
-    <link rel="stylesheet" href="css/case-studies.css">
+    <script>
+        if (location.hash === '#case-studies') location.replace(new URL('case-studies/', document.baseURI));
+    </script>
+    <script defer src="js/pagination.js"></script>
     <script defer src="js/blog.js"></script>
-    <script defer src="js/case-studies.js"></script>
 </head>
 <body>
     <div id="site-header"></div>
@@ -26,22 +28,12 @@
         <div class="insights-heading">
             <div class="shell">
                 <p>NEST India / Insights</p>
-                <h1>Blog &amp; Case Studies</h1>
-                <a href="blog/#case-studies">Browse case studies ↓</a>
+                <h1>Blog</h1>
             </div>
         </div>
         <div class="shell insights-content">
             <div class="blog-slider" role="region" aria-label="Articles" aria-roledescription="carousel">
                 <div class="blog-track" tabindex="0" aria-label="Use the left and right arrow keys to browse articles">
-                    <article class="blog-slide">
-                        <img src="assets/complieance_image/industrial-inspection.webp" alt="Factory inspection checklist and safety helmet" width="1200" height="800">
-                        <div>
-                            <small>Website case study</small>
-                            <h2>How we adapted four illustrations for the NEST India website</h2>
-                            <p>How we kept every illustration in view while making the slideshow work with a mouse, keyboard or touchscreen.</p>
-                            <a href="blog/compliance-illustrations/">Read case study →</a>
-                        </div>
-                    </article>
                     <article class="blog-slide">
                         <img src="assets/contact/customer-support.webp" width="1080" height="720" alt="A support specialist reviewing a checklist">
                         <div>
@@ -52,38 +44,8 @@
                         </div>
                     </article>
                 </div>
-                <div class="blog-controls">
-                    <button type="button" aria-label="Previous article" disabled>←</button>
-                    <span aria-live="polite">1 / 2</span>
-                    <button type="button" aria-label="Next article">→</button>
-                </div>
+                <nav class="listing-pages" aria-label="Blog pagination" hidden></nav>
             </div>
-            <section id="case-studies" class="case-library" aria-labelledby="case-heading">
-                <h2 id="case-heading">Case studies</h2>
-                <div class="case-filters" role="group" aria-label="Filter case studies" hidden>
-                    <button type="button" aria-pressed="true">All</button>
-                    <button type="button" aria-pressed="false">Software</button>
-                    <button type="button" aria-pressed="false">CRM</button>
-                    <button type="button" aria-pressed="false">HRMS</button>
-                    <button type="button" aria-pressed="false">AI/ML</button>
-                    <button type="button" aria-pressed="false">Telecom</button>
-                </div>
-                <p role="status" class="case-message"></p>
-                <div class="case-grid">
-                    <a class="case-card" href="case-studies/traditional-business-digital-transformation/" data-topics="Software CRM">
-                        <img src="assets/case_studies/digital-transformation.webp" alt="Transforming traditional businesses into digital enterprises through web and software development" width="1752" height="897" loading="lazy">
-                        <small>Web &amp; Software Development · Illustrative proposal</small>
-                        <h3>Transforming Traditional Businesses into Digital Enterprises</h3>
-                        <span>Read case study →</span>
-                    </a>
-                    <a class="case-card" href="blog/compliance-illustrations/" data-topics="Software">
-                        <img src="assets/complieance_image/industrial-inspection.webp" alt="Factory inspection checklist" width="1200" height="800" loading="lazy">
-                        <small>Web development · NEST India website</small>
-                        <h3>How we adapted four illustrations for the NEST India website</h3>
-                        <span>Read case study →</span>
-                    </a>
-                </div>
-            </section>
         </div>
     </main>
     <div id="site-footer"></div>

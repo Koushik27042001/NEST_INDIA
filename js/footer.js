@@ -38,7 +38,8 @@
           <a href="home.html">Home</a>
           <a href="about.html">About Us</a>
           <a href="services.html">Our Services</a>
-          <a href="blog/">Blog &amp; Case Studies</a>
+          <a href="blog/">Blog</a>
+          <a href="case-studies/">Case Studies</a>
           <a href="business-guide/">Business Guide</a>
           <a href="company-updates/">Company Updates</a>
           <a href="careers.html">Careers</a>

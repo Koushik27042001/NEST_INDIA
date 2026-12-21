@@ -40,7 +40,8 @@
       <details class="site-menu insights-menu">
         <summary>Insights</summary>
         <ul class="site-dropdown insights-dropdown">
-          <li><a href="blog/">Blog &amp; Case Studies</a></li>
+          <li><a href="blog/">Blog</a></li>
+          <li><a href="case-studies/">Case Studies</a></li>
           <li><a href="business-guide/">Business Guide</a></li>
           <li><a href="company-updates/">Company Updates</a></li>
         </ul>
@@ -61,7 +62,6 @@
   const menus = [...navigation.querySelectorAll('.site-menu')];
   const currentPath = location.pathname.replace(/\/index\.html$/, '/');
   const matchesPage = link => link.pathname === currentPath ||
-    (link.getAttribute('href') === 'blog/' && currentPath.startsWith(new URL('case-studies/', document.baseURI).pathname)) ||
     (link.pathname.endsWith('/') && currentPath.startsWith(link.pathname));
   let pinned;
   let closeTimer;

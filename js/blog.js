@@ -48,50 +48,56 @@
 
   if (!slider) return;
   const track = slider.querySelector('.blog-track');
+  const nav = slider.querySelector('.listing-pages');
+  const pager = nav && window.listingPages(nav, showPage);
   const controls = slider.querySelector('.blog-controls');
-  const [prev, next] = controls.querySelectorAll('button');
-  const count = controls.querySelector('span');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const index = () => Math.round(track.scrollLeft / track.clientWidth) || 0;
+  let current = 1;
+  const visiblePage = () => 1 + (Math.round(track.scrollLeft / track.clientWidth) || 0);
 
-  function update() {
-    const length = track.children.length;
-    const current = index();
-    controls.hidden = length < 2;
-    prev.disabled = current <= 0;
-    next.disabled = current >= length - 1;
-    const label = (current + 1) + ' / ' + length;
-    if (count.textContent !== label) count.textContent = label;
+  function update(page, push = false) {
+    current = page;
+    const total = track.children.length;
+    if (pager) pager.render(page, total, null, push);
+    if (controls) {
+      controls.hidden = total < 2;
+      const [prev, next] = controls.querySelectorAll('button');
+      prev.disabled = page === 1;
+      next.disabled = page === total;
+      controls.querySelector('span').textContent = page + ' / ' + total;
+    }
   }
 
-  function move(direction) {
-    track.scrollTo({ left: (index() + direction) * track.clientWidth, behavior: reduced.matches ? 'instant' : 'smooth' });
+  function showPage(page, topic, push = false) {
+    const target = Math.max(1, Math.min(page, track.children.length));
+    const animate = push && !reduced.matches && Math.abs(visiblePage() - target) === 1;
+    track.scrollTo({ left: (target - 1) * track.clientWidth, behavior: animate ? 'smooth' : 'instant' });
+    update(target, push);
   }
-  prev.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
+
+  controls?.querySelectorAll('button').forEach((button, i) => {
+    button.addEventListener('click', () => showPage(current + (i ? 1 : -1), null, true));
+  });
   track.addEventListener('keydown', event => {
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     track.focus({preventScroll:true});
-    move(event.key === 'ArrowRight' ? 1 : -1);
+    showPage(current + (event.key === 'ArrowRight' ? 1 : -1), null, true);
   });
-  track.addEventListener('scroll', update, {passive:true});
-  new ResizeObserver(update).observe(track);
-  update();
+  let timer;
+  track.addEventListener('scroll', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (visiblePage() !== current) update(visiblePage());
+    }, 130);
+  }, { passive:true });
 
   window.NestBackend.getBlogs().then(posts => {
-    if (!posts.length) return;
-    // Keep the current article in place if someone has already started browsing.
-    const slides = posts.map(slideFor);
-    if (index() || slider.matches(':focus-within')) track.append(...slides);
-    else {
-      track.prepend(...slides);
-      track.scrollLeft = 0;
-    }
-    slider.hidden = false;
-    update();
+    track.prepend(...posts.map(slideFor));
   }).catch(() => {
-    // The two local articles remain available when the feed is offline.
-    if (!track.children.length) slider.hidden = true;
+    // Keep the local blog article available when the public feed is offline.
+  }).finally(() => {
+    slider.hidden = !track.children.length;
+    if (!slider.hidden) showPage(pager?.read().page || 1);
   });
 })();

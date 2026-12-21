@@ -49,3 +49,47 @@
     .blog-slide { grid-template-columns:minmax(0,1fr); align-content:start; }
     .blog-slide img { max-height:13rem; }
 }
+
+.listing-pages:not([hidden]) {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:clamp(.25rem,1vw,.7rem);
+    flex-wrap:wrap;
+    margin-top:2rem;
+}
+.listing-pages a {
+    display:grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    text-decoration:none;
+    border:1px solid #bcc8d4;
+    color:inherit;
+    font-weight:600;
+}
+.listing-pages a[aria-disabled] { opacity:.4; }
+.listing-pages a[href]:hover, .listing-pages a[aria-current] { background:#123b65; border-color:#123b65; color:white; }
+.listing-pages span { width:100%; text-align:center; font-size:.92rem; }
+.studies-index .insights-heading { background:linear-gradient(115deg,#17231f,#204c3e); }
+.studies-index .insights-heading p { color:#99dfb9; }
+.studies-index .case-library { margin:0; }
+.studies-index .case-grid { display:block; }
+.studies-index .case-card:not([hidden]) {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:center;
+    gap:clamp(1.5rem,4vw,3rem);
+    padding-block:1.5rem;
+    border-block:1px solid var(--rule);
+}
+.studies-index .case-card img { margin:0; }
+.studies-index .case-card h2 { margin:.45em 0; }
+.studies-index .case-card p { font-weight:400; line-height:1.65; }
+.studies-index .listing-pages a[href]:hover, .studies-index .listing-pages a[aria-current] {
+    background:var(--green); border-color:var(--green);
+}
+@media (max-width:740px) {
+    .studies-index .case-card:not([hidden]) { grid-template-columns:minmax(0,1fr); }
+    .studies-index .case-library { padding-inline:.65rem; }
+}
