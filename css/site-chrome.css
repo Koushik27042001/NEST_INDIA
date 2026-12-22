@@ -235,7 +235,7 @@ body:not(.nest-services) > #site-header ~ main [id] {
   margin-bottom: .6rem;
 }
 .footer-contact a { display: block; width: fit-content; font-size: 1.06rem; font-weight: 600; }
-.footer-brand p { margin: .85rem 0 1.4rem; max-width: 27ch; }
+.footer-brand p { margin: .85rem 0 1.4rem; max-width: 46ch; line-height: 1.6; }
 .site-footer .site-connect {
   display: inline-flex;
   align-items: center;

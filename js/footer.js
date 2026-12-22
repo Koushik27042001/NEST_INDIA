@@ -30,7 +30,7 @@
           <a href="index.html" class="site-wordmark" aria-label="NEST entry page">
           <img src="assets/NEST_India_Logo.svg" alt="NEST India" width="1454" height="465">
         </a>
-          <p>North Eastern Services for Technology</p>
+          <p>NEST INDIA provides Data Management, Digital Support, Labour Law &amp; Industrial Compliance, Staffing &amp; Recruitment, HR Outsourcing, BPO Services, CATI Surveys, Data Collection, Customer Support and Document Processing solutions.</p>
           <a class="site-connect" href="contact.html#enquiry">Business Enquiries <span aria-hidden="true">&nearr;</span></a>
         </div>
         <nav aria-label="Explore NEST">
