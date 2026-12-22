@@ -28,12 +28,12 @@
     <meta property="og:title" content="NEST India | Outsourcing, Business Support &amp; IT Services">
     <meta property="og:description" content="Explore data processing, customer support, staffing, compliance and technology services from NEST India.">
     <meta property="og:url" content="https://nestindia.net/home.html">
-    <meta property="og:image" content="https://nestindia.net/assets/home/Neon%20Particle%20Wave%20Globe.png">
+    <meta property="og:image" content="https://nestindia.net/assets/home/Elite-Professional-Services_Extracted_Images/page_05_image_01.png">
     <meta property="og:locale" content="en_IN">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="NEST India | Outsourcing, Business Support &amp; IT Services">
     <meta name="twitter:description" content="Explore data processing, customer support, staffing, compliance and technology services from NEST India.">
-    <meta name="twitter:image" content="https://nestindia.net/assets/home/Neon%20Particle%20Wave%20Globe.png">
+    <meta name="twitter:image" content="https://nestindia.net/assets/home/Elite-Professional-Services_Extracted_Images/page_05_image_01.png">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -174,8 +174,22 @@
             will-change: transform
         }
         
+        .hero .bg, .cta .bg {
+            background-repeat: no-repeat;
+            inset: 4% 4% 4% 54%;
+            background-size: contain;
+            opacity: .45;
+        }
+
         .hero .bg {
-            background-image: linear-gradient(180deg, rgba(7, 11, 20, .35), var(--bg)), url("assets/home/Neon%20Particle%20Wave%20Globe.png")
+            background-image: url("assets/home/Elite-Professional-Services_Extracted_Images/page_05_image_01.png");
+        }
+
+        @media (max-width: 900px) {
+            .hero .bg, .cta .bg {
+                inset: 5%;
+                opacity: .15;
+            }
         }
         
         #net {
@@ -316,7 +330,8 @@
         .frame img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
+            padding: 4%;
             display: block
         }
         
@@ -411,23 +426,6 @@
         .panel .frame {
             aspect-ratio: 1
         }
-        /* motion band uses 2nd image as bg */
-        
-        .band {
-            position: relative;
-            overflow: hidden;
-            padding: 150px 0
-        }
-        
-        .band .bg {
-            background-image: linear-gradient(180deg, var(--bg), rgba(7, 11, 20, .55) 40%, var(--bg)), url("assets/home/Futuristic%20Global%20Tech%20Workspace.png")
-        }
-        
-        .band .shell {
-            position: relative;
-            z-index: 2
-        }
-        
         .glass {
             max-width: 620px;
             padding: 40px;
@@ -522,8 +520,7 @@
         }
         
         .cta .bg {
-            background-image: linear-gradient(180deg, var(--bg), rgba(7, 11, 20, .5), var(--bg)), url("assets/home/Neon%20Particle%20Wave%20Globe.png");
-            background-position: center 30%
+            background-image: url("assets/home/Elite-Professional-Services_Extracted_Images/page_08_image_01.png");
         }
         
         .cta .shell {
@@ -645,7 +642,7 @@
         .partner-grid span { display: block; color: var(--mute); }
         .work-grid article { display: flex; flex-direction: column; gap: .65rem; }
         .work-grid article .link { align-self: flex-start; margin-top: auto; }
-        .work-grid img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+        .work-grid img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
         .process-grid { padding-left: 1.5rem; }
         .process-grid li { padding: .75rem; border-top: 1px solid var(--line); }
         .process-grid li::marker { color: var(--a); font-weight: 700; }
@@ -699,7 +696,7 @@
                         <p>North Eastern Services for Technology (NEST) helps teams with day-to-day operations, from converting paper records into spreadsheets to handling customer enquiries and coordinating staff across sites.</p>
                         <p>Our technology services include software development, AI data labelling and telecom implementation. We also support market research through field surveys and telephone interviews.</p>
                         <a class="link" href="about.html">Discover our story</a></div>
-                    <div class="frame tilt"><img src="assets/images/about/about-hero.png" alt="" loading="lazy"></div>
+                    <div class="frame tilt"><img src="assets/home/Elite-Professional-Services_Extracted_Images/page_08_image_02.png" alt="" loading="lazy"></div>
                 </div>
             </div>
         </section>
@@ -730,7 +727,11 @@
                 </div>
                 </div>
                 <div class="compliance-art" role="group" aria-label="Compliance illustrations">
-                    <img loading="lazy" src="assets/complieance_image/corporate-team.webp" width="1200" height="675" alt="Corporate compliance team reviewing documents">
+                    <img loading="lazy" src="assets/home/Elite-Professional-Services_Extracted_Images/page_09_image_01.png" width="1440" height="1440" alt="Two colleagues reviewing compliance documents">
+                    <template>
+                        <img src="assets/home/Elite-Professional-Services_Extracted_Images/page_04_image_01.png" alt="Engineers and site staff reviewing industrial plans">
+                        <img src="assets/home/Elite-Professional-Services_Extracted_Images/page_04_image_02.png" alt="Detailed site plan for a facility review">
+                    </template>
                 </div>
             </div>
         </section>
@@ -754,7 +755,7 @@
                 <div class="workforce-grid">
                     <article class="workforce-card" id="temp-staffing">
                         <div class="workforce-media">
-                            <img src="assets/images/Temp%20Staffing%20Team%20Recruitment.png" alt="" loading="lazy" decoding="async">
+                            <img src="assets/home/Elite-Professional-Services_Extracted_Images/page_08_image_02.png" alt="" loading="lazy" decoding="async">
                         </div>
                         <img class="workforce-icon" src="assets/icon/temp_stuffing.png" alt="">
                         <h3>Temp Staffing</h3>
@@ -763,7 +764,7 @@
                     </article>
                     <article class="workforce-card" id="permanent-recruitment">
                         <div class="workforce-media">
-                            <img src="assets/images/Permanent%20Recruitment%20Teamwork%20Illustration.png" alt="" loading="lazy" decoding="async">
+                            <img src="assets/home/Elite-Professional-Services_Extracted_Images/page_08_image_01.png" alt="" loading="lazy" decoding="async">
                         </div>
                         <img class="workforce-icon" src="assets/icon/Layer_1.png" alt="">
                         <h3>Permanent Recruitment</h3>
@@ -772,7 +773,7 @@
                     </article>
                     <article class="workforce-card" id="payroll-management">
                         <div class="workforce-media">
-                            <img src="assets/images/Modern%20Payroll%20Management%20Dashboard%20Banner.png" alt="" loading="lazy" decoding="async">
+                            <img src="assets/home/Elite-Professional-Services_Extracted_Images/page_08_image_03.png" alt="" loading="lazy" decoding="async">
                         </div>
                         <img class="workforce-icon" src="assets/icon/Frame-11.png" alt="">
                         <h3>Payroll Management</h3>
@@ -790,19 +791,19 @@
                 <p>Explore examples of the kinds of projects NEST can support.</p>
                 <div class="work-grid">
                     <article class="card">
-                        <img src="assets/web_dev/Connected%20Business%20Dashboard%20Network.png" alt="" loading="lazy">
+                        <img src="assets/home/Elite-Professional-Services_Extracted_Images/page_07_image_01.png" alt="" loading="lazy">
                         <h3>Business operations dashboard</h3>
                         <p>Bring operational data, reports and approvals together in one workspace.</p>
                         <a class="link" href="services.html#software">Explore custom software</a>
                     </article>
                     <article class="card">
-                        <img src="assets/web_dev/Machine%20Learning%20Annotation%20Workflow.png" alt="" loading="lazy">
+                        <img src="assets/home/Elite-Professional-Services_Extracted_Images/page_05_image_01.png" alt="" loading="lazy">
                         <h3>AI dataset preparation</h3>
                         <p>Organize, annotate and review training data against project-specific guidelines.</p>
                         <a class="link" href="services.html#ai">Explore AI data services</a>
                     </article>
                     <article class="card">
-                        <img src="assets/telecommunication_services/Golden%20Hour%20Telecom%20Connection.png" alt="" loading="lazy">
+                        <img src="assets/home/Elite-Professional-Services_Extracted_Images/page_06_image_01.png" alt="" loading="lazy">
                         <h3>Telecom network rollout</h3>
                         <p>Plan site surveys, equipment integration, testing and operational handover.</p>
                         <a class="link" href="services.html#telecom">Explore telecom implementation</a>
@@ -874,12 +875,12 @@
 <div id="site-footer"></div>
     <script>
         const caps = [
-            ["Web Development", "Digital experiences that make a difference.", "We develop responsive, performance-focused websites and web applications that strengthen digital presence, improve user experiences and support business objectives.", "web", "assets/web_dev/3D%20Web%20Development%20Workspace.png"],
-            ["Mobile Application Development", "Innovation that moves with you.", "We create intuitive mobile applications that connect businesses with customers, employees and operational teams, making essential services accessible wherever they are needed.", "apps", "assets/web_dev/Modern%20App%20Development%20Showcase.png"],
-            ["Custom Software Development", "Built around your business.", "From CASS solutions and payroll management to Human Resource Management Systems and workflow automation, we develop customized software that simplifies complex business operations.", "software", "assets/web_dev/Connected%20Business%20Dashboard%20Network.png"],
-            ["Artificial Intelligence & Machine Learning", "Intelligence begins with better data.", "We support AI and machine learning initiatives through structured data annotation, data labeling, dataset preparation and quality-focused data processing services.", "ai", "assets/web_dev/Machine%20Learning%20Annotation%20Workflow.png"],
-            ["Telecom Implementation", "Building connections that power tomorrow.", "We support telecommunications infrastructure through site planning, network installation, equipment integration, testing, commissioning and operational services.", "telecom", "assets/telecommunication_services/Golden%20Hour%20Telecom%20Connection.png"],
-            ["Market Research & Data Collection", "Real conversations. Meaningful insights.", "Through Computer-Assisted Personal Interviewing (CAPI) and Computer-Assisted Telephone Interviewing (CATI), we support structured research and reliable data collection.", "research", "assets/capi-cati/Modern%20CAPI%20Call%20Center%20Interface.png"]
+            ["Web Development", "Digital experiences that make a difference.", "We develop responsive, performance-focused websites and web applications that strengthen digital presence, improve user experiences and support business objectives.", "web", "assets/home/Elite-Professional-Services_Extracted_Images/page_02_image_01.png"],
+            ["Mobile Application Development", "Innovation that moves with you.", "We create intuitive mobile applications that connect businesses with customers, employees and operational teams, making essential services accessible wherever they are needed.", "apps", "assets/home/Elite-Professional-Services_Extracted_Images/page_03_image_01.png"],
+            ["Custom Software Development", "Built around your business.", "From CASS solutions and payroll management to Human Resource Management Systems and workflow automation, we develop customized software that simplifies complex business operations.", "software", "assets/home/Elite-Professional-Services_Extracted_Images/page_04_image_03.png"],
+            ["Artificial Intelligence & Machine Learning", "Intelligence begins with better data.", "We support AI and machine learning initiatives through structured data annotation, data labeling, dataset preparation and quality-focused data processing services.", "ai", "assets/home/Elite-Professional-Services_Extracted_Images/page_05_image_01.png"],
+            ["Telecom Implementation", "Building connections that power tomorrow.", "We support telecommunications infrastructure through site planning, network installation, equipment integration, testing, commissioning and operational services.", "telecom", "assets/home/Elite-Professional-Services_Extracted_Images/page_06_image_01.png"],
+            ["Market Research & Data Collection", "Real conversations. Meaningful insights.", "Through Computer-Assisted Personal Interviewing (CAPI) and Computer-Assisted Telephone Interviewing (CATI), we support structured research and reliable data collection.", "research", "assets/home/Elite-Professional-Services_Extracted_Images/page_07_image_01.png"]
         ];
         const $ = s => document.querySelector(s),
             tabs = $("#tabs"),

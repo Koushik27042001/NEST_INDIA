@@ -2,7 +2,11 @@
   const art = document.querySelector('.compliance-art');
   if (!art) return;
 
-  const slides = [
+  const first = art.querySelector('img');
+  const extras = art.querySelector('template');
+  const slides = extras
+    ? [first, ...extras.content.querySelectorAll('img')].map(img => [img.getAttribute('src'), img.alt])
+    : [
     ['corporate-team', 'Corporate compliance team reviewing documents'],
     ['compliance-scales', 'Labour law scales, gavel and compliance checklist'],
     ['industrial-inspection', 'Factory inspection checklist and safety helmet'],
@@ -15,12 +19,11 @@
   stage.setAttribute('aria-label', 'Show next illustration');
   const controls = document.createElement('div');
   controls.className = 'art-controls';
-  const first = art.querySelector('img');
   const images = slides.map(([file, description], i) => {
     const image = i === 0 ? first : new Image();
     if (i) {
       image.loading = first.loading;
-      image.src = 'assets/complieance_image/' + file + '.webp';
+      image.src = extras ? file : 'assets/complieance_image/' + file + '.webp';
     }
     image.alt = description;
     stage.append(image);
