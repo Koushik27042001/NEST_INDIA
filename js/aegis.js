@@ -24,12 +24,38 @@ class NestAegis extends HTMLElement {
         .log{flex:1;overflow:auto;overscroll-behavior:contain;padding:16px;background:#f5f9fc}
         .message{padding:11px 14px;border-radius:14px 14px 14px 3px;margin-bottom:12px;background:white;border:1px solid #dae7ef;max-width:95%;width:fit-content;white-space:pre-wrap;overflow-wrap:anywhere}
         .user{margin-left:auto;border-radius:14px 14px 3px 14px;background:#135a86;color:white;border:0}
+        .typing{display:flex;align-items:center;gap:5px;height:20px;padding-inline:2px}
+        .typing span{width:8px;height:8px;border-radius:50%;background:#087da9}
+        .typing span:nth-child(2){animation-delay:.14s}
+        .typing span:nth-child(3){animation-delay:.28s}
         .actions{flex-wrap:wrap;gap:7px;margin:8px 0 16px}
         .actions>*{background:white;border-radius:12px;padding:7px 10px;border:1px solid #acd8ea;font-size:13px;font-weight:600;color:#075d84;text-decoration:none}
         .actions>*:hover{background:#def5ff}.message small{display:block;margin-top:9px;color:#516a7b;font-size:12px}
-        footer{padding:11px 14px 14px;color:#4c6477;font-size:12px;border-top:1px solid #dfebf1}
-        form{margin-top:9px}input{flex:1;min-width:0;border:1px solid #afc6d4;padding:10px;border-radius:11px;font-size:16px}
+        footer{padding:14px;border-top:1px solid #dfebf1}
+        input{flex:1;min-width:0;border:1px solid #afc6d4;padding:10px;border-radius:11px;font-size:16px}
         .send{width:43px;height:43px;border-radius:12px;justify-content:center;font-size:22px}button:disabled{opacity:.55;cursor:wait}
+        header{background:linear-gradient(115deg,#102a43 28%,#105978)}
+        header svg{width:36px;height:36px;filter:drop-shadow(0 0 6px #6ce1ff55)}
+        @media(prefers-reduced-motion:no-preference){
+          @keyframes openChat{
+            from{opacity:0;transform:translateY(16px) scale(.91)}
+            to{opacity:1;transform:none}
+          }
+          @keyframes traceShield{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+          @keyframes greet{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+          @keyframes typingWave{
+            0%,55%,100%{transform:translateY(2px);opacity:.45}
+            27%{transform:translateY(-4px);opacity:1}
+          }
+          .typing span{animation:typingWave 1.1s ease-in-out infinite}
+          section{transform-origin:bottom right;animation:openChat .32s cubic-bezier(.2,.85,.25,1)}
+          header svg path{stroke-dasharray:100;animation:traceShield .55s ease-out backwards}
+          header svg path+path{animation-delay:.12s}
+          .log>.message:first-child{animation:greet .28s .13s ease-out backwards}
+          .log>.actions button{animation:greet .24s ease-out backwards;animation-delay:calc(.2s + var(--order) * 45ms)}
+          .launch,.actions button,.send{transition:transform .18s ease,background-color .18s ease}
+          .launch:hover,.actions button:hover,.send:hover{transform:translateY(-2px)}
+        }
         @media(max-width:600px){.launch{padding:12px}.launch span{display:none}}
         @media print{:host{display:none}}
       </style>
@@ -40,7 +66,7 @@ class NestAegis extends HTMLElement {
       <section id="chat" role="dialog" aria-label="Aegis assistance" hidden>
         <header><div><strong>Aegis</strong><small></small></div><button class="clear">Clear chat</button><button class="close" aria-label="Close chat">×</button></header>
         <div class="log" role="log" aria-live="polite" aria-label="Conversation"></div>
-        <footer>Questions may go to Google Gemini. Leave out personal details, passwords and confidential information.
+        <footer>
           <form><input aria-label="Ask Aegis a question" maxlength="500" placeholder="Ask a question…" autocomplete="off" required><button class="send" aria-label="Send question">↑</button></form>
         </footer>
       </section>`;
@@ -76,7 +102,11 @@ class NestAegis extends HTMLElement {
         ? ["Apply for leave", "Download a payslip", "Check attendance", "Raise a ticket"]
         : ["Explore services", "Convert PDFs to Excel", "Get a quote", "Find jobs", "Employee portal"];
       const actions = add(log, "div", "", "actions");
-      for (const prompt of prompts) add(actions, "button", prompt).onclick = () => ask(prompt);
+      prompts.forEach((prompt, index) => {
+        const button = add(actions, "button", prompt);
+        button.style.setProperty("--order", index);
+        button.onclick = () => ask(prompt);
+      });
     }
     function showSources(parent, sources) {
       const actions = add(parent, "div", "", "actions");
@@ -98,7 +128,11 @@ class NestAegis extends HTMLElement {
       input.value = "";
       send.disabled = true;
       add(log, "div", question, "message user");
-      const reply = add(log, "div", "Checking the NEST guides…", "message");
+      const reply = add(log, "div", "", "message");
+      const typing = add(reply, "span", "", "typing");
+      typing.setAttribute("role", "status");
+      typing.setAttribute("aria-label", "Aegis is thinking");
+      for (let i = 0; i < 3; i++) add(typing, "span", "");
       log.scrollTop = log.scrollHeight;
       const controller = this.pending = new AbortController();
       try {

@@ -15,24 +15,27 @@
         <summary>Services</summary>
         <ul class="site-dropdown services-dropdown">
           <li><a href="services.html">All services</a></li>
-          <li><a href="services.html#business-support">Outsourcing &amp; Business Support</a></li>
           <li><a href="services.html#web">Web Development</a></li>
+          <li><a href="services.html#business-support">Outsourcing &amp; Business Support</a></li>
           <li><a href="services.html#apps">Mobile App Development</a></li>
-          <li><a href="services.html#software">Custom Software Development</a></li>
-          <li><a href="services.html#ai">AI/ML Data Services</a></li>
-          <li><a href="services.html#telecom">Telecom Implementation</a></li>
           <li><a href="services.html#research">Market Research — CAPI &amp; CATI</a></li>
+          <li><a href="services.html#software">Custom Software Development</a></li>
           <li><a href="services.html#temp-staffing">Temp Staffing</a></li>
+          <li><a href="services.html#ai">AI/ML Data Services</a></li>
           <li><a href="services.html#permanent-recruitment">Permanent Recruitment</a></li>
+          <li><a href="services.html#telecom">Telecom Implementation</a></li>
           <li><a href="services.html#payroll-management">Payroll Management</a></li>
           <li>
             <details class="compliance-menu">
               <summary>Compliance</summary>
-              <a href="compliance.html">Compliance overview</a>
-              <a href="compliance.html#labour-law">Labour Law &amp; Minimum Wage Compliance</a>
-              <a href="compliance.html#mining-factory">Mining &amp; Factory Compliance</a>
-              <a href="compliance.html#staffing-solutions">Staffing &amp; Manpower Management</a>
-              <a href="compliance.html#hr-compliance">HR &amp; Statutory Compliance</a>
+              <div class="compliance-links">
+                <a href="compliance.html">Compliance overview</a>
+                <a href="compliance.html#labour-law">Labour Law &amp; Minimum Wage Compliance</a>
+                <a href="compliance.html#mining-factory">Mining &amp; Factory Compliance</a>
+                <a href="compliance.html#staffing-solutions">Staffing &amp; Manpower Management</a>
+                <a href="compliance.html#hr-compliance">HR &amp; Statutory Compliance</a>
+                <a href="compliance.html#agriculture-support">Agriculture Department Support</a>
+              </div>
             </details>
           </li>
         </ul>
@@ -60,6 +63,7 @@
   const toggle = mount.querySelector('.site-toggle');
   const compact = matchMedia('(max-width: 1000px)');
   const menus = [...navigation.querySelectorAll('.site-menu')];
+  const compliance = navigation.querySelector('.compliance-menu');
   const currentPath = location.pathname.replace(/\/index\.html$/, '/');
   const matchesPage = link => link.pathname === currentPath ||
     (link.pathname.endsWith('/') && currentPath.startsWith(link.pathname));
@@ -69,12 +73,13 @@
   function markCurrentPage() {
     for (const link of navigation.querySelectorAll('a')) {
       const samePage = matchesPage(link);
-      if (samePage && (!link.hash || link.hash === location.hash)) {
+      if (samePage && (link.hash === location.hash || (!link.hash && !link.closest('.site-dropdown')))) {
         link.setAttribute('aria-current', link.hash || link.pathname !== currentPath ? 'location' : 'page');
       } else {
         link.removeAttribute('aria-current');
       }
     }
+    compliance.classList.toggle('menu-current', !!compliance.querySelector('[aria-current]'));
   }
   markCurrentPage();
   window.addEventListener('hashchange', markCurrentPage);
@@ -85,6 +90,7 @@
     for (const menu of menus) {
       if (menu === except) continue;
       menu.open = false;
+      menu.querySelector('.site-dropdown').scrollTop = 0;
       menu.querySelectorAll('details').forEach(child => child.open = false);
     }
   }
@@ -96,6 +102,14 @@
 
   toggle.addEventListener('click', () => setNavigation(toggle.getAttribute('aria-expanded') !== 'true'));
   compact.addEventListener('change', () => setNavigation(false));
+  compliance.addEventListener('toggle', () => {
+    if (!compliance.open) return;
+    const scroller = compact.matches ? navigation : compliance.closest('.site-dropdown');
+    const panel = scroller.getBoundingClientRect();
+    const group = compliance.getBoundingClientRect();
+    // Reveal the links without scrolling the page or hiding the parent control.
+    scroller.scrollTop += Math.max(0, Math.min(group.top - panel.top, group.bottom - panel.bottom + 12));
+  });
   mount.addEventListener('focusout', event => {
     if (event.relatedTarget && !mount.contains(event.relatedTarget)) setNavigation(false);
   });
@@ -112,7 +126,7 @@
     menu.addEventListener('pointerleave', event => {
       if (compact.matches || event.pointerType !== 'mouse' || pinned === menu) return;
       closeTimer = setTimeout(() => {
-        if (!menu.contains(document.activeElement)) menu.open = false;
+        if (!menu.contains(document.activeElement)) closeMenus();
       }, 200);
     });
     trigger.addEventListener('click', event => {
@@ -126,7 +140,7 @@
       menu.open = true;
     });
     menu.addEventListener('focusout', event => {
-      if (!compact.matches && menu.open && !menu.contains(event.relatedTarget) && !menu.matches(':hover')) closeMenus();
+      if (!compact.matches && menu.open && event.relatedTarget && !menu.contains(event.relatedTarget)) closeMenus();
     });
   }
 
@@ -137,7 +151,10 @@
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     const menu = menus.find(item => item.open);
-    if (menu) {
+    if (compliance.open) {
+      compliance.open = false;
+      compliance.querySelector('summary').focus();
+    } else if (menu) {
       closeMenus();
       menu.querySelector('summary').focus();
     } else if (toggle.getAttribute('aria-expanded') === 'true') {

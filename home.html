@@ -174,7 +174,7 @@
             will-change: transform
         }
         
-        .hero .bg, .cta .bg {
+        .hero .bg {
             background-repeat: no-repeat;
             inset: 4% 4% 4% 54%;
             background-size: contain;
@@ -186,7 +186,7 @@
         }
 
         @media (max-width: 900px) {
-            .hero .bg, .cta .bg {
+            .hero .bg {
                 inset: 5%;
                 opacity: .15;
             }
@@ -512,32 +512,65 @@
         }
         /* cta */
         
+        .compliance-intro > img {
+            width: min(100%, 32rem);
+            height: auto;
+            justify-self: center;
+        }
+
         .cta {
             position: relative;
-            overflow: hidden;
-            text-align: center;
-            padding: 150px 0
+            isolation: isolate;
+            background: #eaf4fc;
+            color: #102a43;
         }
-        
-        .cta .bg {
-            background-image: url("assets/home/Elite-Professional-Services_Extracted_Images/12-business-consulting.png");
+
+        .cta > img {
+            display: block;
+            position: absolute;
+            z-index: -2;
+            inset: auto 0 0;
+            mask-image: linear-gradient(transparent, black 12%);
+            width: 100%;
+            height: auto;
         }
-        
+
+        .cta::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(90deg, #f3f9ff 0%, #f3f9fff5 40%, transparent 52%);
+        }
+
         .cta .shell {
-            position: relative;
-            z-index: 2
+            width: 88%;
+            min-height: 33.333vw;
+            display: grid;
+            align-content: center;
+            padding-block: clamp(2.5rem, 4vw, 5rem);
         }
-        
-        .cta p {
-            max-width: 620px;
-            margin: 0 auto 1rem;
-            color: var(--mute)
+
+        .cta .shell > * { max-width: min(36vw, 36rem); }
+        .cta p { margin-bottom: 1rem; }
+        .cta .label { color: #00628b; }
+        .cta .btns { margin-top: .75rem; }
+        .cta .btn.main { background: #103f67; color: white; }
+
+        @media (max-width: 960px) {
+            .cta { text-align: center; background: #f3f9ff; }
+            .cta::before { display: none; }
+            .cta .shell { min-height: 0; justify-items: center; padding-bottom: 1rem; }
+            .cta .shell > * { max-width: 38rem; }
+            .cta > img {
+                position: static;
+                height: clamp(12rem, 50vw, 22rem);
+                object-fit: cover;
+                object-position: right bottom;
+                mask-image: linear-gradient(transparent, black 15%);
+            }
         }
-        
-        .cta .btns {
-            justify-content: center
-        }
-        
+
         .rv {
             opacity: 0;
             transform: translateY(26px);
@@ -650,8 +683,6 @@
 <link rel="stylesheet" href="css/site-chrome.css">
 <link rel="stylesheet" href="css/workforce.css">
 <link rel="stylesheet" href="css/compliance.css">
-    <link rel="stylesheet" href="css/compliance-art.css">
-    <script defer src="js/compliance-art.js"></script>
 <script defer src="js/header.js"></script>
 <script defer src="js/footer.js"></script>
     <link rel="stylesheet" href="css/typography.css">
@@ -749,13 +780,7 @@
                     <a href="contact.html#enquiry">Connect With Our Team</a>
                 </div>
                 </div>
-                <div class="compliance-art" role="group" aria-label="Compliance illustrations">
-                    <img loading="lazy" src="assets/home/Elite-Professional-Services_Extracted_Images/12-business-consulting.png" width="1440" height="1440" alt="Two colleagues reviewing compliance documents">
-                    <template>
-                        <img src="assets/home/Elite-Professional-Services_Extracted_Images/03-engineering-collaboration.png" alt="Engineers and site staff reviewing industrial plans">
-                        <img src="assets/home/Elite-Professional-Services_Extracted_Images/04-digital-architecture.png" alt="Detailed site plan for a facility review">
-                    </template>
-                </div>
+                <img loading="lazy" src="assets/home/Elite-Professional-Services_Extracted_Images/12-business-consulting.png" width="1440" height="1440" alt="Two colleagues reviewing compliance documents">
             </div>
         </section>
 
@@ -882,7 +907,6 @@
         </section>
 
         <section id="contact-cta" class="cta">
-            <div class="bg" data-speed=".2"></div>
             <div class="shell">
                 <p class="label rv">Let’s connect</p>
                 <h2 class="rv">Let’s build what comes next.</h2>
@@ -890,6 +914,7 @@
                 <p class="rv">Whether you are planning a digital transformation, developing custom software, implementing telecommunications infrastructure or exploring research capabilities, we would like to understand your requirements.</p>
                 <div class="btns rv"><a class="btn main" href="contact.html#enquiry">Start a conversation</a></div>
             </div>
+            <img src="assets/home/Elite-Professional-Services_Extracted_Images/Connected%20Business%20Consultation.png" width="2172" height="724" alt="" loading="lazy">
         </section>
     <section data-feed="content" hidden style="max-width:1000px;margin:auto;padding:2rem"><h2>Company updates</h2></section>
     </main>
