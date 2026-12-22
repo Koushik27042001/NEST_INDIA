@@ -1,0 +1,78 @@
+.bpo {
+    --site-font: "Manrope", "Segoe UI", sans-serif;
+    --cyan: #009edb;
+    background: #fff;
+    color: #102a43;
+    font-family: var(--site-font);
+    text-align: center;
+    padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+.bpo .shell { width: min(92%, 82rem); }
+.bpo .bpo-label {
+    color: #006d9b;
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+.bpo h2 { font-size: clamp(2.25rem, 3vw, 2.625rem); margin: .75rem 0 1rem; }
+.bpo .bpo-intro { max-width: 46rem; margin: auto; color: #486581; text-wrap: balance; }
+.bpo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 1.6vw, 1.5rem);
+    margin-top: clamp(2rem, 3.5vw, 3rem);
+    text-align: left;
+}
+.bpo-grid article {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.1rem, 1.7vw, 1.6rem);
+    border: 1px solid #dbe6ee;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px #102a430a;
+}
+.bpo-grid img {
+    width: 100%;
+    height: clamp(10rem, 14vw, 13rem);
+    object-fit: contain;
+    background: #f3f7fa;
+    border-radius: 8px;
+    padding: .5rem .5rem 0;
+    object-position: center bottom;
+}
+.bpo-grid .bpo-workflow {
+    object-position: center;
+    padding-bottom: .5rem;
+}
+.bpo-grid h3 { font-size: 1.2rem; margin: 1.25rem 0 .65rem; }
+.bpo-grid p { color: #486581; font-size: .97rem; margin-bottom: 1.25rem; }
+.bpo-grid a {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    align-self: flex-start;
+    margin-top: auto;
+    color: #006d9b;
+    font-size: .95rem;
+    font-weight: 800;
+}
+.bpo-grid a span:last-child { color: var(--cyan); font-size: 1.4rem; line-height: 1; }
+.bpo-grid a:focus-visible { outline-color: #006d9b; }
+.bpo-grid article:is(:hover, :focus-within) {
+    border-color: var(--cyan);
+    box-shadow: 0 12px 28px #102a4314;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .bpo-grid article { transition: transform .2s, box-shadow .2s, border-color .2s; }
+    .bpo-grid article:is(:hover, :focus-within) { transform: translateY(-4px); }
+}
+@media (max-width: 1099px) {
+    .bpo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+    .bpo-grid { grid-template-columns: 1fr; }
+    .bpo h2 { font-size: clamp(1.8rem, 8vw, 2.25rem); }
+    .bpo-grid img { height: 12rem; }
+}

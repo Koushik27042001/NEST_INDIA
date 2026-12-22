@@ -35,6 +35,8 @@
         <p>We use enquiry information to respond to you and assess your request. Enquiry details are stored in our employee portal database and may be sent to business@nestindia.net using our email delivery provider, Resend.</p>
         <p>We store career applications, interview availability and uploaded resumes for recruitment. Cloudflare Turnstile checks form submissions for automated activity.</p>
         <p>When you consent to publication, your name, role, rating and comments may appear on our reviews page after approval. Please omit confidential information. Earlier private employee feedback stays private.</p>
+        <h2>Aegis assistant</h2>
+        <p>Aegis uses your question and the previous help topic to find relevant NEST guidance. Questions and matching guidance may be sent to Google Gemini to compose a reply. Please leave out personal, confidential and account information. The chat stays in this tab until you clear it or leave the page. Aegis does not access employee records.</p>
         <h2>Access and retention</h2>
         <p>Access is limited through role-based controls. NEST retains submitted information only as long as needed for the stated purpose and applicable record-keeping requirements. Authorized administrators manage and remove records when they are no longer required.</p>
         <p>A keyed network fingerprint is used to limit repeated form submissions; it is retained for up to 24 hours and is not used to identify you.</p>
@@ -42,5 +44,8 @@
         <p>To ask about, correct or request removal of information you submitted, contact <a href="mailto:business@nestindia.net">business@nestindia.net</a>.</p>
     </main>
     <div id="site-footer"></div>
+    <script defer src="js/backend-config.js"></script>
+    <script defer src="js/aegis.js"></script>
+    <nest-aegis></nest-aegis>
 </body>
 </html>

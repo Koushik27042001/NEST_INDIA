@@ -243,4 +243,6 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(function draw(){cx.cl
  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<120){cx.strokeStyle=`rgba(139,107,255,${.35*(1-d/120)})`;cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}
  requestAnimationFrame(draw)})();
 </script>
-<script defer src="js/backend-config.js"></script><script defer src="js/backend.js"></script></body></html>
+<script defer src="js/backend-config.js"></script><script defer src="js/backend.js"></script>    <script defer src="js/aegis.js"></script>
+    <nest-aegis></nest-aegis>
+</body></html>

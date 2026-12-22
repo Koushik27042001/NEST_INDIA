@@ -655,6 +655,8 @@
 <script defer src="js/header.js"></script>
 <script defer src="js/footer.js"></script>
     <link rel="stylesheet" href="css/typography.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;display=swap">
+    <link rel="stylesheet" href="css/home-bpo.css">
 </head>
 
 <body>
@@ -701,16 +703,37 @@
             </div>
         </section>
 
-        <section class="section support-overview" id="business-support" aria-labelledby="support-title">
+        <section class="bpo" id="business-support" aria-labelledby="support-title">
             <div class="shell">
-                <p class="label">Business process outsourcing (BPO)</p>
+                <p class="bpo-label">Business process outsourcing (BPO)</p>
                 <h2 id="support-title">Outsourcing and business support services</h2>
-                <ul class="support-links">
-                    <li><a href="services.html#data-entry">Data Entry &amp; Data Management<span aria-hidden="true">↗</span></a></li>
-                    <li><a href="services.html#document-processing">PDF to Excel, OCR &amp; Document Processing<span aria-hidden="true">↗</span></a></li>
-                    <li><a href="services.html#image-annotation">Image Annotation &amp; Data Labelling<span aria-hidden="true">↗</span></a></li>
-                    <li><a href="services.html#customer-support">Customer Support &amp; Web Tech Support<span aria-hidden="true">↗</span></a></li>
-                </ul>
+                <p class="bpo-intro">Streamline operations, improve productivity and scale your business with reliable outsourcing solutions.</p>
+                <div class="bpo-grid">
+                    <article>
+                        <img src="assets/home/Elite-Professional-Services_Extracted_Images/Isometric%20Data%20Management%20Workspace.png" alt="" loading="lazy" decoding="async">
+                        <h3 id="bpo-data-entry">Data Entry &amp; Data Management</h3>
+                        <p>Accurate data processing, validation and structured database management.</p>
+                        <a href="services.html#data-entry" aria-labelledby="link-data-entry bpo-data-entry"><span id="link-data-entry">Explore service</span> <span aria-hidden="true">&rarr;</span></a>
+                    </article>
+                    <article>
+                        <img src="assets/home/Elite-Professional-Services_Extracted_Images/Isometric%20Document%20Processing%20Workflow.png" class="bpo-workflow" alt="" loading="lazy" decoding="async">
+                        <h3 id="bpo-document-processing">PDF to Excel, OCR &amp; Document Processing</h3>
+                        <p>Transform physical and digital documents into structured, accessible data.</p>
+                        <a href="services.html#document-processing" aria-labelledby="link-document-processing bpo-document-processing"><span id="link-document-processing">Explore service</span> <span aria-hidden="true">&rarr;</span></a>
+                    </article>
+                    <article>
+                        <img src="assets/home/Elite-Professional-Services_Extracted_Images/Isometric%20AI%20Annotation%20Workstation.png" alt="" loading="lazy" decoding="async">
+                        <h3 id="bpo-image-annotation">Image Annotation &amp; Data Labelling</h3>
+                        <p>High-quality annotated datasets for AI and machine learning applications.</p>
+                        <a href="services.html#image-annotation" aria-labelledby="link-image-annotation bpo-image-annotation"><span id="link-image-annotation">Explore service</span> <span aria-hidden="true">&rarr;</span></a>
+                    </article>
+                    <article>
+                        <img src="assets/home/Elite-Professional-Services_Extracted_Images/Isometric%20IT%20Help%20Desk%20Support.png" alt="" loading="lazy" decoding="async">
+                        <h3 id="bpo-customer-support">Customer Support &amp; Web Tech Support</h3>
+                        <p>Responsive customer assistance and dependable technical support solutions.</p>
+                        <a href="services.html#customer-support" aria-labelledby="link-customer-support bpo-customer-support"><span id="link-customer-support">Explore service</span> <span aria-hidden="true">&rarr;</span></a>
+                    </article>
+                </div>
             </div>
         </section>
 
@@ -879,7 +902,7 @@
             ["Mobile Application Development", "Innovation that moves with you.", "We create intuitive mobile applications that connect businesses with customers, employees and operational teams, making essential services accessible wherever they are needed.", "apps", "assets/home/Elite-Professional-Services_Extracted_Images/02-mobile-application.png"],
             ["Custom Software Development", "Built around your business.", "From CASS solutions and payroll management to Human Resource Management Systems and workflow automation, we develop customized software that simplifies complex business operations.", "software", "assets/home/Elite-Professional-Services_Extracted_Images/Isometric%20Laptop%20UI%20Illustration.png"],
             ["Artificial Intelligence & Machine Learning", "Intelligence begins with better data.", "We support AI and machine learning initiatives through structured data annotation, data labeling, dataset preparation and quality-focused data processing services.", "ai", "assets/home/Elite-Professional-Services_Extracted_Images/Isometric%20Neon%20Network%20Hub.png"],
-            ["Telecom Implementation", "Building connections that power tomorrow.", "We support telecommunications infrastructure through site planning, network installation, equipment integration, testing, commissioning and operational services.", "telecom", "assets/home/Elite-Professional-Services_Extracted_Images/07-server-infrastructure.png"],
+            ["Telecom Implementation", "Building connections that power tomorrow.", "We support telecommunications infrastructure through site planning, network installation, equipment integration, testing, commissioning and operational services.", "telecom", "assets/home/Elite-Professional-Services_Extracted_Images/07-server-infrastructure.png?v=27dc8f40"],
             ["Market Research & Data Collection", "Real conversations. Meaningful insights.", "Through Computer-Assisted Personal Interviewing (CAPI) and Computer-Assisted Telephone Interviewing (CATI), we support structured research and reliable data collection.", "research", "assets/home/Elite-Professional-Services_Extracted_Images/08-business-analytics.png"]
         ];
         const $ = s => document.querySelector(s),
@@ -1056,6 +1079,8 @@
             requestAnimationFrame(draw)
         })();
     </script>
+    <script defer src="js/aegis.js"></script>
+    <nest-aegis></nest-aegis>
 </body>
 
 </html>
