@@ -329,85 +329,119 @@
         }
         /* capabilities */
         
-        .caps {
-            display: grid;
-            grid-template-columns: 320px 1fr;
-            gap: 34px;
-            margin-top: 2.4rem
+        #our-services {
+            --site-font: "Manrope", "Segoe UI", sans-serif;
+            font-family: var(--site-font);
+            background: #f4f8fc;
+            color: #10243d;
+            padding: clamp(3.5rem, 7vw, 6rem) 0;
         }
-        
+
+        #our-services .shell { width: min(92%, 1280px); }
+        .services-intro { text-align: center; }
+        .services-intro .label { color: #006d9f; text-transform: uppercase; font-weight: 800; }
+        #services-heading { font-size: clamp(2rem, 3.6vw, 3rem); margin: .75rem 0 1rem; }
+        .services-intro p:last-child {
+            color: #48617a;
+            max-width: 46rem;
+            margin: auto;
+            text-wrap: balance;
+        }
+
+        .caps { margin-top: clamp(2rem, 4vw, 3rem); }
         .tabs {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: .4rem;
+            border-bottom: 1px solid #cbdce9;
+        }
+
+        .tab {
             display: flex;
             flex-direction: column;
-            gap: 8px
-        }
-        
-        .tab {
-            text-align: left;
-            background: none;
-            border: 1px solid var(--line);
-            color: var(--mute);
-            padding: 15px 18px;
-            border-radius: 14px;
-            font: inherit;
-            cursor: pointer;
-            transition: .25s
-        }
-        
-        .tab:hover {
-            color: var(--ink);
-            border-color: var(--a)
-        }
-        
-        .tab[aria-selected=true] {
-            color: var(--ink);
-            background: linear-gradient(90deg, rgba(56, 225, 255, .14), rgba(139, 107, 255, .1));
-            border-color: var(--a);
-            transform: translateX(8px)
-        }
-        
-        .panel {
-            display: none;
-            grid-template-columns: 1fr 1fr;
-            gap: 28px;
             align-items: center;
-            border: 1px solid var(--line);
-            border-radius: 20px;
-            padding: 28px;
-            background: rgba(13, 20, 36, .7);
-            backdrop-filter: blur(8px);
-            animation: fade .45s
+            gap: .65rem;
+            font: 600 .94rem/1.4 var(--site-font);
+            text-wrap: balance;
+            padding: 1rem .5rem;
+            border: none;
+            border-bottom: 3px solid transparent;
+            border-radius: 12px 12px 0 0;
+            background: transparent;
+            color: #395571;
+            cursor: pointer;
         }
-        
-        .panel.on {
-            display: grid
+
+        .tab svg {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.65;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
-        
-        @keyframes fade {
-            from {
-                opacity: 0;
-                transform: translateY(12px)
-            }
+
+        .tab:hover { background: #e9f3fa; }
+        .tab[aria-selected=true] { background: #deeffb; color: #005d93; border-color: #007cb5; }
+        #our-services :focus-visible { outline-color: #006d9f; }
+        #panels { display: grid; margin-top: clamp(2rem, 4vw, 3.5rem); }
+        .panel {
+            grid-area: 1 / 1;
+            visibility: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 6%;
+            width: min(100%, 68rem);
+            margin: auto;
         }
-        
-        .panel h3 {
-            font-size: 1.9rem;
-            margin-bottom: .5rem
+
+        .panel.on { visibility: visible; }
+        .panel img {
+            display: block;
+            width: 100%;
+            height: clamp(18rem, 27vw, 23rem);
+            object-fit: contain;
         }
-        
-        .tag {
-            color: var(--a);
-            margin-bottom: .8rem;
-            font-style: italic
+        .panel h3 { font-size: clamp(1.65rem, 2.6vw, 2.35rem); line-height: 1.17; }
+        .panel p { color: #425d75; }
+        .panel .tag { color: #006d9f; font-weight: 700; margin: .85rem 0; }
+        .panel a {
+            display: inline-flex;
+            align-items: center;
+            gap: .75rem;
+            margin-top: 1.65rem;
+            border-radius: 10px;
+            background: #075990;
+            color: #fff;
+            padding: .85rem 1.2rem;
+            font-weight: 700;
+            font-size: .94rem;
+            line-height: 1.4;
         }
-        
-        .panel p {
-            color: var(--mute)
+        .panel a:hover { background: #103f67; }
+        .panel a span { font-size: 1.25rem; }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .tab { transition: background-color .2s, color .2s, border-color .2s; }
+            .panel.on { animation: service-in .38s ease-out; }
+            @keyframes service-in { from { opacity: 0; transform: translateY(8px); } }
         }
-        
-        .panel .frame {
-            aspect-ratio: 1
+
+        @media (max-width: 1024px) {
+            .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); border: none; }
+            .tab { border-radius: 10px; padding: .75rem .4rem; background: white; }
         }
+
+        @media (max-width: 720px) {
+            .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .tab { font-size: .84rem; gap: .4rem; }
+            .tab svg { width: 23px; height: 23px; }
+            .panel { grid-template-columns: 1fr; gap: 1.5rem; text-align: center; margin-block: 0; align-content: start; }
+            .panel img { grid-row: 1; height: clamp(11rem, 50vw, 15rem); }
+        }
+
         .glass {
             max-width: 620px;
             padding: 40px;
@@ -626,21 +660,7 @@
         }
         
         @media(max-width:900px) {
-            .cols,
-            .caps,
-            .panel {
-                grid-template-columns: 1fr
-            }
-            .tabs {
-                flex-direction: row;
-                overflow-x: auto
-            }
-            .tab {
-                white-space: nowrap
-            }
-            .tab[aria-selected=true] {
-                transform: none
-            }
+            .cols { grid-template-columns: 1fr; }
             .glow {
                 display: none
             }
@@ -819,11 +839,13 @@
             </div>
         </section>
 
-        <section id="our-services" class="section" style="background:var(--bg2)">
+        <section id="our-services" class="section" aria-labelledby="services-heading">
             <div class="shell">
-                <p class="label rv">Our Services</p>
-                <h2 class="rv">Different disciplines. One connected vision.</h2>
-                <p class="rv" style="color:var(--mute);max-width:60ch">We deliver a diverse range of technology and operational services designed to support businesses across industries.</p>
+                <div class="services-intro rv">
+                    <p class="label">Our Services</p>
+                    <h2 id="services-heading">Different disciplines. One connected vision.</h2>
+                    <p>We deliver a diverse range of technology and operational services designed to support businesses across industries.</p>
+                </div>
                 <div class="caps rv">
                     <div class="tabs" role="tablist" aria-label="Capabilities" id="tabs"></div>
                     <div id="panels"></div>
@@ -973,6 +995,14 @@
     <script defer src="js/backend.js"></script>
 <div id="site-footer"></div>
     <script>
+        const serviceIcons = {
+            web: "M3 4h18v16H3zM3 9h18M6 6.5h.1m2.9 0h.1M10 12l-3 2.5 3 2.5m4-5 3 2.5-3 2.5",
+            apps: "M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM10 5h4m-3 14h2",
+            software: "M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16",
+            ai: "M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3",
+            telecom: "M12 10 8 22m4-12 4 12m-7-3h6M8 6a5 5 0 0 0 0 7m8-7a5 5 0 0 1 0 7M5 3a9 9 0 0 0 0 13M19 3a9 9 0 0 1 0 13",
+            research: "M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-2 6 6 6M7 13v-3m3 3V6m3 7V9"
+        };
         const caps = [
             ["Web Development", "Digital experiences that make a difference.", "We develop responsive, performance-focused websites and web applications that strengthen digital presence, improve user experiences and support business objectives.", "web", "assets/home/Elite-Professional-Services_Extracted_Images/01-software-development.png"],
             ["Mobile Application Development", "Innovation that moves with you.", "We create intuitive mobile applications that connect businesses with customers, employees and operational teams, making essential services accessible wherever they are needed.", "apps", "assets/home/Elite-Professional-Services_Extracted_Images/02-mobile-application.png"],
@@ -985,45 +1015,60 @@
             tabs = $("#tabs"),
             panels = $("#panels"),
             esc = s => s.replace(/&/g, "&amp;");
-        caps.forEach((c, i) => {
-            tabs.insertAdjacentHTML("beforeend", `<button class="tab" role="tab" id="t${i}" aria-controls="p${i}" aria-selected="${i==0}" tabindex="${i?-1:0}">${esc(c[0])}</button>`);
-            panels.insertAdjacentHTML("beforeend", `<div class="panel${i?'':' on'}" role="tabpanel" id="p${i}" aria-labelledby="t${i}"><div><h3>${esc(c[0])}</h3><p class="tag">${c[1]}</p><p>${c[2]}</p><a class="link" href="services.html#${c[3]}">Explore ${esc(c[0])}</a></div><div class="frame"><img src="${c[4]}" alt="" loading="lazy"></div></div>`)
+        caps.forEach(([title, tagline, description, id, image], i) => {
+            tabs.insertAdjacentHTML("beforeend", `
+                <button type="button" class="tab" role="tab" id="t${i}" aria-controls="p${i}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${serviceIcons[id]}"/></svg>
+                    ${esc(title)}
+                </button>`);
+            panels.insertAdjacentHTML("beforeend", `
+                <div class="panel${i ? '' : ' on'}" role="tabpanel" id="p${i}" aria-labelledby="t${i}">
+                    <div>
+                        <h3>${esc(title)}</h3>
+                        <p class="tag">${esc(tagline)}</p>
+                        <p>${esc(description)}</p>
+                        <a href="services.html#${id}">Explore ${esc(title)} <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                    <img src="${image}" alt="" loading="lazy" decoding="async">
+                </div>`);
         });
 
+        const capabilities = tabs.parentElement;
+        let selected = 0;
         function pick(i) {
-            document.querySelectorAll(".tab").forEach((t, j) => {
-                t.setAttribute("aria-selected", j == i);
-                t.tabIndex = j == i ? 0 : -1
+            selected = i;
+            Array.from(tabs.children).forEach((tab, j) => {
+                tab.setAttribute("aria-selected", String(j === i));
+                tab.tabIndex = j === i ? 0 : -1;
+                panels.children[j].classList.toggle("on", j === i);
             });
-            document.querySelectorAll(".panel").forEach((p, j) => p.classList.toggle("on", j == i));
-            clearInterval(auto)
         }
+        const motion = matchMedia("(prefers-reduced-motion: reduce)");
+        const auto = setInterval(() => {
+            if (!motion.matches && !document.hidden && !capabilities.matches(":hover, :focus-within")) {
+                pick((selected + 1) % caps.length);
+            }
+        }, 6000);
         tabs.addEventListener("click", e => {
-            const t = e.target.closest(".tab");
-            if (t) pick(+t.id.slice(1))
+            const tab = e.target.closest(".tab");
+            if (!tab) return;
+            clearInterval(auto);
+            pick(+tab.id.slice(1));
         });
         tabs.addEventListener("keydown", e => {
-            const k = {
-                ArrowDown: 1,
-                ArrowRight: 1,
-                ArrowUp: -1,
-                ArrowLeft: -1
+            const columns = getComputedStyle(tabs).gridTemplateColumns.split(" ").length;
+            const step = columns === caps.length ? 1 : columns;
+            const next = {
+                ArrowDown: selected + step, ArrowUp: selected - step,
+                ArrowRight: selected + 1, ArrowLeft: selected - 1,
+                Home: 0, End: caps.length - 1
             }[e.key];
-            if (!k) return;
+            if (next === undefined) return;
             e.preventDefault();
-            const i = (+document.querySelector('.tab[aria-selected=true]').id.slice(1) + k + caps.length) % caps.length;
-            pick(i);
-            $("#t" + i).focus()
+            clearInterval(auto);
+            pick((next + caps.length) % caps.length);
+            tabs.children[selected].focus();
         });
-        let n = 0,
-            auto = setInterval(() => {
-                n = (n + 1) % caps.length;
-                document.querySelectorAll(".tab").forEach((t, j) => {
-                    t.setAttribute("aria-selected", j == n);
-                    t.tabIndex = j == n ? 0 : -1
-                });
-                document.querySelectorAll(".panel").forEach((p, j) => p.classList.toggle("on", j == n))
-            }, 6000);
         /* rotating headline */
         const words = ["Empowering Possibilities.", "Powering Smarter Business.", "Building Stronger Futures.", "Turning Data into Direction."],
             rot = $("#rot");
