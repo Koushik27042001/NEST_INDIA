@@ -713,8 +713,9 @@
         @media (prefers-reduced-motion: no-preference) {
             .partner-slider.ready .partner-grid {
                 display: grid;
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-                animation: partner-slide 24s linear infinite;
+                flex-basis: calc(var(--partner-count) * 25%);
+                grid-template-columns: repeat(var(--partner-count), minmax(0, 1fr));
+                animation: partner-slide calc(var(--partner-count) * 6s) linear infinite;
             }
             @keyframes partner-slide { to { transform: translateX(-100%); } }
         }
@@ -722,10 +723,10 @@
             .partner-slider .partner-track:hover .partner-grid { animation-play-state: paused; }
         }
         @media (max-width: 960px) and (prefers-reduced-motion: no-preference) {
-            .partner-slider.ready .partner-grid { flex-basis: 200%; }
+            .partner-slider.ready .partner-grid { flex-basis: calc(var(--partner-count) * 50%); }
         }
         @media (max-width: 540px) and (prefers-reduced-motion: no-preference) {
-            .partner-slider.ready .partner-grid { flex-basis: 320%; }
+            .partner-slider.ready .partner-grid { flex-basis: calc(var(--partner-count) * 80%); }
         }
 
         .partner-logo {
@@ -823,6 +824,9 @@
                     <div class="partner-track">
                         <ul class="partner-grid">
                             <li><div class="partner-logo"><img src="assets/client_logo/download.png" alt="" loading="lazy"></div><strong>Jio</strong></li>
+                            <li><div class="partner-logo"><img src="assets/client_logo/aditya-birla-group-logo-png_seeklogo-385778.png" alt="" loading="lazy"></div><strong>Aditya Birla Group</strong></li>
+                            <li><div class="partner-logo"><img src="assets/client_logo/logo1.gif" alt="" loading="lazy"></div><strong>Adacell</strong></li>
+                            <li><div class="partner-logo"><img src="assets/client_logo/aqmalpha-B-SGOSRU.png" alt="" loading="lazy"></div><strong>AMS Comtel</strong></li>
                             <li><div class="partner-logo"><img src="assets/client_logo/dhruv_logo.webp" alt="" loading="lazy"></div><strong>Dhruv Research</strong></li>
                             <li><div class="partner-logo"><img src="assets/client_logo/ESOLUTION_LOGO-removebg-preview-2.png" alt="" loading="lazy"></div><strong>E-Solution Infotech</strong><span>Private Limited</span></li>
                             <li><div class="partner-logo"><img src="assets/client_logo/marvelects_logo.png" alt="" loading="lazy"></div><strong>Marvelacts</strong><span>Private Limited</span></li>
@@ -1104,6 +1108,7 @@
         const motion = matchMedia("(prefers-reduced-motion: reduce)");
         const slider = $(".partner-slider");
         const partnerList = slider.querySelector(".partner-grid");
+        slider.style.setProperty("--partner-count", partnerList.children.length);
         // The second copy fills the viewport as the first scrolls out.
         const partnerCopy = partnerList.cloneNode(true);
         partnerCopy.setAttribute("aria-hidden", "true");
