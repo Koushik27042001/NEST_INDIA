@@ -247,7 +247,6 @@
         
         .btn {
             padding: 13px 26px;
-            border-radius: 99px;
             border: 1px solid var(--line);
             transition: .25s;
             position: relative
@@ -366,7 +365,6 @@
             padding: 1rem .5rem;
             border: none;
             border-bottom: 3px solid transparent;
-            border-radius: 12px 12px 0 0;
             background: transparent;
             color: #395571;
             cursor: pointer;
@@ -412,7 +410,6 @@
             align-items: center;
             gap: .75rem;
             margin-top: 1.65rem;
-            border-radius: 10px;
             background: #075990;
             color: #fff;
             padding: .85rem 1.2rem;
@@ -431,7 +428,7 @@
 
         @media (max-width: 1024px) {
             .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); border: none; }
-            .tab { border-radius: 10px; padding: .75rem .4rem; background: white; }
+            .tab { padding: .75rem .4rem; background: white; }
         }
 
         @media (max-width: 720px) {
@@ -711,28 +708,14 @@
             padding: .5rem;
         }
 
-        .partner-toggle {
-            margin: 1rem auto 0;
-            padding: .55rem 1rem;
-            border: 1px solid #ffffff50;
-            border-radius: 2rem;
-            background: transparent;
-            color: var(--ink);
-            font: inherit;
-            font-size: .9rem;
-            cursor: pointer;
-        }
-        .partner-toggle:hover { border-color: var(--a); }
-        .partner-toggle, .partner-grid[aria-hidden] { display: none; }
+        .partner-grid[aria-hidden] { display: none; }
 
         @media (prefers-reduced-motion: no-preference) {
-            .partner-slider.ready .partner-toggle { display: block; }
             .partner-slider.ready .partner-grid {
                 display: grid;
                 grid-template-columns: repeat(4, minmax(0, 1fr));
                 animation: partner-slide 24s linear infinite;
             }
-            .partner-slider.paused .partner-grid { animation-play-state: paused; }
             @keyframes partner-slide { to { transform: translateX(-100%); } }
         }
         @media (hover: hover) {
@@ -752,7 +735,6 @@
             margin-bottom: 1rem;
             padding: .85rem;
             background: #fff;
-            border-radius: 12px;
         }
 
         .partner-logo img {
@@ -846,7 +828,6 @@
                             <li><div class="partner-logo"><img src="assets/client_logo/marvelects_logo.png" alt="" loading="lazy"></div><strong>Marvelacts</strong><span>Private Limited</span></li>
                         </ul>
                     </div>
-                    <button class="partner-toggle" type="button">Pause logos</button>
                 </div>
             </div>
         </section>
@@ -1123,16 +1104,11 @@
         const motion = matchMedia("(prefers-reduced-motion: reduce)");
         const slider = $(".partner-slider");
         const partnerList = slider.querySelector(".partner-grid");
-        const partnerToggle = slider.querySelector(".partner-toggle");
         // The second copy fills the viewport as the first scrolls out.
         const partnerCopy = partnerList.cloneNode(true);
         partnerCopy.setAttribute("aria-hidden", "true");
         partnerList.after(partnerCopy);
         slider.classList.add("ready");
-        partnerToggle.addEventListener("click", () => {
-            const paused = slider.classList.toggle("paused");
-            partnerToggle.textContent = paused ? "Resume logos" : "Pause logos";
-        });
         const auto = setInterval(() => {
             if (!motion.matches && !document.hidden && !capabilities.matches(":hover, :focus-within")) {
                 pick((selected + 1) % caps.length);
