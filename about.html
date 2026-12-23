@@ -87,7 +87,7 @@
         
         .hero {
             position: relative;
-            min-height: 92vh;
+            padding-block: clamp(4rem, 8vw, 8rem);
             display: grid;
             align-items: center;
             overflow: hidden;
@@ -103,7 +103,9 @@
         }
         
         .hero .bg {
-            background-image: linear-gradient(180deg, rgba(7, 11, 20, .55), var(--bg)), url("assets/images/about/about-hero.png")
+            inset: 0;
+            background-image: linear-gradient(100deg, rgba(5, 13, 26, .95), rgba(7, 18, 36, .82) 45%, rgba(7, 18, 36, .42)),
+                url("assets/about-us/case-study-office.8b1c7b5d3c99fe58d3d2.webp")
         }
         
         #net {
@@ -115,7 +117,40 @@
         
         .hero .shell {
             position: relative;
-            z-index: 2
+            z-index: 2;
+            width: min(92%, 1280px);
+            display: grid;
+            grid-template-columns: .95fr 1.05fr;
+            align-items: center;
+            gap: clamp(2rem, 4vw, 4rem);
+        }
+
+        .hero h1 { font-size: clamp(2.75rem, 4.7vw, 4.25rem); }
+        .hero .grad { display: block; }
+        .hero .meeting-photo, .identity-art {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 18px;
+        }
+        .hero .chips a {
+            background: #07132499;
+            border-color: #ffffff50;
+            color: #f1f6ff;
+            padding-inline: .85rem;
+        }
+        .hero .chips a:is(:hover, :focus-visible) { border-color: var(--a); }
+        .identity .shell { width: min(92%, 1280px); }
+        .identity .cols { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 4rem); }
+
+        @media (max-width: 900px) {
+            .hero { padding-block: 3rem; }
+            .hero .shell, .identity .cols { grid-template-columns: 1fr; }
+            .hero .shell { text-align: center; max-width: 42rem; }
+            .hero .lead { margin-inline: auto; }
+            .hero .chips { justify-content: center; }
+            .hero h1 { font-size: clamp(2rem, 8vw, 3.5rem); }
+            .identity-art { grid-row: 1; }
         }
         
         .kicker {
@@ -135,7 +170,7 @@
         .hero p.lead {
             max-width: 600px;
             margin-top: 1.5rem;
-            color: var(--mute);
+            color: #e2ecfa;
             font-size: 1.15rem
         }
         
@@ -630,16 +665,20 @@
     <div id="site-header"></div>
 <main>
         <section class="hero">
-            <div class="bg" data-speed=".25"></div><canvas id="net" aria-hidden="true"></canvas>
+            <div class="bg" aria-hidden="true"></div>
+            <canvas id="net" aria-hidden="true"></canvas>
             <div class="shell">
-                <p class="kicker">ABOUT NORTH EASTERN SERVICES FOR TECHNOLOGY</p>
-                <h1>Progress begins <span class="grad">with purpose.</span></h1>
-                <p class="lead">Connecting technology, infrastructure, intelligence and people to create meaningful solutions for an evolving world.</p>
-                <div class="chips"><a href="#mission">Mission &amp; vision</a><a href="#values">Our values</a><a href="#strength">Our strengths</a><a href="#process">How we work</a></div>
+                <div>
+                    <p class="kicker">ABOUT NORTH EASTERN SERVICES FOR TECHNOLOGY</p>
+                    <h1>Progress begins <span class="grad">with purpose.</span></h1>
+                    <p class="lead">Connecting technology, infrastructure, intelligence and people to create meaningful solutions for an evolving world.</p>
+                    <div class="chips"><a href="#mission">Mission &amp; vision</a><a href="#values">Our values</a><a href="#strength">Our strengths</a><a href="#process">How we work</a></div>
+                </div>
+                <img class="meeting-photo" src="assets/about-us/NEST%20INDIA%20Collaborative%20Office%20Meeting.png" width="1672" height="941" fetchpriority="high" alt="Team meeting at the NEST India office">
             </div>
         </section>
 
-        <section class="section">
+        <section class="section identity" id="identity">
             <div class="shell">
                 <p class="label rv">Our identity</p>
                 <h2 class="rv">More than technology. A connected approach.</h2>
@@ -651,7 +690,7 @@
                         <p>By combining technical knowledge with operational understanding, we aim to support businesses in overcoming challenges, improving efficiency and exploring new opportunities.</p>
                         <p class="pull">At NEST, technology is not simply a service. It is a means of enabling meaningful progress.</p>
                     </div>
-                    <div class="frame tilt"><img src="assets/web_dev/Modern%20Software%20Development%20Workspace.png" alt="" loading="lazy"></div>
+                    <img class="identity-art" src="assets/about-us/NEST%20Connected%20Growth%20Hub.png" width="1752" height="897" loading="lazy" decoding="async" alt="NEST connects digital technology, AI and data services, telecommunications, market research and business processes.">
                 </div>
             </div>
         </section>
@@ -815,7 +854,7 @@
         const $ = s => document.querySelector(s),
             $$ = s => [...document.querySelectorAll(s)];
         /* parallax and reveal */
-        const bgs = $$(".bg");
+        const bgs = $$(".bg[data-speed]");
 
         function onS() {
             
