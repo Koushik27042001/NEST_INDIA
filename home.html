@@ -423,11 +423,72 @@
         }
         /* approach */
         
-        .grid4 {
+        #why-nest {
+            --site-font: "Manrope", "Segoe UI", sans-serif;
+            font-family: var(--site-font);
+            color: #10243d;
+            background: #f4f8fc;
+            padding: 100px 24px;
+        }
+
+        .why-inner {
+            max-width: 1280px;
+            margin-inline: auto;
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-            margin-top: 2rem
+            grid-template-columns: 45% 55%;
+            align-items: center;
+            row-gap: 3rem;
+        }
+
+        .why-intro {
+            grid-column: 1 / -1;
+            text-align: center;
+            text-wrap: balance;
+        }
+
+        #why-nest .why-label {
+            color: #007cb5;
+            text-transform: uppercase;
+            font-size: .8125rem;
+            font-weight: 800;
+            letter-spacing: .16em;
+        }
+
+        #why-heading {
+            font-size: clamp(44px, 3.6vw, 48px);
+            margin: .75rem 0 1rem;
+        }
+
+        .why-intro p:last-child { color: #465b72; text-wrap: balance; }
+        .why-inner img { display: block; width: 100%; height: auto; }
+        .why-features { list-style: none; padding-left: clamp(2rem, 6vw, 5rem); }
+        .why-features li { display: flex; gap: 1.25rem; padding-block: 1.4rem; }
+        .why-features li + li { border-top: 1px solid #d6e2ee; }
+        .why-features li:first-child { padding-top: 0; }
+        .why-features li:last-child { padding-bottom: 0; }
+
+        .why-features svg {
+            flex: none;
+            width: 32px;
+            height: 32px;
+            color: #007cb5;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+            stroke-linejoin: round;
+            stroke-linecap: round;
+        }
+
+        .why-features h3 { font-size: 20px; font-weight: 600; margin-bottom: .35rem; }
+        .why-features p { color: #64748b; font-size: 1rem; line-height: 1.6; }
+
+        @media (max-width: 860px) {
+            #why-nest { padding-block: 4rem; }
+            .why-inner { max-width: 38rem; grid-template-columns: 1fr; row-gap: 2rem; }
+            #why-heading { font-size: clamp(2rem, 6vw, 44px); }
+            .why-features { padding-left: 0; }
+            .why-features li { gap: 1rem; padding-block: 1.15rem; }
+            .why-features svg { width: 27px; height: 27px; }
         }
         
         .card {
@@ -570,9 +631,6 @@
             .panel {
                 grid-template-columns: 1fr
             }
-            .grid4 {
-                grid-template-columns: 1fr 1fr
-            }
             .tabs {
                 flex-direction: row;
                 overflow-x: auto
@@ -585,12 +643,6 @@
             }
             .glow {
                 display: none
-            }
-        }
-        
-        @media(max-width:560px) {
-            .grid4 {
-                grid-template-columns: 1fr
             }
         }
         
@@ -668,7 +720,7 @@
 <script defer src="js/header.js"></script>
 <script defer src="js/footer.js"></script>
     <link rel="stylesheet" href="css/typography.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="css/home-bpo.css">
 </head>
 
@@ -843,28 +895,44 @@
             </div>
         </section>
 
-        <section id="why-nest" class="section">
-            <div class="shell">
-                <p class="label rv">Why Choose NEST</p>
-                <h2 class="rv">A better way to move forward.</h2>
-                <div class="grid4 rv">
-                    <div class="card">
-                        <h3>Multidisciplinary Expertise</h3>
-                        <p>Connecting software, intelligent data, infrastructure and research capabilities through a unified business approach.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Business-Centric Solutions</h3>
-                        <p>Understanding individual business requirements and developing solutions around real operational challenges.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Quality &amp; Precision</h3>
-                        <p>Maintaining attention to detail, consistency and professional execution across our services.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Collaborative Delivery</h3>
-                        <p>Working alongside clients to understand objectives, align expectations and support effective implementation.</p>
-                    </div>
+        <section id="why-nest" aria-labelledby="why-heading">
+            <div class="why-inner">
+                <div class="why-intro rv">
+                    <p class="why-label">Why Choose NEST</p>
+                    <h2 id="why-heading">A better way to move forward.</h2>
+                    <p>Built around your business. Driven by expertise. Focused on results.</p>
                 </div>
+                <img class="rv" src="assets/home/Elite-Professional-Services_Extracted_Images/Innovation%20Network_%20Ideas%20in%20Motion.png" width="1774" height="887" loading="lazy" decoding="async" alt="">
+                <ul class="why-features rv">
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+                        <div>
+                            <h3>Multidisciplinary Expertise</h3>
+                            <p>Integrated capabilities across technology, data, infrastructure and research.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="13" r="9"/><circle cx="11" cy="13" r="5"/><path d="m11 13 7-7m0 0V3l3-2v3h2l-2 2z"/></svg>
+                        <div>
+                            <h3>Business-Centric Solutions</h3>
+                            <p>Tailored solutions built around real business challenges.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5.5v6c0 5 4 8.5 8.5 10.5 4.5-2 8.5-5.5 8.5-10.5v-6zM8 12l3 3 5-6"/></svg>
+                        <div>
+                            <h3>Quality &amp; Precision</h3>
+                            <p>Consistent standards, accuracy and professional execution.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 7m2 2a6 6 0 0 1 4 6"/></svg>
+                        <div>
+                            <h3>Collaborative Delivery</h3>
+                            <p>Working together to achieve shared business objectives.</p>
+                        </div>
+                    </li>
+                </ul>
             </div>
         </section>
 
