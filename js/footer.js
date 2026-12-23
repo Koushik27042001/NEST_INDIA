@@ -7,20 +7,20 @@
       <address class="footer-contact" aria-label="Contact NEST India">
         <div>
           <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H4a2 2 0 0 0-2 2c0 9 8 17 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a15 15 0 0 1-7-7l2-2-2-5Z"/></svg>
-          <div><strong>Call us</strong>
+          <div><strong>Contact us</strong>
             <a href="tel:+919007009361">+91 90070 09361</a>
             <a href="tel:+919007009341">+91 90070 09341</a>
           </div>
         </div>
         <div>
           <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>
-          <div><strong>Email us</strong>
+          <div><strong>Mail us</strong>
             <a href="mailto:business@nestindia.net">business@nestindia.net</a>
           </div>
         </div>
         <div>
           <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>
-          <div><strong>Kolkata office</strong>
+          <div><strong>H.O</strong>
             MRAJ Premier Building, 4th Floor<br>EN 37, Salt Lake Sector 5, Kolkata 700091, India
           </div>
         </div>
