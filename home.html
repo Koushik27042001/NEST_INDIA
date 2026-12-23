@@ -158,40 +158,55 @@
         /* hero */
         
         .hero {
+            --a: #0063b6;
+            --b: #0084bd;
+            --mute: #354e68;
             position: relative;
-            min-height: 100vh;
             display: grid;
             align-items: center;
             overflow: hidden;
-            background: #050810
+            background: white;
+            color: #102a43;
         }
-        
-        .bg {
+
+        .hero-art {
             position: absolute;
-            inset: -8% 0;
-            background-size: cover;
-            background-position: center;
-            will-change: transform
-        }
-        
-        .hero .bg {
-            background-repeat: no-repeat;
-            inset: 4% 4% 4% 54%;
-            background-size: contain;
-            opacity: .45;
+            right: 0;
+            bottom: 0;
+            width: 71%;
+            height: auto;
+            mask-image: linear-gradient(to right, transparent 12%, #0001 21%, black 33%),
+                        linear-gradient(to bottom, transparent, black 12%);
+            mask-composite: intersect;
         }
 
-        .hero .bg {
-            background-image: url("assets/home/Elite-Professional-Services_Extracted_Images/Isometric%20Neon%20Network%20Hub.png");
+        .hero .shell {
+            position: relative;
+            z-index: 2;
+            width: 89%;
+            min-height: 40vw;
+            display: grid;
+            align-content: center;
+            padding-block: clamp(3rem, 5vw, 6rem);
         }
 
-        @media (max-width: 900px) {
-            .hero .bg {
-                inset: 5%;
-                opacity: .15;
-            }
+        .hero .shell > * { max-width: min(43vw, 42rem); }
+        .hero .shell > .hero-copy { max-width: min(38vw, 36rem); }
+        .hero h1 { font-size: clamp(2.6rem, 4vw, 4.2rem); }
+        .hero .rot { min-height: 2.2em; text-wrap: balance; }
+        .hero .btn { border-color: #8ca9c3; }
+        .hero .btn.main { color: white; background: #07599e; }
+
+        @media (max-width: 960px) {
+            .hero .shell { justify-items: center; text-align: center; padding-block: 2.5rem 1rem; }
+            .hero .shell > *, .hero .shell > .hero-copy { max-width: min(100%, 37rem); }
+            .hero .rot { max-width: 16ch; margin-inline: auto; }
+            .hero h1 { font-size: clamp(1.85rem, 7vw, 3rem); }
+            .hero .btns { justify-content: center; margin-top: 1.25rem; gap: .65rem; }
+            .hero .btn { padding: .75rem 1rem; font-size: .92rem; }
+            .hero-art { position: relative; width: 100%; mask-image: none; }
         }
-        
+
         #net {
             position: absolute;
             inset: 0;
@@ -199,10 +214,7 @@
             height: 100%
         }
         
-        .hero .shell {
-            position: relative;
-            z-index: 2
-        }
+
         
         .hero p.kicker {
             color: var(--a);
@@ -253,37 +265,7 @@
             box-shadow: 0 10px 30px rgba(56, 225, 255, .2)
         }
         
-        .scroll {
-            position: absolute;
-            bottom: 26px;
-            left: 50%;
-            z-index: 2;
-            width: 22px;
-            height: 36px;
-            border: 2px solid var(--mute);
-            border-radius: 12px;
-            transform: translateX(-50%)
-        }
-        
-        .scroll::after {
-            content: "";
-            position: absolute;
-            left: 50%;
-            top: 6px;
-            width: 3px;
-            height: 7px;
-            margin-left: -1.5px;
-            background: var(--a);
-            border-radius: 2px;
-            animation: sc 1.6s infinite
-        }
-        
-        @keyframes sc {
-            50% {
-                transform: translateY(10px);
-                opacity: .2
-            }
-        }
+
         /* sections */
         
         .section {
@@ -696,7 +678,7 @@
     <div id="site-header"></div>
 <main>
         <section id="hero" class="hero">
-            <div class="bg" data-speed=".25"></div><canvas id="net" aria-hidden="true"></canvas>
+            <canvas id="net" aria-hidden="true"></canvas>
             <div class="shell">
                 <p class="kicker">NORTH EASTERN SERVICES FOR TECHNOLOGY</p>
                 <h1>Connecting Technology.<span class="rot" id="rot" aria-live="off">Empowering Possibilities.</span></h1>
@@ -705,7 +687,8 @@
                     <div class="btns"><a class="btn main" href="services.html">Explore our services</a><a class="btn" href="about.html">Discover NEST</a></div>
                 </div>
             </div>
-            <span class="scroll" aria-hidden="true"></span></section>
+            <img class="hero-art" src="assets/home/Elite-Professional-Services_Extracted_Images/Modern%20Tech%20Teamwork%20Solutions%20Illustration.png" width="1774" height="887" fetchpriority="high" alt="NEST team collaborating on customer support and data analysis">
+        </section>
 
         <section class="section home-trust" id="trusted-clients" aria-labelledby="trusted-heading">
             <div class="shell">
@@ -998,21 +981,7 @@
             rot.textContent = words[wi].slice(0, ci) || "\u00a0";
             setTimeout(tick, del ? 25 : 55)
         })();
-        /* scroll: parallax and reveal */
-        const bgs = [...document.querySelectorAll(".bg")];
-
-        function onS() {
-
-            
-            bgs.forEach(b => {
-                const r = b.parentElement.getBoundingClientRect();
-                if (r.bottom > 0 && r.top < innerHeight) b.style.transform = `translateY(${-r.top*b.dataset.speed}px)`
-            })
-        }
-        addEventListener("scroll", onS, {
-            passive: true
-        });
-        onS();
+        /* Reveal sections as they enter the viewport. */
         const io = new IntersectionObserver(es => es.forEach(e => {
             if (e.isIntersecting) {
                 e.target.classList.add("in");
