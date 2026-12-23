@@ -94,7 +94,8 @@
         add(faq, 'summary', line);
         add(faq, 'p', lines[++i]);
       } else if (line === 'Visit: https://nestindia.net/') {
-        const contact = add(copy, 'a', 'Contact NEST India →');
+        const contact = add(copy, 'a', 'Contact NEST India ');
+        add(contact, 'span', '→').className = 'button-arrow';
         contact.className = 'cta';
         contact.href = 'contact.html#enquiry';
       } else {

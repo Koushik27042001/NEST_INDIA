@@ -689,7 +689,6 @@
             color: var(--mute);
         }
 
-        .partner-grid,
         .work-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
@@ -697,14 +696,53 @@
             margin-top: 2rem;
         }
 
+        .partner-slider { margin-top: 2rem; }
+        .partner-track { display: flex; overflow: hidden; }
         .partner-grid {
+            flex: 0 0 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
             padding: 0;
             list-style: none;
+            text-align: center;
         }
 
         .partner-grid li {
-            padding: 1rem;
-            border: 1px solid var(--line);
+            padding: .5rem;
+        }
+
+        .partner-toggle {
+            margin: 1rem auto 0;
+            padding: .55rem 1rem;
+            border: 1px solid #ffffff50;
+            border-radius: 2rem;
+            background: transparent;
+            color: var(--ink);
+            font: inherit;
+            font-size: .9rem;
+            cursor: pointer;
+        }
+        .partner-toggle:hover { border-color: var(--a); }
+        .partner-toggle, .partner-grid[aria-hidden] { display: none; }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .partner-slider.ready .partner-toggle { display: block; }
+            .partner-slider.ready .partner-grid {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                animation: partner-slide 24s linear infinite;
+            }
+            .partner-slider.paused .partner-grid { animation-play-state: paused; }
+            @keyframes partner-slide { to { transform: translateX(-100%); } }
+        }
+        @media (hover: hover) {
+            .partner-slider .partner-track:hover .partner-grid { animation-play-state: paused; }
+        }
+        @media (max-width: 960px) and (prefers-reduced-motion: no-preference) {
+            .partner-slider.ready .partner-grid { flex-basis: 200%; }
+        }
+        @media (max-width: 540px) and (prefers-reduced-motion: no-preference) {
+            .partner-slider.ready .partner-grid { flex-basis: 320%; }
         }
 
         .partner-logo {
@@ -714,6 +752,7 @@
             margin-bottom: 1rem;
             padding: .85rem;
             background: #fff;
+            border-radius: 12px;
         }
 
         .partner-logo img {
@@ -798,11 +837,17 @@
                 <p class="label">Our Trusted Partners</p>
                 <h2 id="trusted-heading">Trusted by Businesses That Think Ahead.</h2>
                 <p>Strong partnerships. Shared ambitions. Meaningful results.</p>
-                <ul class="partner-grid">
-                    <li><div class="partner-logo"><img src="assets/client_logo/dhruv_logo.webp" alt="" loading="lazy"></div><strong>Dhruv Research</strong></li>
-                    <li><div class="partner-logo"><img src="assets/client_logo/ESOLUTION_LOGO-removebg-preview-2.png" alt="" loading="lazy"></div><strong>E-Solution Infotech</strong><span>Private Limited</span></li>
-                    <li><div class="partner-logo"><img src="assets/client_logo/marvelects_logo.png" alt="" loading="lazy"></div><strong>Marvelacts</strong><span>Private Limited</span></li>
-                </ul>
+                <div class="partner-slider">
+                    <div class="partner-track">
+                        <ul class="partner-grid">
+                            <li><div class="partner-logo"><img src="assets/client_logo/download.png" alt="" loading="lazy"></div><strong>Jio</strong></li>
+                            <li><div class="partner-logo"><img src="assets/client_logo/dhruv_logo.webp" alt="" loading="lazy"></div><strong>Dhruv Research</strong></li>
+                            <li><div class="partner-logo"><img src="assets/client_logo/ESOLUTION_LOGO-removebg-preview-2.png" alt="" loading="lazy"></div><strong>E-Solution Infotech</strong><span>Private Limited</span></li>
+                            <li><div class="partner-logo"><img src="assets/client_logo/marvelects_logo.png" alt="" loading="lazy"></div><strong>Marvelacts</strong><span>Private Limited</span></li>
+                        </ul>
+                    </div>
+                    <button class="partner-toggle" type="button">Pause logos</button>
+                </div>
             </div>
         </section>
 
@@ -830,25 +875,25 @@
                         <img src="assets/home/Elite-Professional-Services_Extracted_Images/Isometric%20Data%20Management%20Workspace.png" alt="" loading="lazy" decoding="async">
                         <h3 id="bpo-data-entry">Data Entry &amp; Data Management</h3>
                         <p>Accurate data processing, validation and structured database management.</p>
-                        <a href="services.html#data-entry" aria-labelledby="link-data-entry bpo-data-entry"><span id="link-data-entry">Explore service</span> <span aria-hidden="true">&rarr;</span></a>
+                        <a href="services.html#data-entry" aria-labelledby="link-data-entry bpo-data-entry"><span id="link-data-entry">Explore service</span> <span class="button-arrow" aria-hidden="true">&rarr;</span></a>
                     </article>
                     <article>
                         <img src="assets/home/Elite-Professional-Services_Extracted_Images/Isometric%20Document%20Processing%20Workflow.png" class="bpo-workflow" alt="" loading="lazy" decoding="async">
                         <h3 id="bpo-document-processing">PDF to Excel, OCR &amp; Document Processing</h3>
                         <p>Transform physical and digital documents into structured, accessible data.</p>
-                        <a href="services.html#document-processing" aria-labelledby="link-document-processing bpo-document-processing"><span id="link-document-processing">Explore service</span> <span aria-hidden="true">&rarr;</span></a>
+                        <a href="services.html#document-processing" aria-labelledby="link-document-processing bpo-document-processing"><span id="link-document-processing">Explore service</span> <span class="button-arrow" aria-hidden="true">&rarr;</span></a>
                     </article>
                     <article>
                         <img src="assets/home/Elite-Professional-Services_Extracted_Images/Isometric%20AI%20Annotation%20Workstation.png" alt="" loading="lazy" decoding="async">
                         <h3 id="bpo-image-annotation">Image Annotation &amp; Data Labelling</h3>
                         <p>High-quality annotated datasets for AI and machine learning applications.</p>
-                        <a href="services.html#image-annotation" aria-labelledby="link-image-annotation bpo-image-annotation"><span id="link-image-annotation">Explore service</span> <span aria-hidden="true">&rarr;</span></a>
+                        <a href="services.html#image-annotation" aria-labelledby="link-image-annotation bpo-image-annotation"><span id="link-image-annotation">Explore service</span> <span class="button-arrow" aria-hidden="true">&rarr;</span></a>
                     </article>
                     <article>
                         <img src="assets/home/Elite-Professional-Services_Extracted_Images/Isometric%20IT%20Help%20Desk%20Support.png" alt="" loading="lazy" decoding="async">
                         <h3 id="bpo-customer-support">Customer Support &amp; Web Tech Support</h3>
                         <p>Responsive customer assistance and dependable technical support solutions.</p>
-                        <a href="services.html#customer-support" aria-labelledby="link-customer-support bpo-customer-support"><span id="link-customer-support">Explore service</span> <span aria-hidden="true">&rarr;</span></a>
+                        <a href="services.html#customer-support" aria-labelledby="link-customer-support bpo-customer-support"><span id="link-customer-support">Explore service</span> <span class="button-arrow" aria-hidden="true">&rarr;</span></a>
                     </article>
                 </div>
             </div>
@@ -896,7 +941,7 @@
                         <img class="workforce-icon" src="assets/icon/temp_stuffing.png" alt="">
                         <h3>Temp Staffing</h3>
                         <p>End-to-end staff augmentation solutions, from PAN-India sourcing and deployment to payroll, compliance, benefits and employee engagement, with tech-enabled HR workflow automation.</p>
-                        <a href="contact.html">Enquire about Temp Staffing<span aria-hidden="true"> →</span></a>
+                        <a href="contact.html">Enquire about Temp Staffing <span class="button-arrow" aria-hidden="true">→</span></a>
                     </article>
                     <article class="workforce-card" id="permanent-recruitment">
                         <div class="workforce-media">
@@ -905,7 +950,7 @@
                         <img class="workforce-icon" src="assets/icon/Layer_1.png" alt="">
                         <h3>Permanent Recruitment</h3>
                         <p>Powerful, tech-savvy permanent recruitment solutions, including Search &amp; Selection, Recruitment Process Outsourcing (RPO), Vendor-on-Premise and Project Hiring, with a focus on business impact.</p>
-                        <a href="contact.html">Enquire about Permanent Recruitment<span aria-hidden="true"> →</span></a>
+                        <a href="contact.html">Enquire about Permanent Recruitment <span class="button-arrow" aria-hidden="true">→</span></a>
                     </article>
                     <article class="workforce-card" id="payroll-management">
                         <div class="workforce-media">
@@ -914,7 +959,7 @@
                         <img class="workforce-icon" src="assets/icon/Frame-11.png" alt="">
                         <h3>Payroll Management</h3>
                         <p>We streamline and automate the management of employee salaries, benefits and tax deductions to ensure accurate and timely payroll processing, 100% compliance with regulations and a reduced administrative burden.</p>
-                        <a href="contact.html">Enquire about Payroll Management<span aria-hidden="true"> →</span></a>
+                        <a href="contact.html">Enquire about Payroll Management <span class="button-arrow" aria-hidden="true">→</span></a>
                     </article>
                 </div>
             </div>
@@ -1059,7 +1104,7 @@
                         <h3>${esc(title)}</h3>
                         <p class="tag">${esc(tagline)}</p>
                         <p>${esc(description)}</p>
-                        <a href="services.html#${id}">Explore ${esc(title)} <span aria-hidden="true">&rarr;</span></a>
+                        <a href="services.html#${id}">Explore ${esc(title)} <span class="button-arrow" aria-hidden="true">&rarr;</span></a>
                     </div>
                     <img src="${image}" alt="" loading="lazy" decoding="async">
                 </div>`);
@@ -1076,6 +1121,18 @@
             });
         }
         const motion = matchMedia("(prefers-reduced-motion: reduce)");
+        const slider = $(".partner-slider");
+        const partnerList = slider.querySelector(".partner-grid");
+        const partnerToggle = slider.querySelector(".partner-toggle");
+        // The second copy fills the viewport as the first scrolls out.
+        const partnerCopy = partnerList.cloneNode(true);
+        partnerCopy.setAttribute("aria-hidden", "true");
+        partnerList.after(partnerCopy);
+        slider.classList.add("ready");
+        partnerToggle.addEventListener("click", () => {
+            const paused = slider.classList.toggle("paused");
+            partnerToggle.textContent = paused ? "Resume logos" : "Pause logos";
+        });
         const auto = setInterval(() => {
             if (!motion.matches && !document.hidden && !capabilities.matches(":hover, :focus-within")) {
                 pick((selected + 1) % caps.length);

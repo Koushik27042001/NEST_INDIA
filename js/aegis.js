@@ -57,6 +57,12 @@ class NestAegis extends HTMLElement {
           .launch:hover,.actions button:hover,.send:hover{transform:translateY(-2px)}
         }
         @media(max-width:600px){.launch{padding:12px}.launch span{display:none}}
+        :host(:not([surface])) :is(button,.actions a){border-radius:0}
+        .source-arrow{display:inline-block}
+        @media(prefers-reduced-motion:no-preference){
+          .source-arrow{transition:transform .22s ease-out}
+          a:is(:hover,:focus-visible) .source-arrow{transform:translateX(6px)}
+        }
         @media print{:host{display:none}}
       </style>
       <button class="launch" aria-label="Ask Aegis" aria-expanded="false" aria-controls="chat">
@@ -118,7 +124,9 @@ class NestAegis extends HTMLElement {
           };
           else add(actions, "span", source.title);
         } else if (/^[a-z-]+\.html(#[a-z-]+)?$/.test(source.href)) {
-          add(actions, "a", source.title + " →").href = source.href;
+          const link = add(actions, "a", source.title + " ");
+          link.href = source.href;
+          add(link, "span", "→", "source-arrow").setAttribute("aria-hidden", "true");
         }
       }
     }

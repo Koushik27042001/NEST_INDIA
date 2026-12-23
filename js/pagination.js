@@ -29,7 +29,12 @@ window.listingPages = (nav, onPage) => {
 
     function link(target, label, name) {
       const item = document.createElement('a');
-      item.textContent = label;
+      if (name === 'Next page') {
+        const arrow = document.createElement('span');
+        arrow.className = 'button-arrow';
+        arrow.textContent = label;
+        item.append(arrow);
+      } else item.textContent = label;
       item.dataset.action = name || String(target);
       item.dataset.page = target;
       item.setAttribute('aria-label', name || 'Page ' + target);
