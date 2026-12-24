@@ -64,6 +64,14 @@ h2{font-size:clamp(2rem,4.4vw,3.2rem);margin-bottom:1.2rem}
 .seg button[aria-selected=true]{background:linear-gradient(90deg,var(--a),var(--b));color:#021018;font-weight:600}
 .sp{display:none;animation:fade .5s}.sp.on{display:grid}
 /* openings */
+#openings article{scroll-margin-top:6rem;background:var(--bg2)}
+#openings article:target{outline:1px solid var(--a)}
+.job-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.job-header h3{font-size:clamp(1.55rem,3vw,2.1rem)}
+.job-header .btn{padding:8px 20px;color:var(--a);border-color:currentColor}
+.job-share-status:not(:empty){color:var(--a);margin-bottom:1rem}
+.job-share-status input{display:block;width:100%;margin-top:.4rem;padding:.6rem;font:inherit}
+#openings article>a{display:inline-block;margin-top:1rem;color:var(--a);text-decoration:underline}
 .open{border:1px dashed var(--a);border-radius:20px;padding:34px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap;background:rgba(56,225,255,.05)}
 .open p{color:var(--mute);max-width:56ch}.open p:first-child{color:var(--ink);font-size:1.15rem;margin-bottom:.4rem}
 .pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--a);margin-right:10px;animation:pl 1.8s infinite}

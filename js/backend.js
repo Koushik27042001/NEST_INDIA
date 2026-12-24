@@ -43,6 +43,47 @@
   };
   init();
 
+  function addJobSharing(post, title, id) {
+    if (!/^[a-f0-9]{24}$/i.test(id)) return;
+    post.id = "job-" + id;
+    const url = new URL(document.querySelector('link[rel="canonical"]').href);
+    url.hash = post.id;
+    const header = document.createElement("div");
+    header.className = "job-header";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn";
+    button.textContent = "Share job";
+    button.setAttribute("aria-label", "Share job: " + title.textContent);
+    const status = document.createElement("div");
+    status.className = "job-share-status";
+    status.setAttribute("role", "status");
+    header.append(title, button);
+    post.prepend(header, status);
+    button.onclick = async () => {
+      status.replaceChildren();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: title.textContent + " | NEST India", url: url.href });
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url.href);
+        status.textContent = "Job link copied.";
+      } catch {
+        const input = document.createElement("input");
+        input.readOnly = true;
+        input.value = url.href;
+        input.setAttribute("aria-label", "Job link");
+        status.append("Copy this job link", input);
+        input.select();
+      }
+    };
+  }
+
   document.querySelectorAll("[data-feed]").forEach(async section => {
     const kind = section.dataset.feed;
     try {
@@ -50,7 +91,7 @@
       if (!items.length) return;
       section.hidden = false;
       if (kind === "vacancies") document.querySelector("#openings .open").style.display = "none";
-      for (const { fields } of items) {
+      for (const { _id, fields } of items) {
         const post = document.createElement("article");
         const title = document.createElement("h3");
         title.textContent = fields.title;
@@ -60,6 +101,7 @@
         post.style.cssText = "margin:1rem auto;padding:1rem;border:1px solid #8794aa66;border-radius:12px;overflow-wrap:anywhere";
         post.append(title, body);
         if (kind === "vacancies") {
+          addJobSharing(post, title, _id);
           const select = form.elements.vacancy;
           select.add(new Option(fields.title, fields.title));
           const link = document.createElement("a");
@@ -69,6 +111,10 @@
           post.append(link);
         }
         section.append(post);
+      }
+      if (kind === "vacancies" && location.hash.startsWith("#job-")) {
+        const target = document.getElementById(location.hash.slice(1));
+        if (section.contains(target)) target.scrollIntoView({ behavior: "instant" });
       }
     } catch {
       if (kind === "vacancies") document.querySelector("#openings .open p").textContent = "Vacancies could not be loaded.";
