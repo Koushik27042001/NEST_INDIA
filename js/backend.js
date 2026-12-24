@@ -88,7 +88,11 @@
     const kind = section.dataset.feed;
     try {
       const items = await request(kind);
-      if (!items.length) return;
+      if (!items.length) {
+        if (kind === 'vacancies') document.querySelector('#openings .open p').textContent =
+          'There are no published vacancies right now. You can still submit a general application.';
+        return;
+      }
       section.hidden = false;
       if (kind === "vacancies") document.querySelector("#openings .open").style.display = "none";
       for (const { _id, fields } of items) {
