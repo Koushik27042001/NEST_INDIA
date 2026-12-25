@@ -32,6 +32,20 @@
         </a>
           <p>NEST INDIA provides Data Management, Digital Support, Labour Law &amp; Industrial Compliance, Staffing &amp; Recruitment, HR Outsourcing, BPO Services, CATI Surveys, Data Collection, Customer Support and Document Processing solutions.</p>
           <a class="site-connect" href="contact.html#enquiry">Business Enquiries <span class="button-arrow" aria-hidden="true">&nearr;</span></a>
+          <div class="footer-social" role="group" aria-label="Social media">
+            <svg role="img" aria-label="Facebook" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14 22v-9h3.2l.5-3.6H14V7.1c0-1.1.3-1.8 1.9-1.8h2V2.2C17.5 2.1 16.3 2 15 2c-3 0-5 1.8-5 5v2.4H7V13h3v9z"/>
+            </svg>
+            <svg role="img" aria-label="Instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4.25"/>
+              <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+            </svg>
+            <svg role="img" aria-label="LinkedIn" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="4.5" cy="4.5" r="2.25"/>
+              <path d="M2.5 8.5h4V22h-4zm7 0h3.8v1.8c.7-1.2 2.1-2.1 4-2.1 4 0 4.7 2.6 4.7 6.1V22h-4v-6.9c0-1.7 0-3.5-2.2-3.5s-2.3 1.9-2.3 3.4v7h-4z"/>
+            </svg>
+          </div>
         </div>
         <nav aria-label="Explore NEST">
           <h2>Explore NEST</h2>
