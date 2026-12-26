@@ -77,6 +77,7 @@
       </div>
       <div class="site-footer-legal">
         <p>&copy; 2026 North Eastern Services for Technology (NEST). All rights reserved.</p>
+        <strong>GSTIN 19CMBPS5758N1Z4</strong>
         <a href="privacy.html">Privacy Notice</a>
         <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
       </div>
