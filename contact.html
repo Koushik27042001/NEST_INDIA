@@ -919,6 +919,18 @@ panels.addEventListener("click",e=>{const a=e.target.closest("a[data-type]");if(
 const sv=$("#service");services.forEach(s=>sv.add(new Option(s)));
 $("#type").onchange=e=>{const v=e.target.value;sv.disabled=v=="Career Enquiry"||v=="Partnership"||v=="General Information";if(sv.disabled)sv.value=""};
 $("#msg").oninput=e=>$("#count").textContent=e.target.value.length+" / 1000";
+const productKey = new URLSearchParams(location.search).get("product");
+const products = new Map([
+  ["tracker", "NEST Employee Tracker"], ["crm", "NEST CRM"],
+  ["payroll", "NEST Payroll"], ["bi", "NEST Business Intelligence"]
+]);
+if (products.has(productKey) && !$("#msg").value) {
+  $("#type").value = "Business Enquiry";
+  $("#type").dispatchEvent(new Event("change"));
+  sv.value = { tracker: "HRMS", payroll: "Payroll Management" }[productKey] || "Other";
+  $("#msg").value = "I’d like to schedule a demo of " + products.get(productKey) + ". Please contact me about available times.";
+  $("#msg").dispatchEvent(new Event("input"));
+}
 // validation
 const rules={name:v=>v.trim()?"":"Enter your full name.",email:v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"":"Enter a valid email address, like name@company.com.",type:v=>v?"":"Select an enquiry type.",msg:v=>v.trim().length>=10?"":"Tell us a little more (at least 10 characters).",consent:(v,el)=>el.checked?"":"Please agree so we can respond to you."};
 const form=$("#form");

@@ -40,6 +40,7 @@
           </li>
         </ul>
       </details>
+      <a href="products.html">Products</a>
       <details class="site-menu insights-menu">
         <summary>Insights</summary>
         <ul class="site-dropdown insights-dropdown">
