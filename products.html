@@ -32,16 +32,18 @@
       --nest-max: 1180px;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    html { scroll-behavior: smooth; background: var(--nest-bg); }
     body { margin: 0; background: var(--nest-bg); color: var(--nest-text); }
     body, button, input, select, textarea { font-family: inherit; }
     a { color: inherit; }
     button, input, select, textarea { font: inherit; }
     button, a { -webkit-tap-highlight-color: transparent; }
-    .products { overflow: clip; }
+    .products { color-scheme: dark; }
+    .products h3 { line-height: 1.25; letter-spacing: -.025em; }
+    .products :is(h1,h2,h3) { text-wrap: balance; }
+    .products [hidden] { display: none; }
     .shell { width: min(var(--nest-max), calc(100% - 44px)); margin-inline: auto; }
-    .section { padding: 100px 0; position: relative; }
-    .section.compact { padding: 76px 0; }
+    .section { padding-block: clamp(44px,5.5vw,80px); position: relative; }
     .section-kicker {
       display: inline-flex; align-items: center; gap: 9px; color: var(--nest-cyan);
       font-size: .76rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
@@ -51,7 +53,7 @@
     .section-heading { max-width: 760px; margin-bottom: 38px; }
     .section-heading h2 { font-size: clamp(2rem, 4.4vw, 3.35rem); line-height: 1.08; letter-spacing: -.045em; margin: 0 0 17px; }
     .section-heading p { color: var(--nest-muted); line-height: 1.8; font-size: 1.02rem; margin: 0; max-width: 680px; }
-    .gradient-text { background: linear-gradient(100deg, #f3fbf8 10%, var(--nest-cyan) 75%); color: transparent; background-clip: text; -webkit-background-clip: text; }
+    .gradient-text { font-style: normal; background: linear-gradient(100deg, #f3fbf8 10%, var(--nest-cyan) 75%); color: transparent; background-clip: text; -webkit-background-clip: text; }
     .nest-btn {
       display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 49px;
       padding: 0 20px; border: 1px solid transparent; border-radius: 12px; text-decoration: none;
@@ -65,8 +67,8 @@
     .nest-btn svg { width: 17px; height: 17px; }
     .nest-icon { width: 23px; height: 23px; display: inline-block; flex: 0 0 auto; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     .product-hero {
-      min-height: 670px; display: grid; align-items: center; position: relative; isolation: isolate;
-      padding: 100px 0 85px; background:
+      overflow: clip; display: grid; grid-template-columns: minmax(0,1fr); align-items: center; position: relative; isolation: isolate;
+      padding: clamp(60px,6vw,90px) 0; background:
         radial-gradient(ellipse at 76% 40%, rgba(33,170,165,.19), transparent 37%),
         radial-gradient(ellipse at 15% 12%, rgba(242,164,91,.09), transparent 30%),
         linear-gradient(135deg, #071015 0%, #0a171e 58%, #0a1c21 100%);
@@ -80,23 +82,22 @@
     .hero-copy { max-width: 650px; }
     .hero-pill { display: inline-flex; gap: 9px; align-items: center; border: 1px solid rgba(72,214,208,.24); color: #b8eeea; background: rgba(72,214,208,.07); padding: 8px 13px; border-radius: 999px; font-size: .78rem; font-weight: 750; margin-bottom: 24px; }
     .hero-pill span { width: 7px; height: 7px; background: var(--nest-orange); border-radius: 50%; box-shadow: 0 0 13px var(--nest-orange); }
-    .hero-copy h1 { font-size: clamp(2.8rem, 6vw, 5.3rem); line-height: .99; letter-spacing: -.065em; margin: 0 0 24px; max-width: 730px; }
+    .hero-copy h1 { font-size: clamp(2.7rem, 5vw, 4.15rem); line-height: 1.06; letter-spacing: -.052em; margin: 0 0 24px; max-width: 730px; }
     .hero-copy > p { color: #b5c6c7; line-height: 1.8; font-size: 1.08rem; max-width: 570px; margin: 0 0 29px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .hero-trust { display: flex; flex-wrap: wrap; gap: 19px; margin-top: 30px; color: #9fb4b5; font-size: .82rem; }
     .hero-trust span { display: inline-flex; align-items: center; gap: 7px; }
     .hero-trust svg { width: 16px; height: 16px; color: var(--nest-green); }
-    .hero-visual { position: relative; min-width: 0; }
-    .hero-image-wrap { position: relative; border: 1px solid rgba(148,219,216,.23); background: linear-gradient(145deg, rgba(28,61,67,.85), rgba(10,23,29,.95)); border-radius: 25px; padding: 13px; box-shadow: var(--nest-shadow); transform: perspective(1200px) rotateY(-5deg) rotateX(2deg); }
-    .hero-image-wrap img { width: 100%; display: block; border-radius: 15px; min-height: 300px; object-fit: cover; background: #14252a; }
+    .hero-visual { position: relative; min-width: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .hero-image-wrap { grid-column: 1/-1; min-width: 0; border: 1px solid rgba(148,219,216,.23); background: linear-gradient(145deg, rgba(28,61,67,.85), rgba(10,23,29,.95)); border-radius: 25px; padding: 13px; box-shadow: var(--nest-shadow); }
+    .hero-image-wrap img { width: 100%; display: block; border-radius: 15px; height: auto; aspect-ratio: 1.36; object-fit: cover; object-position: right center; background: #14252a; }
     .hero-image-fallback { min-height: 340px; display: grid; place-items: center; border-radius: 15px; background: radial-gradient(circle at 70% 25%, rgba(72,214,208,.22), transparent 35%), linear-gradient(135deg,#152b32,#0c171d); }
     .hero-image-fallback svg { width: min(85%, 430px); height: auto; }
-    .floating-stat { position: absolute; padding: 14px 17px; background: rgba(9,23,29,.94); border: 1px solid var(--nest-border); border-radius: 14px; box-shadow: var(--nest-shadow); backdrop-filter: blur(14px); }
+    .floating-stat { padding: 14px 17px; background: rgba(9,23,29,.94); border: 1px solid var(--nest-border); border-radius: 14px; box-shadow: var(--nest-shadow); backdrop-filter: blur(14px); }
     .floating-stat strong { display: block; font-size: 1.25rem; }
     .floating-stat small { color: var(--nest-muted); font-size: .72rem; }
-    .floating-stat.one { left: -30px; bottom: 30px; }
-    .floating-stat.two { right: -24px; top: 28px; }
-    .hero-orbit { position: absolute; width: 290px; height: 290px; border: 1px solid rgba(72,214,208,.15); border-radius: 50%; right: -90px; top: -80px; z-index: -1; }
+
+    .hero-orbit { position: absolute; width: 290px; height: 290px; border: 1px solid rgba(72,214,208,.15); border-radius: 50%; right: 0; top: -44px; z-index: -1; }
     .trust-strip { border-block: 1px solid var(--nest-border); background: rgba(255,255,255,.018); }
     .trust-strip-inner { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; padding: 22px 0; }
     .trust-item { display: flex; gap: 12px; align-items: center; color: #c4d3d2; font-size: .85rem; font-weight: 700; }
@@ -116,16 +117,16 @@
     .module-card h3 { font-size: 1.08rem; margin: 0 0 9px; }
     .module-card p { color: var(--nest-muted); line-height: 1.7; font-size: .9rem; margin: 0; }
     .module-number { position: absolute; right: 22px; top: 25px; color: #688080; font-size: .75rem; font-weight: 800; }
-    .portfolio-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; }
+    .portfolio-grid { display: grid; gap: 18px; }
     .flagship-card, .portfolio-card { border: 1px solid var(--nest-border); border-radius: var(--nest-radius); background: var(--nest-panel); overflow: hidden; }
-    .flagship-card { display: grid; grid-template-columns: 1fr .9fr; }
+    .flagship-card { display: grid; grid-template-columns: .85fr 1.15fr; }
     .flagship-copy { padding: 34px; }
     .flagship-copy h3 { font-size: 1.7rem; margin: 0 0 10px; }
     .flagship-copy p { color: var(--nest-muted); line-height: 1.75; }
     .flagship-copy ul { padding-left: 19px; color: #c9d8d6; line-height: 1.95; font-size: .9rem; }
-    .flagship-image { min-height: 320px; background: #14272e; }
-    .flagship-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .portfolio-side { display: grid; gap: 18px; }
+    .flagship-image { display: grid; align-items: center; padding: clamp(14px,2vw,28px); background: #14272e; }
+    .flagship-image img { width: 100%; height: auto; border-radius: 10px; display: block; }
+    .portfolio-side { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
     .portfolio-card { padding: 24px; }
     .portfolio-card h3 { margin: 13px 0 8px; }
     .portfolio-card p { margin: 0; color: var(--nest-muted); font-size: .9rem; line-height: 1.7; }
@@ -164,8 +165,7 @@
     .calc-select, .calc-input { width: 100%; min-height: 46px; padding: 0 13px; color: var(--nest-text); border: 1px solid var(--nest-border); border-radius: 10px; background: #0b171d; outline: none; }
     .calc-select:focus, .calc-input:focus, .demo-form input:focus, .demo-form select:focus, .demo-form textarea:focus { border-color: var(--nest-cyan); box-shadow: 0 0 0 3px rgba(72,214,208,.12); }
     .range-wrap { display: flex; gap: 13px; align-items: center; }
-    .range-wrap input { width: 100%; accent-color: var(--nest-cyan); }
-    .range-value { min-width: 65px; text-align: right; font-weight: 850; color: var(--nest-cyan); }
+    .range-wrap input { width: 100%; margin: 0; accent-color: var(--nest-cyan); }
     .calc-result { border: 1px solid rgba(72,214,208,.18); background: rgba(5,16,21,.52); padding: 25px; border-radius: 17px; }
     .calc-result small { color: var(--nest-muted); }
     .calc-result strong { display: block; font-size: clamp(2rem,4vw,3rem); letter-spacing: -.05em; margin: 7px 0; }
@@ -234,22 +234,31 @@
     .demo-form select option, .calc-select option { background: #0b171d; }
     .demo-form button { grid-column: 1/-1; }
     .form-note { grid-column: 1/-1; color: #849b9a; font-size: .72rem; line-height: 1.6; margin: 0; }
-    .form-feedback { grid-column: 1/-1; color: var(--nest-green); font-size: .84rem; min-height: 20px; }
+    .form-feedback:empty { display: none; }
+    .form-feedback { grid-column: 1/-1; font-size: .84rem; }
     .final-cta { text-align: center; padding: 55px 25px; border: 1px solid rgba(72,214,208,.2); border-radius: 23px; background: linear-gradient(120deg, rgba(25,74,74,.45), rgba(15,32,39,.85)); }
     .final-cta h2 { font-size: clamp(1.8rem,4vw,2.7rem); letter-spacing: -.04em; margin: 0 0 12px; }
     .final-cta p { color: var(--nest-muted); margin: 0 auto 22px; max-width: 650px; line-height: 1.7; }
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .product-enter.visible { animation: product-entry .45s ease-out; }
+      @keyframes product-entry { from { opacity: .4; translate: 0 12px; } }
+    }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .products :is(.demo-grid, .demo-form, .form-field, .calculator, .range-wrap, .preview-body, .metric-grid) > * { min-width: 0; }
+    .products .nest-btn { border-radius: 12px !important; text-align: center; padding-block: 10px; }
+    .products :is(.preview-tabs, .billing-control) button { border-radius: 9px !important; }
+    .plan-features { align-content: start; }
+    .comparison :is(th,td):first-child { position: sticky; left: 0; background: #10242c; }
+    .preview-top { flex-wrap: wrap; }
+    .section + .section:not(.pricing-section,.demo-section) { border-top: 1px solid var(--nest-border); }
+    .section-heading > .section-kicker, .demo-copy > .section-kicker, .final-cta > .section-kicker { font-size: .76rem; color: var(--nest-cyan); margin-bottom: 14px; }
     @media (max-width: 1050px) {
       .pricing-grid { grid-template-columns: repeat(2,1fr); gap: 22px; }
       .price-card.featured { transform: none; }
       .hero-grid { gap: 30px; }
-      .floating-stat.one { left: -10px; }
-      .floating-stat.two { right: -8px; }
     }
-    @media (max-width: 800px) {
-      .section { padding: 76px 0; }
+    @media (max-width: 900px) {
+      .hero-copy { margin-inline: auto; }
       .hero-grid, .product-overview, .demo-grid, .faq-layout { grid-template-columns: 1fr; }
       .product-hero { min-height: auto; padding: 80px 0 65px; }
       .hero-visual { max-width: 650px; margin: 15px auto 0; width: 100%; }
@@ -257,7 +266,7 @@
       .module-grid { grid-template-columns: repeat(2,1fr); }
       .portfolio-grid { grid-template-columns: 1fr; }
       .flagship-card { grid-template-columns: 1fr; }
-      .flagship-image { min-height: 260px; }
+      .portfolio-side { grid-template-columns: 1fr; }
       .calculator { grid-template-columns: 1fr; }
       .benefit-grid { grid-template-columns: repeat(2,1fr); }
       .audience-grid { grid-template-columns: repeat(2,1fr); }
@@ -266,17 +275,19 @@
     }
     @media (max-width: 560px) {
       .shell { width: min(100% - 30px, var(--nest-max)); }
-      .section { padding: 62px 0; }
-      .product-hero { padding: 65px 0 55px; }
-      .hero-copy h1 { font-size: clamp(2.55rem, 13vw, 3.8rem); }
+      .hero-pill { font-size: .68rem; }
+      .hero-trust { gap: 12px; }
+      .calculator, .calc-result, .overview-panel { padding: 16px; }
+      .comparison :is(th,td) { padding: 12px; }
+      .comparison :is(th,td):first-child { width: 120px; }
+      .product-hero { padding: 42px 0; }
+      .hero-copy h1 { font-size: clamp(2.55rem, 10vw, 3.5rem); }
       .hero-copy > p { font-size: .97rem; }
       .hero-actions { display: grid; grid-template-columns: 1fr; }
       .hero-actions .nest-btn { width: 100%; }
-      .hero-image-wrap { transform: none; padding: 8px; }
-      .hero-image-wrap img, .hero-image-fallback { min-height: 230px; }
+      .hero-image-wrap { padding: 8px; }
+      .hero-image-fallback { min-height: 230px; }
       .floating-stat { padding: 10px 12px; }
-      .floating-stat.one { left: 4px; bottom: 12px; }
-      .floating-stat.two { right: 4px; top: 12px; }
       .floating-stat strong { font-size: 1rem; }
       .trust-strip-inner { gap: 15px 10px; }
       .trust-item { font-size: .73rem; }
@@ -285,13 +296,16 @@
       .module-card { min-height: auto; }
       .flagship-copy { padding: 25px; }
       .price-card { padding: 25px; }
-      .calculator { padding: 22px; }
-      .preview-body { grid-template-columns: 1fr; }
-      .preview-tabs { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--nest-border); }
-      .preview-tabs button { white-space: nowrap; }
+    }
+    @media (max-width: 760px) {
+      .preview-body { grid-template-columns: minmax(0,1fr); }
+      .preview-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); border-right: 0; border-bottom: 1px solid var(--nest-border); }
+      .preview-tabs button { padding: 10px 5px; font-size: .78rem; gap: 5px; }
       .preview-content { padding: 18px; }
-      .metric-grid { grid-template-columns: 1fr; }
+      .metric-grid { grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); }
       .metric-card { padding: 12px; }
+    }
+    @media (max-width: 560px) {
       .demo-form { grid-template-columns: 1fr; padding: 20px; }
       .form-field.full, .demo-form button, .form-note, .form-feedback { grid-column: 1; }
       .billing-control { width: 100%; justify-content: center; }
@@ -300,7 +314,6 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -358,8 +371,8 @@
               </svg>
             </div>
           </div>
-          <div class="floating-stat one"><strong>All in one</strong><small>Connected business workflows</small></div>
-          <div class="floating-stat two"><strong>360°</strong><small>Workforce visibility</small></div>
+          <div class="floating-stat"><strong>All in one</strong><small>Connected business workflows</small></div>
+          <div class="floating-stat"><strong>360°</strong><small>Workforce visibility</small></div>
         </div>
       </div>
     </section>
@@ -375,7 +388,7 @@
 
     <!-- OVERVIEW -->
     <section class="section">
-      <div class="shell product-overview reveal">
+      <div class="shell product-overview product-enter">
         <div>
           <p class="section-kicker">Introducing NEST Enterprise</p>
           <div class="section-heading">
@@ -404,45 +417,45 @@
     <!-- MODULES -->
     <section class="section compact" id="modules">
       <div class="shell">
-        <div class="section-heading reveal">
+        <div class="section-heading product-enter">
           <p class="section-kicker">One platform · Seven core modules</p>
           <h2>Every essential workflow, <span class="gradient-text">working together.</span></h2>
           <p>Bring everyday people operations and customer workflows into a consistent system with clear access and organized records.</p>
         </div>
         <div class="module-grid">
-          <article class="module-card reveal">
+          <article class="module-card product-enter">
             <span class="module-number">01</span><div class="module-icon"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg></div>
             <h3>HRMS & Employee Management</h3><p>Manage employee profiles, onboarding, departments, designations, documents and employee lifecycle activities.</p>
           </article>
-          <article class="module-card reveal">
+          <article class="module-card product-enter">
             <span class="module-number">02</span><div class="module-icon"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM8 21h8m-4-4v4M7 9h4m-4 4h7M17 9h1"/></svg></div>
             <h3>CRM Management</h3><p>Organize leads, contacts, opportunities, sales pipelines, follow-ups, tasks and customer interactions.</p>
           </article>
-          <article class="module-card reveal">
+          <article class="module-card product-enter">
             <span class="module-number">03</span><div class="module-icon"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h3m3 0h2"/></svg></div>
             <h3>Payroll Management</h3><p>Maintain salary structures, allowances, deductions, payroll runs, approvals and employee payslips.</p>
           </article>
-          <article class="module-card reveal">
+          <article class="module-card product-enter">
             <span class="module-number">04</span><div class="module-icon"><svg class="nest-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M5 3 3 5m16-2 2 2"/></svg></div>
             <h3>Attendance Management</h3><p>Track check-ins, check-outs, breaks, working hours, shifts, corrections and attendance reports.</p>
           </article>
-          <article class="module-card reveal">
+          <article class="module-card product-enter">
             <span class="module-number">05</span><div class="module-icon"><svg class="nest-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3m-3 3h7"/></svg></div>
             <h3>Leave Management</h3><p>Configure leave policies, balances, holidays, request workflows and approval levels.</p>
           </article>
-          <article class="module-card reveal">
+          <article class="module-card product-enter">
             <span class="module-number">06</span><div class="module-icon"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8m-8 4h8m-8 4h4"/></svg></div>
             <h3>Employee Self-Service</h3><p>Give employees access to their profile, attendance, leave, payslips, documents and HR requests.</p>
           </article>
-          <article class="module-card reveal">
+          <article class="module-card product-enter">
             <span class="module-number">07</span><div class="module-icon"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7M17 6h2v2"/></svg></div>
             <h3>Performance Management</h3><p>Set goals, track KPIs, organize review cycles, collect feedback and document development plans.</p>
           </article>
-          <article class="module-card reveal">
+          <article class="module-card product-enter">
             <span class="module-number">08</span><div class="module-icon"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15v-3m4 3V7m4 8V9m4 6V4"/></svg></div>
             <h3>Reports & Analytics</h3><p>Bring workforce, sales and operational information into useful dashboards and exportable reports.</p>
           </article>
-          <article class="module-card reveal">
+          <article class="module-card product-enter">
             <span class="module-number">09</span><div class="module-icon"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M12 3v18m9-9H3M5 5l14 14M19 5 5 19"/></svg></div>
             <h3>Workflow & Notifications</h3><p>Support approvals, reminders and role-aware notifications across everyday business activities.</p>
           </article>
@@ -453,13 +466,13 @@
     <!-- PRODUCT PORTFOLIO -->
     <section class="section">
       <div class="shell">
-        <div class="section-heading reveal">
+        <div class="section-heading product-enter">
           <p class="section-kicker">NEST product portfolio</p>
           <h2>Purpose-built tools. <span class="gradient-text">One connected ecosystem.</span></h2>
           <p>Explore the core NEST product areas and choose the capabilities that match your organization's workflows.</p>
         </div>
         <div class="portfolio-grid">
-          <article class="flagship-card reveal" id="employee-tracker">
+          <article class="flagship-card product-enter" id="employee-tracker">
             <div class="flagship-copy">
               <p class="section-kicker">Flagship workforce product</p>
               <h3>NEST Employee Tracker</h3>
@@ -472,9 +485,9 @@
             </div>
           </article>
           <div class="portfolio-side">
-            <article class="portfolio-card reveal"><div class="card-icon"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM17 11h5m-2.5-2.5v5"/></svg></div><h3>NEST CRM</h3><p>Manage leads, customer contacts, sales opportunities, activities and follow-up workflows.</p></article>
-            <article class="portfolio-card reveal"><div class="card-icon"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg></div><h3>NEST Payroll</h3><p>Organize salary structures, payroll processing, deductions, approvals and payslip records.</p></article>
-            <article class="portfolio-card reveal"><div class="card-icon"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4m5 4V7m5 9V4m-11 4 5-4 4 2 5-4"/></svg></div><h3>NEST Business Intelligence</h3><p>Bring operational information into dashboards that support analysis and decision-making.</p></article>
+            <article class="portfolio-card product-enter"><div class="card-icon"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM17 11h5m-2.5-2.5v5"/></svg></div><h3>NEST CRM</h3><p>Manage leads, customer contacts, sales opportunities, activities and follow-up workflows.</p></article>
+            <article class="portfolio-card product-enter"><div class="card-icon"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg></div><h3>NEST Payroll</h3><p>Organize salary structures, payroll processing, deductions, approvals and payslip records.</p></article>
+            <article class="portfolio-card product-enter"><div class="card-icon"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4m5 4V7m5 9V4m-11 4 5-4 4 2 5-4"/></svg></div><h3>NEST Business Intelligence</h3><p>Bring operational information into dashboards that support analysis and decision-making.</p></article>
           </div>
         </div>
       </div>
@@ -483,7 +496,7 @@
     <!-- PRICING -->
     <section class="section pricing-section" id="pricing">
       <div class="shell">
-        <div class="pricing-head reveal">
+        <div class="pricing-head product-enter">
           <div class="section-heading">
             <p class="section-kicker">Simple, scalable pricing</p>
             <h2>Choose a plan that <span class="gradient-text">grows with your team.</span></h2>
@@ -497,7 +510,7 @@
         </div>
 
         <div class="pricing-grid">
-          <article class="price-card reveal" data-plan="starter">
+          <article class="price-card product-enter" data-plan="starter">
             <h3 class="plan-name">Starter</h3><p class="plan-desc">Essential people operations for small teams getting organized.</p>
             <div class="plan-price"><strong data-month="999" data-year="899">₹999</strong><span>/ month</span></div>
             <div class="plan-billing" data-billing-copy> Billed monthly</div>
@@ -512,7 +525,7 @@
             <a class="nest-btn secondary plan-cta" href="#demo" data-selected-plan="Starter">Start 7-day trial</a>
           </article>
 
-          <article class="price-card featured reveal" data-plan="professional">
+          <article class="price-card featured product-enter" data-plan="professional">
             <span class="popular-tag">Most popular</span>
             <h3 class="plan-name">Professional</h3><p class="plan-desc">Connected HR and customer workflows for growing businesses.</p>
             <div class="plan-price"><strong data-month="2499" data-year="2249">₹2,499</strong><span>/ month</span></div>
@@ -528,7 +541,7 @@
             <a class="nest-btn primary plan-cta" href="#demo" data-selected-plan="Professional">Start 7-day trial</a>
           </article>
 
-          <article class="price-card reveal" data-plan="business">
+          <article class="price-card product-enter" data-plan="business">
             <h3 class="plan-name">Business</h3><p class="plan-desc">More capacity and controls for multi-team organizations.</p>
             <div class="plan-price"><strong data-month="5999" data-year="5399">₹5,999</strong><span>/ month</span></div>
             <div class="plan-billing" data-billing-copy>Billed monthly</div>
@@ -543,7 +556,7 @@
             <a class="nest-btn secondary plan-cta" href="#demo" data-selected-plan="Business">Start 7-day trial</a>
           </article>
 
-          <article class="price-card reveal" data-plan="enterprise">
+          <article class="price-card product-enter" data-plan="enterprise">
             <h3 class="plan-name">Enterprise</h3><p class="plan-desc">Flexible deployment and service options for larger organizations.</p>
             <div class="plan-price"><strong>Custom</strong></div>
             <div class="plan-billing">Tailored commercial proposal</div>
@@ -561,22 +574,22 @@
 
         <p class="pricing-disclaimer">Illustrative proposed launch pricing in INR. Annual prices are displayed as an equivalent monthly rate and are intended to be billed annually. Additional employee charges, applicable taxes, payment terms and final entitlements must be confirmed in the signed order or subscription agreement. Enterprise pricing is customized.</p>
 
-        <div class="calculator reveal" id="pricing-calculator">
+        <div class="calculator product-enter" id="pricing-calculator">
           <div>
             <p class="section-kicker">Interactive pricing calculator</p>
             <h3>Estimate your team's subscription.</h3>
             <p>Select a package and adjust your employee count to see an indicative monthly estimate. This calculator is for planning only; final billing is determined by the configured subscription agreement.</p>
             <div class="calc-row"><label for="calc-plan">Choose a plan</label></div>
             <select class="calc-select" id="calc-plan">
-              <option value="starter">Starter · ₹999 base · 25 included</option>
-              <option value="professional" selected>Professional · ₹2,499 base · 50 included</option>
-              <option value="business">Business · ₹5,999 base · 150 included</option>
+              <option value="starter">Starter · 25 included</option>
+              <option value="professional" selected>Professional · 50 included</option>
+              <option value="business">Business · 150 included</option>
               <option value="enterprise">Enterprise · Contact sales</option>
             </select>
             <div class="calc-row" style="margin-top:20px"><label for="employee-range">Number of employees</label><output id="employee-output" for="employee-range">65</output></div>
-            <div class="range-wrap"><input type="range" id="employee-range" min="1" max="500" value="65"><span class="range-value" id="employee-value">65</span></div>
+            <div class="range-wrap"><input type="range" id="employee-range" min="1" max="500" value="65"></div>
             <div class="calc-row" style="margin-top:17px"><label for="calc-billing">Billing frequency</label></div>
-            <select class="calc-select" id="calc-billing"><option value="monthly">Monthly</option><option value="yearly">Annual (equivalent monthly rate)</option></select>
+            <select class="calc-select" id="calc-billing"><option value="monthly">Monthly</option><option value="yearly">Annual</option></select>
           </div>
           <div class="calc-result" aria-live="polite">
             <small>Estimated subscription / month</small>
@@ -587,7 +600,7 @@
               <div><span>Additional employees</span><b id="calc-extra">15 × ₹59 = ₹885</b></div>
               <div><span>Estimated monthly total</span><b id="calc-monthly">₹3,384</b></div>
             </div>
-            <a href="#demo" class="nest-btn primary" style="width:100%;margin-top:20px">Discuss this estimate</a>
+            <a href="#demo" class="nest-btn primary" id="discuss-estimate" style="width:100%;margin-top:20px">Discuss this estimate</a>
           </div>
         </div>
       </div>
@@ -596,12 +609,12 @@
     <!-- COMPARISON -->
     <section class="section compact">
       <div class="shell">
-        <div class="section-heading reveal">
+        <div class="section-heading product-enter">
           <p class="section-kicker">Compare plans</p>
           <h2>Find the right level of <span class="gradient-text">functionality.</span></h2>
           <p>Review the indicative plan differences before speaking with our team about your requirements.</p>
         </div>
-        <div class="comparison-wrap reveal">
+        <div class="comparison-wrap product-enter" tabindex="0" role="region" aria-label="Compare plans">
           <table class="comparison">
             <thead><tr><th>Capability</th><th>Starter</th><th>Professional</th><th>Business</th><th>Enterprise</th></tr></thead>
             <tbody>
@@ -625,12 +638,12 @@
     <!-- INTERACTIVE PREVIEW -->
     <section class="section compact" id="preview">
       <div class="shell">
-        <div class="section-heading reveal">
+        <div class="section-heading product-enter">
           <p class="section-kicker">Interactive product preview</p>
           <h2>Explore a sample <span class="gradient-text">workday at NEST.</span></h2>
           <p>Switch between sample modules to explore how information can be presented. All figures below are illustrative sample data, not live customer information.</p>
         </div>
-        <div class="preview-shell reveal">
+        <div class="preview-shell product-enter">
           <div class="preview-top">
             <div class="preview-brand"><span class="preview-brand-mark">N</span> NEST Enterprise</div>
             <span class="sample-label">SAMPLE DATA</span>
@@ -664,18 +677,18 @@
     <!-- BENEFITS -->
     <section class="section">
       <div class="shell">
-        <div class="section-heading reveal">
+        <div class="section-heading product-enter">
           <p class="section-kicker">Why NEST India</p>
           <h2>Designed for clarity, <span class="gradient-text">control and growth.</span></h2>
           <p>Bring structure to daily operations while giving each team access to the information and workflows relevant to its role.</p>
         </div>
         <div class="benefit-grid">
-          <article class="benefit-card reveal"><svg class="nest-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><h3>Centralized management</h3><p>Keep important employee, customer and operational information organized in one workspace.</p></article>
-          <article class="benefit-card reveal"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M20 7h-9m9 10H4M11 7l-3-3m3 3-3 3m-4 7 3-3m-3 3 3 3"/></svg><h3>Structured workflows</h3><p>Support repeatable processes for requests, approvals, follow-ups and everyday administration.</p></article>
-          <article class="benefit-card reveal"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 6-8"/></svg><h3>Useful business insights</h3><p>Use reports and dashboards to review activity, understand trends and support decisions.</p></article>
-          <article class="benefit-card reveal"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></svg><h3>Role-based access</h3><p>Organize permissions so administrators, managers and employees see appropriate information.</p></article>
-          <article class="benefit-card reveal"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg><h3>Flexible configuration</h3><p>Configure company settings, policies and workflows around your operational requirements.</p></article>
-          <article class="benefit-card reveal"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg><h3>Room to scale</h3><p>Choose a suitable package and expand employee capacity as your organization grows.</p></article>
+          <article class="benefit-card product-enter"><svg class="nest-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><h3>Centralized management</h3><p>Keep important employee, customer and operational information organized in one workspace.</p></article>
+          <article class="benefit-card product-enter"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M20 7h-9m9 10H4M11 7l-3-3m3 3-3 3m-4 7 3-3m-3 3 3 3"/></svg><h3>Structured workflows</h3><p>Support repeatable processes for requests, approvals, follow-ups and everyday administration.</p></article>
+          <article class="benefit-card product-enter"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 6-8"/></svg><h3>Useful business insights</h3><p>Use reports and dashboards to review activity, understand trends and support decisions.</p></article>
+          <article class="benefit-card product-enter"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></svg><h3>Role-based access</h3><p>Organize permissions so administrators, managers and employees see appropriate information.</p></article>
+          <article class="benefit-card product-enter"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg><h3>Flexible configuration</h3><p>Configure company settings, policies and workflows around your operational requirements.</p></article>
+          <article class="benefit-card product-enter"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg><h3>Room to scale</h3><p>Choose a suitable package and expand employee capacity as your organization grows.</p></article>
         </div>
       </div>
     </section>
@@ -683,15 +696,15 @@
     <!-- AUDIENCES -->
     <section class="section compact">
       <div class="shell">
-        <div class="section-heading reveal">
+        <div class="section-heading product-enter">
           <p class="section-kicker">Who we support</p>
           <h2>For teams at every <span class="gradient-text">stage of growth.</span></h2>
         </div>
         <div class="audience-grid">
-          <article class="audience-card reveal"><h3>Small businesses</h3><p>Organize employee records, attendance and leave with a clear starting point.</p></article>
-          <article class="audience-card reveal"><h3>Growing companies</h3><p>Connect HR, payroll and customer workflows as teams and responsibilities expand.</p></article>
-          <article class="audience-card reveal"><h3>HR departments</h3><p>Coordinate employee information, approvals, policies and workforce reporting.</p></article>
-          <article class="audience-card reveal"><h3>Large organizations</h3><p>Discuss custom capacity, integrations, onboarding and infrastructure requirements.</p></article>
+          <article class="audience-card product-enter"><h3>Small businesses</h3><p>Organize employee records, attendance and leave with a clear starting point.</p></article>
+          <article class="audience-card product-enter"><h3>Growing companies</h3><p>Connect HR, payroll and customer workflows as teams and responsibilities expand.</p></article>
+          <article class="audience-card product-enter"><h3>HR departments</h3><p>Coordinate employee information, approvals, policies and workforce reporting.</p></article>
+          <article class="audience-card product-enter"><h3>Large organizations</h3><p>Discuss custom capacity, integrations, onboarding and infrastructure requirements.</p></article>
         </div>
       </div>
     </section>
@@ -699,13 +712,13 @@
     <!-- FAQ -->
     <section class="section compact">
       <div class="shell faq-layout">
-        <div class="section-heading reveal">
+        <div class="section-heading product-enter">
           <p class="section-kicker">Product FAQ</p>
           <h2>Questions, <span class="gradient-text">answered.</span></h2>
           <p>Need help selecting a plan or understanding how NEST Enterprise can fit your workflows? Speak with our team.</p>
           <a class="nest-btn secondary" href="#demo">Ask our team</a>
         </div>
-        <div class="faq-list reveal">
+        <div class="faq-list product-enter">
           <details><summary>What is NEST Enterprise?</summary><p>NEST Enterprise is the proposed connected business software offering from NEST India, bringing together employee management, HRMS, CRM, payroll, attendance, leave, employee self-service and performance management.</p></details>
           <details><summary>Is there a free trial?</summary><p>The proposed subscription model includes a seven-day trial. Trial availability, onboarding and activation will be subject to the live subscription configuration.</p></details>
           <details><summary>How does employee-based pricing work?</summary><p>Each package includes a defined employee allowance. If your billable employee count exceeds that allowance, additional employee charges may apply according to the selected plan and billing agreement.</p></details>
@@ -721,7 +734,7 @@
     <!-- DEMO FORM -->
     <section class="section demo-section" id="demo">
       <div class="shell demo-grid">
-        <div class="demo-copy reveal">
+        <div class="demo-copy product-enter">
           <p class="section-kicker">Talk to NEST India</p>
           <h2>Let's find the right setup for your business.</h2>
           <p>Tell us about your team and the workflows you want to improve. Request a product demonstration or an enterprise pricing discussion.</p>
@@ -730,7 +743,7 @@
             <span><svg class="nest-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-12a8 8 0 1 0-16 0c0 8 8 12 8 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>NEST India Consulting</span>
           </div>
         </div>
-        <form class="demo-form reveal" id="product-enquiry-form" action="contact.html#enquiry" method="get">
+        <form class="demo-form product-enter" id="product-enquiry-form" action="contact.html#enquiry" method="post">
           <div class="form-field"><label for="demo-name">Your name *</label><input id="demo-name" name="name" type="text" autocomplete="name" placeholder="Full name" required></div>
           <div class="form-field"><label for="demo-company">Company name *</label><input id="demo-company" name="company" type="text" autocomplete="organization" placeholder="Company name" required></div>
           <div class="form-field"><label for="demo-email">Business email *</label><input id="demo-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required></div>
@@ -742,6 +755,8 @@
               <option value="Professional">Professional plan</option>
               <option value="Business">Business plan</option>
               <option value="Enterprise">Enterprise quotation</option>
+              <option value="NEST Employee Tracker">NEST Employee Tracker</option>
+              <option value="NEST Business Intelligence">NEST Business Intelligence</option>
               <option value="CRM">NEST CRM</option>
               <option value="Payroll">NEST Payroll</option>
             </select>
@@ -751,11 +766,11 @@
               <option value="">Select team size</option><option>1–25</option><option>26–50</option><option>51–150</option><option>151–500</option><option>500+</option>
             </select>
           </div>
-          <div class="form-field full"><label for="demo-message">What would you like to manage?</label><textarea id="demo-message" name="message" placeholder="Tell us about your requirements, modules or integrations..."></textarea></div>
-          <button class="nest-btn primary" type="submit">Request a product demo
+          <div class="form-field full"><label for="demo-message">What would you like to manage?</label><textarea id="demo-message" name="message" maxlength="850" placeholder="Tell us about your requirements, modules or integrations..."></textarea></div>
+          <button class="nest-btn primary" type="submit">Review demo request
             <svg class="nest-icon" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
           </button>
-          <p class="form-note">By submitting, you agree that NEST India may contact you about this enquiry. Do not include confidential employee or payroll information.</p>
+          <p class="form-note">Review your details and send your request on the next page. Do not include confidential employee or payroll information.</p>
           <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -764,13 +779,12 @@
     <!-- FINAL CTA -->
     <section class="section compact">
       <div class="shell">
-        <div class="final-cta reveal">
+        <div class="final-cta product-enter">
           <p class="section-kicker">Move forward with NEST</p>
           <h2>Bring your business workflows together.</h2>
           <p>Explore the plans, request a tailored demonstration and find a practical starting point for your organization.</p>
           <div class="hero-actions" style="justify-content:center">
-            <a class="nest-btn primary" href="#pricing">View plans & pricing</a>
-            <a class="nest-btn secondary" href="#demo">Talk to our team</a>
+            <a class="nest-btn primary" href="https://portal.nestindia.net/" target="_blank" rel="noopener noreferrer">Get started ↗</a>
           </div>
         </div>
       </div>
@@ -787,7 +801,6 @@
       // Pricing toggle: annual display is an equivalent monthly rate.
       const billingButtons = document.querySelectorAll("[data-billing]");
       const billingNote = document.getElementById("billing-note");
-      let billingMode = "monthly";
 
       function formatINR(value) {
         return new Intl.NumberFormat("en-IN", {
@@ -796,13 +809,12 @@
       }
 
       function updatePricing(mode) {
-        billingMode = mode;
         billingButtons.forEach(button => {
           button.setAttribute("aria-pressed", String(button.dataset.billing === mode));
         });
         document.querySelectorAll(".plan-price strong[data-month]").forEach(price => {
-          const amount = Number(price.dataset[mode]);
-          price.textContent = formatINR(amount).replace(".00", "");
+          const amount = Number(mode === "yearly" ? price.dataset.year : price.dataset.month);
+          price.textContent = formatINR(amount);
         });
         document.querySelectorAll("[data-billing-copy]").forEach(copy => {
           copy.textContent = mode === "yearly" ? "Equivalent monthly rate · billed annually" : "Billed monthly";
@@ -813,7 +825,10 @@
       }
 
       billingButtons.forEach(button => {
-        button.addEventListener("click", () => updatePricing(button.dataset.billing));
+        button.addEventListener("click", () => {
+          calcBilling.value = button.dataset.billing;
+          updateCalculator();
+        });
       });
 
       // Plan CTA preselects the enquiry form.
@@ -833,14 +848,13 @@
       const planSelect = document.getElementById("calc-plan");
       const employeeRange = document.getElementById("employee-range");
       const employeeOutput = document.getElementById("employee-output");
-      const employeeValue = document.getElementById("employee-value");
       const calcBilling = document.getElementById("calc-billing");
 
       function updateCalculator() {
+        updatePricing(calcBilling.value);
         const selected = planSelect.value;
         const count = Number(employeeRange.value);
         employeeOutput.textContent = count.toLocaleString("en-IN");
-        employeeValue.textContent = count.toLocaleString("en-IN");
         const enterprise = selected === "enterprise";
         const config = planConfig[selected];
 
@@ -874,6 +888,11 @@
         element.addEventListener("change", updateCalculator);
       });
       updateCalculator();
+
+      document.getElementById("discuss-estimate").addEventListener("click", () => {
+        document.getElementById("demo-product").value = planConfig[planSelect.value]?.name || "Enterprise";
+        document.getElementById("demo-size").selectedIndex = 1 + [25, 50, 150].filter(limit => Number(employeeRange.value) > limit).length;
+      });
 
       // Sample product preview tabs.
       const previewData = {
@@ -933,8 +952,8 @@
         });
       });
 
-      // Accessible reveal animation.
-      const revealItems = document.querySelectorAll(".reveal");
+      // Animate each section once as it enters the viewport.
+      const revealItems = document.querySelectorAll(".product-enter");
       if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(entries => {
           entries.forEach(entry => {
@@ -949,19 +968,18 @@
         revealItems.forEach(item => item.classList.add("visible"));
       }
 
-      // The current form routes to the existing contact page. Preserve the selected product
-      // and plan in the query string; replace this action with your live CRM/API endpoint
-      // only after that endpoint is configured and tested.
+      // Keep personal details out of the URL while continuing to the consent form.
       const enquiryForm = document.getElementById("product-enquiry-form");
       enquiryForm.addEventListener("submit", event => {
         event.preventDefault();
-        if (!enquiryForm.reportValidity()) return;
-        const formData = new FormData(enquiryForm);
-        const params = new URLSearchParams();
-        for (const [key, value] of formData.entries()) {
-          if (String(value).trim()) params.set(key, String(value).trim());
+        const draft = Object.fromEntries(new FormData(enquiryForm));
+        try {
+          sessionStorage.setItem("nest.demoDraft", JSON.stringify(draft));
+        } catch {
+          document.getElementById("form-feedback").innerHTML = '<a href="contact.html#enquiry">Continue on the contact page</a>. Browser storage is unavailable, so you will need to re-enter your details.';
+          return;
         }
-        window.location.href = "contact.html?" + params.toString() + "#enquiry";
+        window.location.href = "contact.html?product=demo#enquiry";
       });
     })();
   </script>

@@ -931,6 +931,31 @@ if (products.has(productKey) && !$("#msg").value) {
   $("#msg").value = "I’d like to schedule a demo of " + products.get(productKey) + ". Please contact me about available times.";
   $("#msg").dispatchEvent(new Event("input"));
 }
+if (productKey === "demo") {
+  let draft;
+  try {
+    draft = JSON.parse(sessionStorage.getItem("nest.demoDraft"));
+    sessionStorage.removeItem("nest.demoDraft");
+  } catch {
+    // Visitors without storage can still complete the form manually.
+  }
+  if (draft?.product && !$("#msg").value) {
+    const fields = $("#form").elements;
+    fields.name.value = draft.name || "";
+    fields.org.value = draft.company || "";
+    fields.email.value = draft.email || "";
+    fields.tel.value = draft.phone || "";
+    fields.type.value = "Business Enquiry";
+    fields.type.dispatchEvent(new Event("change"));
+    sv.value = { "NEST Employee Tracker": "HRMS", Payroll: "Payroll Management" }[draft.product] || "Other";
+    fields.msg.value = [
+      "Please arrange a demo for " + draft.product + ".",
+      draft.employee_count && "Team size: " + draft.employee_count,
+      draft.message
+    ].filter(Boolean).join("\n");
+    fields.msg.dispatchEvent(new Event("input"));
+  }
+}
 // validation
 const rules={name:v=>v.trim()?"":"Enter your full name.",email:v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"":"Enter a valid email address, like name@company.com.",type:v=>v?"":"Select an enquiry type.",msg:v=>v.trim().length>=10?"":"Tell us a little more (at least 10 characters).",consent:(v,el)=>el.checked?"":"Please agree so we can respond to you."};
 const form=$("#form");
