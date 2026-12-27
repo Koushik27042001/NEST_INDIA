@@ -434,118 +434,130 @@
         }
         /* process stepper */
         
-        .steps {
-            display: flex;
-            margin: 2.4rem 0 1.6rem;
-            position: relative
+        .process-panel {
+            margin-top: 2.5rem;
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            background: radial-gradient(ellipse at top left, #103048, transparent 65%), var(--bg2)
         }
-        
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            position: relative;
+            padding: 32px 0 24px;
+            border-bottom: 1px solid var(--line)
+        }
+
         .steps::before {
             content: "";
             position: absolute;
-            left: 5%;
-            right: 5%;
-            top: 19px;
+            inset: 55px 10% auto;
             height: 2px;
-            background: var(--line)
+            background: linear-gradient(90deg, var(--a), var(--b)) left / var(--progress, 0%) 100% no-repeat, var(--line);
+            transition: background-size .35s
         }
-        
-        .steps i {
-            position: absolute;
-            left: 5%;
-            top: 19px;
-            height: 2px;
-            width: 0;
-            background: linear-gradient(90deg, var(--a), var(--b));
-            transition: width .5s
-        }
-        
+
         .st {
-            flex: 1;
+            position: relative;
+            display: grid;
+            justify-items: center;
+            gap: 12px;
+            font: inherit;
+            font-weight: 600;
+            color: var(--mute);
             background: none;
             border: 0;
-            color: var(--mute);
-            font: inherit;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            position: relative
+            cursor: pointer
         }
-        
-        .st b {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
+
+        .st b, .nav2 button {
             display: grid;
             place-items: center;
-            background: var(--bg);
-            border: 2px solid var(--line);
-            font-weight: 600;
-            transition: .3s
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            background: var(--bg2);
+            transition: color .2s, background-color .2s, border-color .2s
         }
-        
-        .st.done b {
-            border-color: var(--a);
-            color: var(--a)
-        }
-        
-        .st[aria-selected=true] {
+
+        .st:hover, .st[aria-selected=true] {
             color: var(--ink)
         }
-        
+
+        .st.done b, .st:hover b, .nav2 button:hover {
+            color: var(--a);
+            border-color: var(--a)
+        }
+
         .st[aria-selected=true] b {
-            background: linear-gradient(135deg, var(--a), var(--b));
-            color: #021018;
-            border-color: transparent;
-            transform: scale(1.18)
+            background: var(--a);
+            color: var(--bg);
+            box-shadow: 0 0 0 6px #38e1ff20
         }
-        
+
         .sbox {
-            border: 1px solid var(--line);
-            border-radius: 20px;
-            padding: 34px;
-            background: var(--bg2);
             display: flex;
-            justify-content: space-between;
-            gap: 24px;
             align-items: center;
-            flex-wrap: wrap
+            justify-content: space-between;
+            padding: clamp(22px, 4vw, 48px);
+            gap: 24px
         }
-        
+
         .sbox h3 {
-            font-size: 2rem;
-            margin-bottom: .5rem
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            margin: .35rem 0 .65rem
         }
-        
+
         .sbox p {
             color: var(--mute);
-            max-width: 56ch
+            max-width: 65ch;
+            min-height: 3.3em
         }
-        
+
         .nav2 {
             display: flex;
-            gap: 10px
+            gap: 12px
         }
-        
+
         .nav2 button {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            border: 1px solid var(--line);
-            background: none;
-            color: var(--ink);
-            font-size: 1.1rem;
             cursor: pointer;
-            transition: .25s
+            color: var(--ink)
         }
-        
-        .nav2 button:hover {
-            border-color: var(--a);
-            color: var(--a)
+
+        .nav2 svg {
+            width: 22px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round
         }
-        
+
+        @media (max-width: 680px) {
+            .st span {
+                display: none
+            }
+            .st b {
+                width: 44px;
+                height: 44px
+            }
+            .steps {
+                padding: 22px 0
+            }
+            .steps::before {
+                top: 43px
+            }
+            .sbox {
+                flex-direction: column;
+                align-items: stretch
+            }
+            .nav2 {
+                justify-content: space-between
+            }
+        }
+
         .clients {
             display: flex;
             flex-wrap: wrap;
@@ -691,13 +703,6 @@
             .glow {
                 display: none
             }
-            .st span {
-                font-size: .78rem
-            }
-            .sbox {
-                flex-direction: column;
-                align-items: flex-start
-            }
         }
         
         @media(max-width:560px) {
@@ -739,6 +744,44 @@
                 <h1>Progress begins <span class="grad">with purpose.</span></h1>
                 <p class="lead">Connecting technology, infrastructure, intelligence and people to create meaningful solutions for an evolving world.</p>
                 <div class="chips"><a href="#mission">Mission &amp; vision</a><a href="#values">Our values</a><a href="#strength">Our strengths</a><a href="#process">How we work</a></div>
+            </div>
+        </section>
+
+        <section class="section" id="key-officials" aria-labelledby="officials-title">
+            <div class="shell">
+                <h2 id="officials-title">Key Officials</h2>
+                <div class="officials">
+                    <figure>
+                        <div class="official-photo">
+                            <img src="assets/about-us/sanjay_misra.jpeg" alt="" loading="lazy">
+                        </div>
+                        <figcaption><strong>Sanjay Misra</strong>Business Head</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="official-photo">
+                            <img src="assets/about-us/sudip.jpeg" alt="" loading="lazy">
+                        </div>
+                        <figcaption><strong>Sudip</strong>Manager - Admin</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="official-photo">
+                            <img src="assets/about-us/rittika.jpeg" alt="" loading="lazy">
+                        </div>
+                        <figcaption><strong>Ritika</strong>Operation Executive</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="official-photo">
+                            <img src="assets/about-us/answa.jpeg" alt="" loading="lazy">
+                        </div>
+                        <figcaption><strong>Anwesha</strong>HR</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="official-photo">
+                            <img src="assets/about-us/shruti.jpeg" alt="" loading="lazy">
+                        </div>
+                        <figcaption><strong>Shruti</strong>HR</figcaption>
+                    </figure>
+                </div>
             </div>
         </section>
 
@@ -865,11 +908,18 @@
             <div class="shell">
                 <p class="label rv">How we work</p>
                 <h2 class="rv">From understanding to meaningful execution.</h2>
-                <div class="rv">
-                    <div class="steps" role="tablist" aria-label="Process" id="steps"><i id="fill"></i></div>
+                <div class="process-panel rv">
+                    <div class="steps" role="tablist" aria-label="Process" id="steps"></div>
                     <div class="sbox">
-                        <div id="sbody" aria-live="polite"></div>
-                        <div class="nav2"><button id="prev" aria-label="Previous step">←</button><button id="next" aria-label="Next step"><span class="button-arrow" aria-hidden="true">&rarr;</span></button></div>
+                        <div id="sbody" role="tabpanel" tabindex="0" aria-live="polite"></div>
+                        <div class="nav2">
+                            <button id="prev" aria-label="Previous step">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+                            </button>
+                            <button id="next" aria-label="Next step">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -887,44 +937,6 @@
                             meaningful work go hand in hand.</p>
                         <a class="link" href="careers.html#life">Discover life at NEST</a></div>
                     <img class="meeting-photo" src="assets/about-us/NEST%20INDIA%20Collaborative%20Office%20Meeting.png" width="1672" height="941" loading="lazy" decoding="async" alt="Team meeting at the NEST India office">
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="key-officials" aria-labelledby="officials-title">
-            <div class="shell">
-                <h2 id="officials-title">Key Officials</h2>
-                <div class="officials">
-                    <figure>
-                        <div class="official-photo">
-                            <img src="assets/about-us/sanjay_misra.jpeg" alt="" loading="lazy">
-                        </div>
-                        <figcaption><strong>Sanjay Misra</strong>Business Head</figcaption>
-                    </figure>
-                    <figure>
-                        <div class="official-photo">
-                            <img src="assets/about-us/sudip.jpeg" alt="" loading="lazy">
-                        </div>
-                        <figcaption><strong>Sudip</strong>Manager - Admin</figcaption>
-                    </figure>
-                    <figure>
-                        <div class="official-photo">
-                            <img src="assets/about-us/rittika.jpeg" alt="" loading="lazy">
-                        </div>
-                        <figcaption><strong>Ritika</strong>Operation Executive</figcaption>
-                    </figure>
-                    <figure>
-                        <div class="official-photo">
-                            <img src="assets/about-us/answa.jpeg" alt="" loading="lazy">
-                        </div>
-                        <figcaption><strong>Anwesha</strong>HR</figcaption>
-                    </figure>
-                    <figure>
-                        <div class="official-photo">
-                            <img src="assets/about-us/shruti.jpeg" alt="" loading="lazy">
-                        </div>
-                        <figcaption><strong>Shruti</strong>HR</figcaption>
-                    </figure>
                 </div>
             </div>
         </section>
@@ -1021,17 +1033,32 @@
         ];
         const st = $("#steps");
         let si = 0;
-        S.forEach((s, i) => st.insertAdjacentHTML("beforeend", `<button class="st" role="tab" data-i="${i}"><b>${i+1}</b><span>${s[0]}</span></button>`));
+        S.forEach(([name], i) => st.insertAdjacentHTML("beforeend", `
+            <button class="st" role="tab" id="step-${i}" aria-controls="sbody" aria-label="${name}" data-i="${i}">
+                <b>${i + 1}</b><span>${name}</span>
+            </button>`));
+        const tabs = st.querySelectorAll(".st");
 
         function step(i) {
             si = (i + S.length) % S.length;
-            $$(".st").forEach((b, j) => {
-                b.setAttribute("aria-selected", j == si);
-                b.classList.toggle("done", j < si)
+            tabs.forEach((tab, j) => {
+                tab.setAttribute("aria-selected", j === si);
+                tab.tabIndex = j === si ? 0 : -1;
+                tab.classList.toggle("done", j < si);
             });
-            $("#fill").style.width = si / (S.length - 1) * 90 + "%";
-            $("#sbody").innerHTML = `<h3>${S[si][0]}</h3><p>${S[si][1]}</p>`
+            st.style.setProperty("--progress", si / (S.length - 1) * 100 + "%");
+            const panel = $("#sbody");
+            panel.setAttribute("aria-labelledby", tabs[si].id);
+            panel.innerHTML = `<span class="label">STEP ${si + 1} OF ${S.length}</span>
+                <h3>${S[si][0]}</h3><p>${S[si][1]}</p>`;
         }
+        st.addEventListener("keydown", e => {
+            const destinations = {ArrowLeft: si - 1, ArrowRight: si + 1, Home: 0, End: S.length - 1};
+            if (!Object.hasOwn(destinations, e.key)) return;
+            e.preventDefault();
+            step(destinations[e.key]);
+            tabs[si].focus();
+        });
         st.addEventListener("click", e => {
             const b = e.target.closest(".st");
             if (b) step(+b.dataset.i)
