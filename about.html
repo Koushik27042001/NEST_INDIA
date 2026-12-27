@@ -604,6 +604,72 @@
             box-shadow: 0 10px 30px rgba(56, 225, 255, .25)
         }
         
+        #key-officials {
+            text-align: center;
+            padding-bottom: 0
+        }
+
+        .officials {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem 2%;
+            margin-top: 3rem
+        }
+
+        .officials figure {
+            width: 18.4%
+        }
+
+        .official-photo {
+            position: relative;
+            aspect-ratio: 1;
+            max-width: 210px;
+            margin: 0 auto 1rem;
+            border: 1px solid var(--a);
+            border-radius: 50%;
+            background: linear-gradient(140deg, #123449, #231e49)
+        }
+
+        .official-photo img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            clip-path: circle(46%);
+            transition: transform .4s cubic-bezier(.2,.85,.3,1.25)
+        }
+
+        .officials figcaption {
+            color: var(--mute);
+            font-size: 1rem
+        }
+
+        .officials strong {
+            display: block;
+            color: var(--ink);
+            font-size: 1.25rem
+        }
+
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+            .officials figure:hover img {
+                transform: translate(4%, -12%) rotate(8deg) scale(1.14)
+            }
+        }
+
+        @media (max-width: 980px) {
+            .officials figure {
+                width: 31%
+            }
+        }
+
+        @media (max-width: 640px) {
+            .officials figure {
+                width: 48%
+            }
+        }
+
         .rv {
             opacity: 0;
             transform: translateY(26px);
@@ -821,6 +887,44 @@
                             meaningful work go hand in hand.</p>
                         <a class="link" href="careers.html#life">Discover life at NEST</a></div>
                     <img class="meeting-photo" src="assets/about-us/NEST%20INDIA%20Collaborative%20Office%20Meeting.png" width="1672" height="941" loading="lazy" decoding="async" alt="Team meeting at the NEST India office">
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="key-officials" aria-labelledby="officials-title">
+            <div class="shell">
+                <h2 id="officials-title">Key Officials</h2>
+                <div class="officials">
+                    <figure>
+                        <div class="official-photo">
+                            <img src="assets/about-us/sanjay_misra.jpeg" alt="" loading="lazy">
+                        </div>
+                        <figcaption><strong>Sanjay Misra</strong>Business Head</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="official-photo">
+                            <img src="assets/about-us/sudip.jpeg" alt="" loading="lazy">
+                        </div>
+                        <figcaption><strong>Sudip</strong>Manager - Admin</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="official-photo">
+                            <img src="assets/about-us/rittika.jpeg" alt="" loading="lazy">
+                        </div>
+                        <figcaption><strong>Ritika</strong>Operation Executive</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="official-photo">
+                            <img src="assets/about-us/answa.jpeg" alt="" loading="lazy">
+                        </div>
+                        <figcaption><strong>Anwesha</strong>HR</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="official-photo">
+                            <img src="assets/about-us/shruti.jpeg" alt="" loading="lazy">
+                        </div>
+                        <figcaption><strong>Shruti</strong>HR</figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
