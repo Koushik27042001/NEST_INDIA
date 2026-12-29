@@ -209,10 +209,32 @@
 
         
         .hero p.kicker {
-            color: var(--a);
+            color: #b95000;
+            font-weight: 800;
             letter-spacing: .2em;
             font-size: .8rem;
             margin-bottom: 1.2rem
+        }
+
+        .kicker .name-text {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .hero .kicker .letter {
+                animation: saffron-letter .48s ease-out calc(.2s + var(--order) * 55ms) backwards;
+            }
+            .ni-transition-active .hero .kicker .letter { animation-play-state: paused; }
+        }
+        @keyframes saffron-letter {
+            from { color: #103f67; }
+            45% { color: #ff9933; }
+            to { color: #b95000; }
         }
         
         .rot {
@@ -1096,6 +1118,27 @@
             });
         }
         const motion = matchMedia("(prefers-reduced-motion: reduce)");
+        if (!motion.matches) {
+            const name = $(".hero .kicker");
+            const original = document.createElement("span");
+            original.className = "name-text";
+            original.textContent = name.textContent;
+            const animated = document.createElement("span");
+            animated.setAttribute("aria-hidden", "true");
+            let order = 0;
+            for (const character of original.textContent) {
+                if (character === " ") {
+                    animated.append(" ");
+                    continue;
+                }
+                const letter = document.createElement("span");
+                letter.className = "letter";
+                letter.style.setProperty("--order", order++);
+                letter.textContent = character;
+                animated.append(letter);
+            }
+            name.replaceChildren(original, animated);
+        }
         const slider = $(".partner-slider");
         const partnerList = slider.querySelector(".partner-grid");
         slider.style.setProperty("--partner-count", partnerList.children.length);
