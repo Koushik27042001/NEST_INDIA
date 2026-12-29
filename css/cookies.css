@@ -1,0 +1,143 @@
+#nest-privacy {
+  --navy: #10263f;
+  --orange: #ffb36b;
+  font: 400 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  text-align: left;
+  color-scheme: light;
+}
+#nest-privacy * { box-sizing: border-box; }
+#nest-privacy [hidden] { display: none !important; }
+#nest-privacy :is(h2, p) { margin: 0; color: inherit; font: inherit; letter-spacing: normal; }
+#nest-privacy h2 { font-size: 1.28em; font-weight: 700; margin-bottom: .3rem; }
+#nest-privacy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+#nest-privacy :focus-visible, [data-cookie-settings]:focus-visible { outline: 3px solid #51bbff; outline-offset: 3px; }
+#nest-privacy .np-banner, #nest-privacy .np-status:not(:empty), #nest-privacy .np-entry {
+  position: fixed;
+  z-index: 10010;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 8px 38px #00152d44;
+}
+#nest-privacy .np-banner {
+  inset-inline: 0;
+  margin: auto;
+  width: min(70rem, 95%);
+  max-height: 82dvh;
+  overflow: auto;
+  padding: 1.3rem 1.5rem;
+  border-top: 3px solid var(--orange);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1rem;
+  align-items: center;
+}
+#nest-privacy .np-banner svg { color: var(--orange); align-self: start; }
+#nest-privacy .np-banner p { color: #deebf9; }
+#nest-privacy .np-links { display: flex; gap: 1.2rem; margin-top: .55rem; color: var(--orange); }
+#nest-privacy .np-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+#nest-privacy button, .site-footer [data-cookie-settings], .cookie-page [data-cookie-settings] {
+  cursor: pointer;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  background: transparent;
+}
+.site-footer [data-cookie-settings]:hover { color: var(--footer-accent); }
+#nest-privacy .np-actions button, .cookie-page [data-cookie-settings] {
+  position: relative;
+  isolation: isolate;
+  min-height: 44px;
+  padding: .65rem .9rem;
+  font-size: .92em;
+  font-weight: 650;
+  background: var(--orange, #ffb36b);
+  color: #10263f;
+  flex: 1 0 auto;
+}
+#nest-privacy .np-actions button::before, .cookie-page [data-cookie-settings]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #ffdaaa;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #nest-privacy .np-actions button::before, .cookie-page [data-cookie-settings]::before { transition: transform .32s ease; }
+}
+#nest-privacy .np-actions button:is(:hover,:focus-visible)::before,
+.cookie-page [data-cookie-settings]:is(:hover,:focus-visible)::before { transform: scaleX(1); }
+#nest-privacy .np-actions [data-settings] { background: transparent; color: white; border: 1px solid #b3c8e1; }
+#nest-privacy .np-actions [data-settings]::before { background: #25496c; }
+#nest-privacy dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(94%, 34rem);
+  max-height: 90dvh;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: white;
+  color: var(--navy);
+  border: 0;
+  overflow: auto;
+}
+#nest-privacy dialog::backdrop { background: #031326ad; }
+html:has(#nest-privacy dialog[open]) { overflow: hidden; }
+#nest-privacy .np-close { float: right; font-size: 1.7em; line-height: 1; width: 36px; height: 36px; }
+#nest-privacy dialog h2 { font-size: 1.6em; }
+#nest-privacy dialog p { color: #415773; }
+#nest-privacy dialog .np-actions { margin-top: 1.3rem; }
+#nest-privacy .np-group {
+  margin-block: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #d3dfea;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: .4rem;
+}
+#nest-privacy .np-group p { grid-column: 1/-1; }
+#nest-privacy .np-group span { color: #116952; font-weight: 600; font-size: .9em; }
+#nest-privacy label { font: inherit; font-weight: 700; cursor: pointer; color: inherit; }
+#nest-privacy #np-motion {
+  appearance: none;
+  width: 46px;
+  height: 26px;
+  padding: 3px;
+  margin: 0;
+  border: 0;
+  border-radius: 20px;
+  background: #66778a;
+  cursor: pointer;
+}
+#nest-privacy #np-motion::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+}
+#nest-privacy #np-motion:checked { background: #116952; }
+#nest-privacy #np-motion:checked::before { transform: translateX(20px); }
+@media (prefers-reduced-motion: no-preference) {
+  #nest-privacy #np-motion::before { transition: transform .2s ease; }
+}
+@media (forced-colors: active) {
+  #nest-privacy #np-motion { appearance: auto; }
+  #nest-privacy #np-motion::before { display: none; }
+}
+#nest-privacy .np-entry { left: 1rem; padding: .65rem .85rem; }
+#nest-privacy .np-status:not(:empty) { left: 50%; transform: translateX(-50%); padding: .8rem 1rem; pointer-events: none; }
+@media (max-width: 960px) {
+  #nest-privacy .np-banner { grid-template-columns: 1fr; padding: 1rem; gap: .75rem; }
+  #nest-privacy .np-banner svg { display: none; }
+}
+@media (max-width: 460px) {
+  #nest-privacy { font-size: 14px; }
+  #nest-privacy .np-actions { gap: .4rem; }
+  #nest-privacy .np-actions button { padding-inline: .4rem; }
+}

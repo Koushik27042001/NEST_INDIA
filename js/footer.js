@@ -79,6 +79,8 @@
       <div class="site-footer-legal">
         <p>&copy; 2026 North Eastern Services for Technology India (NEST). All rights reserved.</p>
         <a href="privacy.html">Privacy Notice</a>
+        <a href="cookies.html">Cookie Policy</a>
+        <button type="button" data-cookie-settings aria-haspopup="dialog">Cookie Settings</button>
         <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
       </div>
     </div>

@@ -39,13 +39,13 @@
     function resetTransition() {
         navigating = false;
         transition.className = "ni-transition";
-        document.documentElement.classList.remove("ni-transition-active", "ni-arriving");
+        document.documentElement.classList.remove("ni-transition-active");
         clearTransition();
     }
 
     function startTransition(destination) {
         if (navigating) return;
-        if (reducedMotion) {
+        if (reducedMotion || !window.NestPrivacy?.allowsTransition()) {
             window.location.assign(destination);
             return;
         }
@@ -53,7 +53,7 @@
         document.documentElement.classList.add("ni-transition-active");
         transition.className = "ni-transition is-entering";
         setTimeout(() => {
-            saveTransition();
+            if (window.NestPrivacy?.allowsTransition()) saveTransition();
             window.location.assign(destination);
         }, 1400);
     }
@@ -74,11 +74,16 @@
         startTransition(destination.href);
     });
 
-    const arriving = document.documentElement.classList.contains("ni-arriving");
+    let arriving = false;
+    if (window.NestPrivacy?.allowsTransition()) {
+        try {
+            const age = Date.now() - Number(sessionStorage.getItem(STORAGE_KEY));
+            arriving = age >= 0 && age < 15000;
+        } catch {}
+    }
     if (arriving && !reducedMotion) {
         transition.className = "ni-transition is-arriving";
         document.documentElement.classList.add("ni-transition-active");
-        document.documentElement.classList.remove("ni-arriving");
         clearTransition();
 
         let revealed = false;

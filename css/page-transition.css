@@ -166,15 +166,6 @@ html.ni-transition-active body {
     overflow: hidden
 }
 
-html.ni-arriving,
-html.ni-arriving body {
-    background: #050910
-}
-
-html.ni-arriving body {
-    visibility: hidden
-}
-
 body.ni-home-ready .hero .shell {
     animation: niHomeReveal 1.1s cubic-bezier(.22, 1, .36, 1) both
 }

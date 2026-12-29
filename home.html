@@ -5,17 +5,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="assets/favicon.png" type="image/png">
-    <script>
-        try {
-            const timestamp = Number(sessionStorage.getItem("nest-india-transition"));
-            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            if (timestamp > 0 && Date.now() - timestamp < 15000 && !reducedMotion) {
-                document.documentElement.classList.add("ni-arriving");
-                setTimeout(() => document.documentElement.classList.remove("ni-arriving"), 4000);
-            }
-        } catch (error) {}
-    </script>
     <link rel="stylesheet" href="css/page-transition.css">
+    <link rel="stylesheet" href="css/cookies.css">
+    <script defer src="js/cookies.js"></script>
     <script defer src="js/page-transition.js"></script>
     <title>NEST India | Outsourcing, Business Support &amp; IT Services</title>
     <meta name="description" content="NEST India offers data entry outsourcing, PDF to Excel conversion, image annotation, customer support, staffing and HR compliance services from Kolkata.">
