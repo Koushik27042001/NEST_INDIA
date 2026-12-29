@@ -31,7 +31,6 @@
           <img src="assets/NEST_India_Logo.svg" alt="NEST India" width="1454" height="465">
         </a>
           <p>NEST INDIA provides Data Management, Digital Support, Labour Law &amp; Industrial Compliance, Staffing &amp; Recruitment, HR Outsourcing, BPO Services, CATI Surveys, Data Collection, Customer Support and Document Processing solutions.</p>
-          <strong class="footer-gstin">GSTIN 19CMBPS5758N1Z4</strong>
           <a class="site-connect" href="contact.html#enquiry">Business Enquiries <span class="button-arrow" aria-hidden="true">&nearr;</span></a>
           <div class="footer-social" role="group" aria-label="Social media">
             <svg role="img" aria-label="Facebook" viewBox="0 0 24 24" fill="currentColor">
@@ -76,6 +75,7 @@
           <a href="services.html#research">Market Research — CAPI &amp; CATI</a>
         </nav>
       </div>
+      <strong class="footer-gstin">GSTIN 19CMBPS5758N1Z4</strong>
       <div class="site-footer-legal">
         <p>&copy; 2026 North Eastern Services for Technology India (NEST). All rights reserved.</p>
         <a href="privacy.html">Privacy Notice</a>
