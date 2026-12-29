@@ -323,9 +323,6 @@
             border-bottom: 1px solid transparent
         }
         
-        .link:hover {
-            border-color: var(--a)
-        }
         /* capabilities */
         
         #our-services {
@@ -417,7 +414,8 @@
             font-size: .94rem;
             line-height: 1.4;
         }
-        .panel a:hover { background: #103f67; }
+        .panel a, .hero .btn.main { --button-fill: #103f67; }
+        .cta .btn.main { --button-fill: #07599e; }
         .panel a span { font-size: 1.25rem; }
 
         @media (prefers-reduced-motion: no-preference) {

@@ -86,7 +86,8 @@ body:not(.nest-services) > #site-header ~ main [id] {
 .site-header nav a:is(:hover, [aria-current]),
 .site-header summary:hover,
 .site-menu:is([open], .menu-current) > summary { color: var(--highlight); }
-.site-header nav > a:is(:hover, [aria-current])::before,
+.site-header nav > a:is(:hover, :focus-visible, [aria-current])::before,
+.site-menu > summary:is(:hover, :focus-visible)::before,
 .site-menu:is([open], .menu-current) > summary::before { transform: scaleX(1); }
 .site-header .site-connect {
   gap: .75rem;
@@ -96,7 +97,6 @@ body:not(.nest-services) > #site-header ~ main [id] {
   color: #101724;
   font-weight: 700;
 }
-.site-header .site-connect:hover { background: #ffb568; }
 .site-header :focus-visible { outline: 2px solid #ffc181; outline-offset: 3px; }
 
 .site-menu { position: relative; }
@@ -157,7 +157,8 @@ body:not(.nest-services) > #site-header ~ main [id] {
 .site-header .site-dropdown :focus-visible { outline-offset: -2px; }
 @media (prefers-reduced-motion: no-preference) {
   .site-header nav a, .site-header summary { transition: color .2s, background-color .2s; }
-  .site-header nav > a::before, .site-header summary::before, .site-header summary::after,
+  .site-header nav > a::before, .site-header summary::before { transition: transform .32s ease; }
+  .site-header summary::after,
   .site-toggle span { transition: transform .2s ease; }
 }
 @media (min-width: 1001px) {
@@ -272,7 +273,6 @@ body:not(.nest-services) > #site-header ~ main [id] {
   font-weight: 700;
   border-radius: 0;
 }
-.site-footer .site-connect:hover { background: #ffc182; color: #101724; }
 .footer-social {
   display: flex;
   gap: .75rem;
@@ -342,6 +342,54 @@ body:not(.nest-services) > #site-header ~ main [id] {
     .panel a, .case-cta a, .blog-slide a, .listing-pages a, .support-links a,
     .seg, .roles li, a.cta) {
   border-radius: 0 !important;
+}
+
+/* Keep the fill behind the label and clip it to the button. */
+:is(.btn, .nest-btn, .site-connect, .get-started-btn, .chips a, .seg button, .panel a, .case-cta a,
+    .blog-slide a, .review button, .compliance-actions a, .support-links a) {
+  isolation: isolate;
+  overflow: hidden;
+  &:not(.get-started-btn) { position: relative; }
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--button-fill, #ffb471);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  &:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"])::before {
+    transform: scaleX(1);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &::before { transition: transform .38s cubic-bezier(.25,.75,.3,1); }
+  }
+}
+.site-connect, .blog-slide a, .compliance-actions a:first-child { --button-fill: #ffcd91; }
+.get-started-btn, .support-links a, .nest-btn.secondary, .chips a,
+.seg button[aria-selected="false"] { --button-fill: #154777; }
+.case-cta a { --button-fill: #68d69a; }
+.compliance-actions a:not(:first-child) { --button-fill: #16436a; }
+
+:is(a.link, .site-dropdown a, .site-footer nav a, .site-footer-legal a, .bpo-grid a, .workforce-card a) {
+  position: relative;
+  text-decoration: none;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+  &:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+  @media (prefers-reduced-motion: no-preference) {
+    &::after { transition: transform .32s ease; }
+  }
 }
 
 .button-arrow { display: inline-block; }

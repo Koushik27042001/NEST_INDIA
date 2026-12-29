@@ -156,7 +156,8 @@
             color: var(--accent-ink);
         }
 
-        .btn:is(:hover, :focus-visible), .tab[aria-selected="true"]:is(:hover, :focus-visible) {
+        .btn { --button-fill: var(--action-hover); }
+        .tab[aria-selected="true"]:is(:hover, :focus-visible) {
             background: var(--action-hover);
         }
 
@@ -183,8 +184,8 @@
             color: #0c1422;
         }
 
-        :is(.hero, .dark) .btn:is(:hover, :focus-visible) {
-            background: #ffb878;
+        :is(.hero, .dark) .btn {
+            --button-fill: #ffca91;
         }
 
         .hero {

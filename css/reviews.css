@@ -43,7 +43,7 @@ main :focus-visible, .ratings label:has(:focus-visible) { outline: 3px solid #23
 .consent a { color: #973907; }
 .honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .review button { border: none; border-radius: .8rem; background: #202224; color: white; padding: .9rem; font-weight: 600; }
-.review button:hover:enabled { background: #993f0e; }
+.review button { --button-fill: #993f0e; }
 .review button:disabled { opacity: .55; cursor: default; }
 #feedback-status { margin: 0; color: #19644c; }
 #feedback-status:empty { display: none; }

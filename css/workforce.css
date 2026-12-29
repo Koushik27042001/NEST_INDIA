@@ -124,7 +124,7 @@
     text-decoration: none;
 }
 .support-links span { color: #38e1ff; font-size: 1.25rem; }
-.support-links a:is(:hover, :focus-visible) { background: #152941; border-color: #38e1ff; }
+.support-links a:is(:hover, :focus-visible) { border-color: #38e1ff; }
 .support-details article {
     scroll-margin-top: calc(var(--nest-header) + var(--nest-nav) + 24px);
     padding: clamp(1.25rem, 2vw, 2rem);
