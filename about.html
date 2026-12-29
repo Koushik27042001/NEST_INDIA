@@ -43,7 +43,7 @@
             text-decoration: none
         }
         
-        :focus-visible {
+         :focus-visible {
             outline: 2px solid var(--a);
             outline-offset: 3px
         }
@@ -70,7 +70,6 @@
             font-size: clamp(2rem, 4.4vw, 3.2rem);
             margin-bottom: 1.2rem
         }
-        
         
         .glow {
             position: fixed;
@@ -104,8 +103,7 @@
         
         .hero .bg {
             inset: 0;
-            background-image: linear-gradient(100deg, rgba(5, 13, 26, .95), rgba(7, 18, 36, .82) 45%, rgba(7, 18, 36, .42)),
-                url("assets/about-us/case-study-office.8b1c7b5d3c99fe58d3d2.webp")
+            background-image: linear-gradient(100deg, rgba(5, 13, 26, .95), rgba(7, 18, 36, .82) 45%, rgba(7, 18, 36, .42)), url("assets/about-us/case-study-office.8b1c7b5d3c99fe58d3d2.webp")
         }
         
         #net {
@@ -120,33 +118,67 @@
             z-index: 2;
             width: min(92%, 1280px);
         }
-
-        .hero h1 { font-size: clamp(2.75rem, 4.7vw, 4.25rem); }
-        .hero .grad { display: block; }
-        .meeting-photo, .identity-art {
+        
+        .hero h1 {
+            font-size: clamp(2.75rem, 4.7vw, 4.25rem);
+        }
+        
+        .hero .grad {
+            display: block;
+        }
+        
+        .meeting-photo,
+        .identity-art {
             display: block;
             width: 100%;
             height: auto;
             border-radius: 18px;
         }
+        
         .hero .chips a {
             background: #07132499;
             border-color: #ffffff50;
             color: #f1f6ff;
             padding-inline: .85rem;
         }
-        .hero .chips a:is(:hover, :focus-visible) { border-color: var(--a); }
-        .identity .shell { width: min(92%, 1280px); }
-        .identity .cols { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 4rem); }
-
+        
+        .hero .chips a:is(:hover,
+         :focus-visible) {
+            border-color: var(--a);
+        }
+        
+        .identity .shell {
+            width: min(92%, 1280px);
+        }
+        
+        .identity .cols {
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(2rem, 4vw, 4rem);
+        }
+        
         @media (max-width: 900px) {
-            .hero { padding-block: 3rem; }
-            .identity .cols { grid-template-columns: 1fr; }
-            .hero .shell { text-align: center; max-width: 42rem; }
-            .hero .lead { margin-inline: auto; }
-            .hero .chips { justify-content: center; }
-            .hero h1 { font-size: clamp(2rem, 8vw, 3.5rem); }
-            .identity-art { grid-row: 1; }
+            .hero {
+                padding-block: 3rem;
+            }
+            .identity .cols {
+                grid-template-columns: 1fr;
+            }
+            .hero .shell {
+                text-align: center;
+                max-width: 42rem;
+            }
+            .hero .lead {
+                margin-inline: auto;
+            }
+            .hero .chips {
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: clamp(2rem, 8vw, 3.5rem);
+            }
+            .identity-art {
+                grid-row: 1;
+            }
         }
         
         .kicker {
@@ -297,7 +329,7 @@
         .mv.on {
             display: grid
         }
-
+        
         .mv .frame {
             width: 100%;
             aspect-ratio: 16/9
@@ -310,49 +342,71 @@
             }
         }
         /* Core values */
+        
         #values {
             background: #f5f8fc;
             color: #0b2143;
             padding-block: clamp(3rem, 6vw, 6rem);
         }
+        
         #values .label {
             color: #115d86;
             font-weight: 700;
             text-transform: uppercase;
         }
+        
         .values-intro {
             display: grid;
             grid-template-columns: 5fr 6fr;
             align-items: center;
             gap: clamp(1.5rem, 4vw, 4rem);
         }
+        
         .values-intro img {
             display: block;
             width: 100%;
             height: auto;
-            mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 91%, transparent),
-                        linear-gradient(to right, transparent, #000 3%, #000 96%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 91%, transparent), linear-gradient(to right, transparent, #000 3%, #000 96%, transparent);
             mask-composite: intersect;
         }
-        .values-intro p:not(.label), .principles p {
+        
+        .values-intro p:not(.label),
+        .principles p {
             color: #40536c;
             line-height: 1.7;
         }
-        .values-intro p + p { margin-top: 1rem; }
+        
+        .values-intro p+p {
+            margin-top: 1rem;
+        }
+        
         .values-heading {
             margin-block: clamp(2.5rem, 5vw, 4rem) 1.5rem;
             padding-top: 2rem;
             border-top: 1px solid #cbd7e5;
         }
-        .values-heading h3 { font-size: clamp(1.55rem, 3vw, 2.2rem); }
+        
+        .values-heading h3 {
+            font-size: clamp(1.55rem, 3vw, 2.2rem);
+        }
+        
         .principles {
             list-style: none;
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 2.25rem clamp(1.5rem, 3vw, 3rem);
         }
-        .principles img { display: block; margin-bottom: 1rem; }
-        .principles h4 { font-size: 1.45rem; line-height: 1.25; }
+        
+        .principles img {
+            display: block;
+            margin-bottom: 1rem;
+        }
+        
+        .principles h4 {
+            font-size: 1.45rem;
+            line-height: 1.25;
+        }
+        
         .principles h4 span {
             display: block;
             margin-block: .4rem .65rem;
@@ -360,21 +414,44 @@
             line-height: 1.45;
             color: #115d86;
         }
-        .principles p { font-size: 1rem; }
+        
+        .principles p {
+            font-size: 1rem;
+        }
+        
         @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-            .principles img { transition: transform .25s ease; }
-            .principles li:hover img { transform: translateY(-5px) scale(1.05); }
+            .principles img {
+                transition: transform .25s ease;
+            }
+            .principles li:hover img {
+                transform: translateY(-5px) scale(1.05);
+            }
         }
+        
         @media (max-width: 960px) {
-            .values-intro { grid-template-columns: minmax(0, 1fr); }
-            .values-intro img { max-width: 42rem; margin-inline: auto; }
-            .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .values-intro {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .values-intro img {
+                max-width: 42rem;
+                margin-inline: auto;
+            }
+            .principles {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
+        
         @media (max-width: 600px) {
-            .principles { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-            .principles img { width: 64px; height: 64px; margin-bottom: .75rem; }
+            .principles {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1.75rem;
+            }
+            .principles img {
+                width: 64px;
+                height: 64px;
+                margin-bottom: .75rem;
+            }
         }
-
         /* strength cards */
         
         .grid4 {
@@ -440,7 +517,7 @@
             border-radius: 24px;
             background: radial-gradient(ellipse at top left, #103048, transparent 65%), var(--bg2)
         }
-
+        
         .steps {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -448,7 +525,7 @@
             padding: 32px 0 24px;
             border-bottom: 1px solid var(--line)
         }
-
+        
         .steps::before {
             content: "";
             position: absolute;
@@ -457,7 +534,7 @@
             background: linear-gradient(90deg, var(--a), var(--b)) left / var(--progress, 0%) 100% no-repeat, var(--line);
             transition: background-size .35s
         }
-
+        
         .st {
             position: relative;
             display: grid;
@@ -470,8 +547,9 @@
             border: 0;
             cursor: pointer
         }
-
-        .st b, .nav2 button {
+        
+        .st b,
+        .nav2 button {
             display: grid;
             place-items: center;
             width: 48px;
@@ -481,22 +559,25 @@
             background: var(--bg2);
             transition: color .2s, background-color .2s, border-color .2s
         }
-
-        .st:hover, .st[aria-selected=true] {
+        
+        .st:hover,
+        .st[aria-selected=true] {
             color: var(--ink)
         }
-
-        .st.done b, .st:hover b, .nav2 button:hover {
+        
+        .st.done b,
+        .st:hover b,
+        .nav2 button:hover {
             color: var(--a);
             border-color: var(--a)
         }
-
+        
         .st[aria-selected=true] b {
             background: var(--a);
             color: var(--bg);
             box-shadow: 0 0 0 6px #38e1ff20
         }
-
+        
         .sbox {
             display: flex;
             align-items: center;
@@ -504,28 +585,28 @@
             padding: clamp(22px, 4vw, 48px);
             gap: 24px
         }
-
+        
         .sbox h3 {
             font-size: clamp(1.6rem, 3vw, 2.25rem);
             margin: .35rem 0 .65rem
         }
-
+        
         .sbox p {
             color: var(--mute);
             max-width: 65ch;
             min-height: 3.3em
         }
-
+        
         .nav2 {
             display: flex;
             gap: 12px
         }
-
+        
         .nav2 button {
             cursor: pointer;
             color: var(--ink)
         }
-
+        
         .nav2 svg {
             width: 22px;
             stroke: currentColor;
@@ -534,7 +615,7 @@
             stroke-linecap: round;
             stroke-linejoin: round
         }
-
+        
         @media (max-width: 680px) {
             .st span {
                 display: none
@@ -557,7 +638,7 @@
                 justify-content: space-between
             }
         }
-
+        
         .clients {
             display: flex;
             flex-wrap: wrap;
@@ -620,7 +701,7 @@
             text-align: center;
             padding-bottom: 0
         }
-
+        
         .officials {
             display: flex;
             flex-wrap: wrap;
@@ -628,11 +709,11 @@
             gap: 2rem 2%;
             margin-top: 3rem
         }
-
+        
         .officials figure {
             width: 18.4%
         }
-
+        
         .official-photo {
             position: relative;
             aspect-ratio: 1;
@@ -642,7 +723,7 @@
             border-radius: 50%;
             background: linear-gradient(140deg, #123449, #231e49)
         }
-
+        
         .official-photo img {
             position: absolute;
             inset: 0;
@@ -650,38 +731,38 @@
             height: 100%;
             object-fit: cover;
             clip-path: circle(46%);
-            transition: transform .4s cubic-bezier(.2,.85,.3,1.25)
+            transition: transform .4s cubic-bezier(.2, .85, .3, 1.25)
         }
-
+        
         .officials figcaption {
             color: var(--mute);
             font-size: 1rem
         }
-
+        
         .officials strong {
             display: block;
             color: var(--ink);
             font-size: 1.25rem
         }
-
+        
         @media (hover: hover) and (prefers-reduced-motion: no-preference) {
             .officials figure:hover img {
                 transform: translate(4%, -12%) rotate(8deg) scale(1.14)
             }
         }
-
+        
         @media (max-width: 980px) {
             .officials figure {
                 width: 31%
             }
         }
-
+        
         @media (max-width: 640px) {
             .officials figure {
                 width: 48%
             }
         }
-
+        
         .rv {
             opacity: 0;
             transform: translateY(26px);
@@ -725,22 +806,22 @@
             }
         }
     </style>
-<link rel="stylesheet" href="css/site-chrome.css">
-<script defer src="js/header.js"></script>
-<script defer src="js/footer.js"></script>
+    <link rel="stylesheet" href="css/site-chrome.css">
+    <script defer src="js/header.js"></script>
+    <script defer src="js/footer.js"></script>
     <link rel="stylesheet" href="css/typography.css">
 </head>
 
 <body>
-    
+
     <div class="glow" id="glow"></div>
     <div id="site-header"></div>
-<main>
+    <main>
         <section class="hero">
             <div class="bg" aria-hidden="true"></div>
             <canvas id="net" aria-hidden="true"></canvas>
             <div class="shell">
-                <p class="kicker">ABOUT NORTH EASTERN SERVICES FOR TECHNOLOGY</p>
+                <p class="kicker">ABOUT NORTH EASTERN SERVICES FOR TECHNOLOGY INDIA</p>
                 <h1>Progress begins <span class="grad">with purpose.</span></h1>
                 <p class="lead">Connecting technology, infrastructure, intelligence and people to create meaningful solutions for an evolving world.</p>
                 <div class="chips"><a href="#mission">Mission &amp; vision</a><a href="#values">Our values</a><a href="#strength">Our strengths</a><a href="#process">How we work</a></div>
@@ -755,7 +836,7 @@
                         <div class="official-photo">
                             <img src="assets/about-us/sanjay_misra.jpeg" alt="" loading="lazy">
                         </div>
-                        <figcaption><strong>Sanjay Misra</strong>Business Head</figcaption>
+                        <figcaption><strong>Sanjay Mishra</strong>Business Head</figcaption>
                     </figure>
                     <figure>
                         <div class="official-photo">
@@ -791,7 +872,7 @@
                 <h2 class="rv">More than technology. A connected approach.</h2>
                 <div class="cols rv">
                     <div>
-                        <p>North Eastern Services for Technology (NEST) is a multidisciplinary company focused on delivering practical business solutions across digital technology, artificial intelligence data services, telecommunications and market research.</p>
+                        <p>North Eastern Services for Technology India (NEST) is a multidisciplinary company focused on delivering practical business solutions across digital technology, artificial intelligence data services, telecommunications and market research.</p>
                         <p>We understand that modern organizations require more than individual technology services. They need reliable systems, meaningful information, connected infrastructure and capable people who can bring these elements together.</p>
                         <p>Our capabilities span digital development, business process solutions, intelligent data preparation, network implementation and structured research operations.</p>
                         <p>By combining technical knowledge with operational understanding, we aim to support businesses in overcoming challenges, improving efficiency and exploring new opportunities.</p>
@@ -833,7 +914,8 @@
                     <div>
                         <p class="label">What We Believe In</p>
                         <h2 id="values-title">Core Values That Drive Business Excellence</h2>
-                        <p>At NEST India, our core values define our culture, guide our decisions and shape the way we deliver business solutions. We believe in building lasting partnerships through ethical business practices, innovative technology, service excellence and professional accountability.</p>
+                        <p>At NEST India, our core values define our culture, guide our decisions and shape the way we deliver business solutions. We believe in building lasting partnerships through ethical business practices, innovative technology, service
+                            excellence and professional accountability.</p>
                         <p>From IT and BPO services to workforce management and regulatory compliance, our principles guide us in delivering reliable, scalable and sustainable solutions that support our clients' evolving business needs.</p>
                     </div>
                     <img src="about_assets/nest-india-core-values.webp" alt="NEST India corporate values, integrity, innovation, quality, collaboration, adaptability and commitment" width="1752" height="897" loading="lazy" decoding="async">
@@ -963,7 +1045,7 @@
                 <a class="btn rv" href="services.html">Explore our services</a></div>
         </section>
     </main>
-<div id="site-footer"></div>
+    <div id="site-footer"></div>
     <script>
         const $ = s => document.querySelector(s),
             $$ = s => [...document.querySelectorAll(s)];
@@ -971,7 +1053,7 @@
         const bgs = $$(".bg[data-speed]");
 
         function onS() {
-            
+
             bgs.forEach(b => {
                 const r = b.parentElement.getBoundingClientRect();
                 if (r.bottom > 0 && r.top < innerHeight) b.style.transform = `translateY(${-r.top*b.dataset.speed}px)`
@@ -1053,7 +1135,12 @@
                 <h3>${S[si][0]}</h3><p>${S[si][1]}</p>`;
         }
         st.addEventListener("keydown", e => {
-            const destinations = {ArrowLeft: si - 1, ArrowRight: si + 1, Home: 0, End: S.length - 1};
+            const destinations = {
+                ArrowLeft: si - 1,
+                ArrowRight: si + 1,
+                Home: 0,
+                End: S.length - 1
+            };
             if (!Object.hasOwn(destinations, e.key)) return;
             e.preventDefault();
             step(destinations[e.key]);

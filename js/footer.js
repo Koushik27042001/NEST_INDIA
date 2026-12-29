@@ -77,7 +77,7 @@
         </nav>
       </div>
       <div class="site-footer-legal">
-        <p>&copy; 2026 North Eastern Services for Technology (NEST). All rights reserved.</p>
+        <p>&copy; 2026 North Eastern Services for Technology India (NEST). All rights reserved.</p>
         <a href="privacy.html">Privacy Notice</a>
         <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
       </div>
