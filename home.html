@@ -317,10 +317,10 @@
         }
         
         .frame {
+            min-width: 0;
             border-radius: 20px;
             overflow: hidden;
             border: 1px solid var(--line);
-            aspect-ratio: 4/3;
             background: var(--bg2) center/cover;
             transition: transform .15s;
             transform-style: preserve-3d
@@ -328,9 +328,7 @@
         
         .frame img {
             width: 100%;
-            height: 100%;
-            object-fit: contain;
-            padding: 4%;
+            height: auto;
             display: block
         }
         
@@ -673,7 +671,7 @@
         }
         
         @media(max-width:900px) {
-            .cols { grid-template-columns: 1fr; }
+            .cols { grid-template-columns: 1fr; gap: 1.5rem; }
             .glow {
                 display: none
             }
@@ -861,7 +859,9 @@
                         <p>North Eastern Services for Technology India (NEST) helps teams with day-to-day operations, from converting paper records into spreadsheets to handling customer enquiries and coordinating staff across sites.</p>
                         <p>Our technology services include software development, AI data labelling and telecom implementation. We also support market research through field surveys and telephone interviews.</p>
                         <a class="link" href="about.html">Discover our story</a></div>
-                    <div class="frame tilt"><img src="assets/home/Elite-Professional-Services_Extracted_Images/Connected%20Business%20Operations%20Infographic.png" alt="" loading="lazy"></div>
+                    <div class="frame tilt">
+                        <img src="assets/home/capi_cati_BPO.png" width="2688" height="1512" alt="" loading="lazy">
+                    </div>
                 </div>
             </div>
         </section>
