@@ -2,23 +2,60 @@
   const { api, siteKey } = window.NestConfig;
   const form = document.querySelector("#review-form, #form, #application form");
   let widget;
+  let verificationError = "";
   function init() {
     if (!form || !siteKey) return;
+    // Start verification on first interaction, including keyboard navigation.
+    const events = ["focusin", "input", "submit"];
+    const controller = new AbortController();
+    function start() {
+      controller.abort();
+      loadVerification();
+    }
+    for (const event of events) form.addEventListener(event, start, { capture: true, signal: controller.signal });
+    if (form.contains(document.activeElement)) start();
+  }
+  function loadVerification() {
     const slot = document.createElement("div");
-    form.querySelector('[type="submit"]').before(slot);
+    const status = document.createElement("div");
+    status.setAttribute("role", "status");
+    status.textContent = "Loading security check…";
+    const container = document.createElement("div");
+    container.append(slot, status);
+    form.querySelector('[type="submit"]').before(container);
+    function failed() {
+      verificationError = "The security check failed. Check your connection and reload the page if this continues.";
+      status.textContent = verificationError;
+    }
+    function clearStatus() {
+      verificationError = "";
+      status.textContent = "";
+    }
+    function render() {
+      window.turnstile.ready(() => {
+        if (!slot.isConnected || widget !== undefined) return;
+        const options = { sitekey: siteKey, callback: clearStatus, "error-callback": failed };
+        if (form.id === "review-form") options.size = "flexible";
+        if (form.id === "form") options.size = slot.clientWidth < 300 ? "compact" : "flexible";
+        try {
+          clearStatus();
+          widget = window.turnstile.render(slot, options);
+        } catch {
+          failed();
+        }
+      });
+    }
+    if (window.turnstile?.ready) return render();
     const script = document.createElement("script");
     script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-    script.onload = () => {
-      const options = { sitekey: siteKey };
-      if (form.id === "review-form") options.size = "flexible";
-      if (form.id === "form") options.size = slot.clientWidth < 300 ? "compact" : "flexible";
-      widget = window.turnstile.render(slot, options);
-    };
+    script.onload = () => window.turnstile?.ready ? render() : failed();
+    script.onerror = failed;
     document.head.append(script);
   }
   async function request(kind, fields) {
     const options = { credentials: "omit" };
     if (fields) {
+      if (verificationError) throw Error(verificationError);
       const captcha = widget !== undefined && window.turnstile.getResponse(widget);
       if (!captcha) throw Error(siteKey ? "Please complete the security check." : "Submissions are temporarily unavailable.");
       const { website, ...data } = fields;
