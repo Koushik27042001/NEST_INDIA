@@ -700,22 +700,23 @@
         }
         
         .officials {
-            display: flex;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 12rem));
             justify-content: center;
-            gap: 2rem 2%;
-            margin-top: 3rem
+            gap: 1.75rem 1rem;
+            margin-top: 2rem
         }
         
-        .officials figure {
-            width: 18.4%
+        .officials .business-head {
+            grid-column: 1 / -1
         }
         
         .official-photo {
             position: relative;
             aspect-ratio: 1;
-            max-width: 210px;
-            margin: 0 auto 1rem;
+            width: min(100%, clamp(96px, 12vw, 132px));
+            margin: 0 auto .65rem;
+            overflow: hidden;
             border: 1px solid var(--a);
             border-radius: 50%;
             background: linear-gradient(140deg, #123449, #231e49)
@@ -727,36 +728,41 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            clip-path: circle(46%);
-            transition: transform .4s cubic-bezier(.2, .85, .3, 1.25)
+            border-radius: 50%;
+            transition: transform .3s ease
+        }
+
+        .official-photo .portrait {
+            object-position: center top
         }
         
         .officials figcaption {
             color: var(--mute);
-            font-size: 1rem
+            font-size: .9rem;
+            text-wrap: balance
         }
         
         .officials strong {
             display: block;
             color: var(--ink);
-            font-size: 1.25rem
+            font-size: clamp(1rem, 1.3vw, 1.1rem)
         }
         
         @media (hover: hover) and (prefers-reduced-motion: no-preference) {
             .officials figure:hover img {
-                transform: translate(4%, -12%) rotate(8deg) scale(1.14)
+                transform: scale(1.04)
             }
         }
         
-        @media (max-width: 980px) {
-            .officials figure {
-                width: 31%
+        @media (max-width: 1160px) {
+            .officials {
+                grid-template-columns: repeat(3, minmax(0, 14rem))
             }
         }
         
         @media (max-width: 640px) {
-            .officials figure {
-                width: 48%
+            .officials {
+                grid-template-columns: repeat(2, minmax(0, 12rem))
             }
         }
         
@@ -831,7 +837,7 @@
             <div class="shell">
                 <h2 id="officials-title">Key Officials</h2>
                 <div class="officials">
-                    <figure>
+                    <figure class="business-head">
                         <div class="official-photo">
                             <img src="assets/about-us/sanjay_misra.jpeg" alt="" loading="lazy">
                         </div>
@@ -860,6 +866,18 @@
                             <img src="assets/about-us/shruti.jpeg" alt="" loading="lazy">
                         </div>
                         <figcaption><strong>Shruti</strong>HR</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="official-photo">
+                            <img class="portrait" src="assets/about-us/anirban_profile.jpeg" alt="" loading="lazy">
+                        </div>
+                        <figcaption><strong>Anirban Roy</strong>Technical Support</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="official-photo">
+                            <img class="portrait" src="assets/about-us/steav_profile.jpeg" alt="" loading="lazy">
+                        </div>
+                        <figcaption><strong>Steav Rahul Paichai</strong>Technical Support</figcaption>
                     </figure>
                 </div>
             </div>
