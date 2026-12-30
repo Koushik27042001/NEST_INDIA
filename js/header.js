@@ -48,10 +48,10 @@
           <li><a href="case-studies/">Case Studies</a></li>
           <li><a href="business-guide/">Business Guide</a></li>
           <li><a href="company-updates/">Company Updates</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
         </ul>
       </details>
       <a href="careers.html">Careers</a>
-      <a href="reviews.html">Reviews</a>
       <a href="contact.html">Contact</a>
     </nav>
     <a class="site-connect" href="contact.html#enquiry">Let’s Connect
@@ -74,7 +74,7 @@
   function markCurrentPage() {
     for (const link of navigation.querySelectorAll('a')) {
       const samePage = matchesPage(link);
-      if (samePage && (link.hash === location.hash || (!link.hash && !link.closest('.site-dropdown')))) {
+      if (samePage && (link.hash === location.hash || (!link.hash && !link.closest('.services-dropdown')))) {
         link.setAttribute('aria-current', link.hash || link.pathname !== currentPath ? 'location' : 'page');
       } else {
         link.removeAttribute('aria-current');

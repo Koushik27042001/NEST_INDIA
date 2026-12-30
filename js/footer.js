@@ -75,9 +75,10 @@
           <a href="services.html#research">Market Research — CAPI &amp; CATI</a>
         </nav>
       </div>
-      <strong class="footer-gstin">GSTIN 19CMBPS5758N1Z4</strong>
       <div class="site-footer-legal">
-        <p>&copy; 2026 North Eastern Services for Technology India (NEST). All rights reserved.</p>
+        <p>&copy; 2026 North Eastern Services for Technology India (NEST). All rights reserved.
+          <strong class="footer-gstin">GSTIN 19CMBPS5758N1Z4</strong>
+        </p>
         <a href="privacy.html">Privacy Notice</a>
         <a href="cookies.html">Cookie Policy</a>
         <button type="button" data-cookie-settings aria-haspopup="dialog">Cookie Settings</button>
