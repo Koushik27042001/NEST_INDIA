@@ -111,17 +111,56 @@
     .overview-list { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
     .overview-list span { display: flex; gap: 9px; align-items: center; color: #d6e5e2; font-size: .88rem; }
     .overview-list svg { color: var(--nest-green); width: 17px; height: 17px; }
-    .module-dashboard {
-      display: block;
-      margin-bottom: clamp(22px, 3vw, 38px);
+    .module-dashboard, #module-detail {
+      padding: clamp(12px, 1.5vw, 22px);
+      background: #050e1e;
       border: 1px solid var(--nest-border);
-      border-radius: clamp(10px, 1.5vw, 18px);
-      overflow: hidden;
-      box-shadow: 0 14px 42px rgba(0, 0, 0, .22);
-      cursor: zoom-in;
+      border-radius: 18px;
+      box-shadow: var(--nest-shadow);
     }
-    .module-dashboard:is(:hover, :focus-visible) { border-color: var(--nest-cyan); }
-    .module-dashboard img { display: block; width: 100%; height: auto; }
+    .module-dashboard { margin-bottom: 32px; }
+    .dashboard-tools, .dashboard-links, .detail-header {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    .dashboard-tools strong { margin-right: auto; }
+    .dashboard-tools input, .dashboard-tools button, .dashboard-links button, #module-detail :is(button,input) {
+      padding: 9px 12px; min-height: 44px; font-size: .9rem; color: var(--nest-text);
+      background: #101f34; border: 1px solid #30465e; border-radius: 8px;
+    }
+    .dashboard-tools input { min-width: 0; width: 200px; }
+    .module-dashboard button, #module-detail button { cursor: pointer; }
+    .dashboard-tools button[data-task], #module-detail button[type=submit] { background: #135cd2; }
+    .dashboard-links { margin: 16px 0; gap: 5px; }
+    .dashboard-links button { flex: auto; font-size: .84rem; padding-inline: 8px; }
+    .dashboard-panels { display: grid; gap: 12px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .dashboard-tile { position: relative; align-self: center; }
+    .dashboard-crop { display: block; position: relative; overflow: hidden; border-radius: 12px; }
+    .dashboard-crop img { position: absolute; max-width: none; height: auto; pointer-events: none; }
+    .dashboard-tile button { position: absolute; inset: 0; background: transparent; border: 0; padding: 0; }
+    .module-dashboard button:is(:hover,:focus-visible), #module-detail button:is(:hover,:focus-visible) {
+      outline: 2px solid var(--nest-cyan); outline-offset: -2px; background-color: #48d6d022;
+    }
+    .dashboard-tile:focus-within, .dashboard-tile:hover { box-shadow: 0 0 16px #48d6d024; }
+    .dashboard-help { color: var(--nest-muted); font-size: .87rem; margin: 14px 0 0; }
+    .dashboard-help a { color: var(--nest-cyan); }
+    #module-detail { margin: auto; width: min(590px,94vw); max-height: 90dvh; color: var(--nest-text); }
+    #module-detail::backdrop { background: #020810cf; }
+    .detail-header { justify-content: space-between; margin-bottom: 16px; flex-wrap: nowrap; }
+    .detail-header h3 { margin: 0; font-size: 1.3rem; }
+    #module-detail p { line-height: 1.6; color: var(--nest-muted); }
+    #module-detail form { display: flex; gap: 8px; }
+    #module-detail input { min-width: 0; flex: 1; }
+    #module-detail li { margin-block: 8px; overflow-wrap: anywhere; }
+    .module-card .module-open { position: absolute; inset: 0; border: none; background: transparent; cursor: pointer; }
+    .module-open:focus-visible { outline: 2px solid var(--nest-cyan); }
+    @media(max-width: 1020px) { .dashboard-panels { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    @media(max-width: 720px) {
+      .dashboard-panels { grid-template-columns: 1fr; }
+      .dashboard-tools strong, .dashboard-tools input { width: 100%; }
+      .dashboard-tools button { flex: auto; padding-inline: 6px; }
+      .dashboard-links { display: grid; grid-template-columns: repeat(3,1fr); }
+      .dashboard-links button { padding-inline: 2px; }
+    }
     .module-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; }
     .module-card { position: relative; padding: 25px; min-height: 240px; border: 1px solid var(--nest-border); border-radius: 18px; background: linear-gradient(145deg, rgba(17,34,42,.92), rgba(11,22,28,.92)); transition: transform .22s, border-color .22s, background .22s; }
     .module-card:hover { transform: translateY(-5px); border-color: rgba(72,214,208,.45); background: linear-gradient(145deg, rgba(21,49,55,.95), rgba(11,24,29,.95)); }
@@ -435,11 +474,36 @@
           <h2>Every essential workflow, <span class="gradient-text">working together.</span></h2>
           <p>Bring everyday people operations and customer workflows into a consistent system with clear access and organized records.</p>
         </div>
-        <a class="module-dashboard" href="assets/product/Dark%20HRMS%20Dashboard%20Overview.png"
-           target="_blank" rel="noopener" aria-label="View the full-size HRMS dashboard in a new tab">
-          <img src="assets/product/Dark%20HRMS%20Dashboard%20Overview.png" width="1671" height="941"
-               loading="lazy" decoding="async" alt="HRMS dashboard showing all nine modules, from employee onboarding and sales pipelines to payroll and approvals">
-        </a>
+        <div class="module-dashboard" hidden>
+          <div class="dashboard-tools">
+            <strong>Interactive preview</strong>
+            <input type="search" aria-label="Search modules" placeholder="Search modules">
+            <button type="button" data-alerts>Notifications</button>
+            <button type="button" data-task>+ New task</button>
+            <button type="button" data-profile>Profile</button>
+          </div>
+          <div class="dashboard-links" role="group" aria-label="Explore modules"></div>
+          <div class="dashboard-panels"></div>
+          <p role="status" hidden>No matching modules. Try another search.</p>
+          <p class="dashboard-help">Select a panel to explore sample data. <a href="assets/product/Dark%20HRMS%20Dashboard%20Overview.png" target="_blank" rel="noopener">View full image</a></p>
+        </div>
+        <dialog id="module-detail" aria-labelledby="detail-title">
+          <div class="detail-header">
+            <h3 id="detail-title"></h3>
+            <button type="button" data-close>Close</button>
+          </div>
+          <div class="detail-preview"></div>
+          <p class="detail-copy"></p>
+          <div class="detail-tasks" hidden>
+            <form>
+              <input required maxlength="100" placeholder="Task name" aria-label="Task name">
+              <button type="submit">Add task</button>
+            </form>
+            <ul aria-live="polite"></ul>
+          </div>
+          <a class="nest-btn secondary" href="#demo">Book a product demo</a>
+        </dialog>
+        <script defer src="js/module-dashboard.js"></script>
         <div class="module-grid">
           <article class="module-card product-enter">
             <span class="module-number">01</span><div class="module-icon"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg></div>
