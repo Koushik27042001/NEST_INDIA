@@ -282,7 +282,6 @@
             border-bottom: 1px solid transparent
         }
         
-        
         .pull {
             font: italic 1.35rem/1.4 Georgia, serif;
             border-left: 3px solid var(--a);
@@ -449,63 +448,184 @@
                 margin-bottom: .75rem;
             }
         }
-        /* strength cards */
-        
-        .grid4 {
+        /* Multidisciplinary strengths */
+        #strength {
+            padding: clamp(56px, 7vw, 96px) 0;
+            background: radial-gradient(ellipse at 85% 48%, #103055, transparent 58%), var(--bg2)
+        }
+
+        .strength-heading,
+        .strength-showcase {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-            margin-top: 2rem
+            grid-template-columns: 45fr 55fr;
+            gap: clamp(32px, 4vw, 64px);
+            align-items: center
         }
-        
-        .card {
-            border: 1px solid var(--line);
-            border-radius: 18px;
-            padding: 26px;
-            background: var(--bg);
-            position: relative;
-            overflow: hidden;
-            transition: .3s;
-            min-height: 250px
+
+        #strength .label,
+        .capability small {
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: .14em;
+            font-size: .75rem;
+            font-weight: 700
         }
-        
-        .card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(260px at var(--x, 50%) var(--y, 0), rgba(56, 225, 255, .18), transparent);
-            opacity: 0;
-            transition: .3s
+
+        #strength h2 {
+            margin: 0;
+            font-size: clamp(1.75rem, 3.25vw, 2.7rem)
         }
-        
-        .card:hover::before {
-            opacity: 1
+
+        #strength h2 span {
+            display: block;
+            color: var(--a)
         }
-        
-        .card:hover {
-            border-color: var(--a);
-            transform: translateY(-4px)
+
+        .strength-heading p {
+            max-width: 49ch;
+            color: var(--mute)
         }
-        
-        .card>* {
+
+        .strength-showcase {
+            margin: 2.5rem 0;
             position: relative
         }
-        
-        .card h3 {
-            font-size: 1.35rem;
-            margin-bottom: .6rem
+
+        .capability {
+            border-bottom: 1px solid var(--line);
+            padding: 0 1.25rem;
+            transition: background .25s
         }
-        
-        .card p {
-            color: var(--mute);
-            font-size: .95rem
+
+        .capability:hover {
+            background: #38e1ff08
         }
-        
-        .sum {
-            margin-top: 2rem;
-            color: var(--mute);
-            max-width: 70ch
+
+        .capability:has([aria-expanded="true"]) {
+            background: linear-gradient(105deg, #166aff30, transparent);
+            box-shadow: inset 3px 0 var(--a)
         }
+
+        .capability button {
+            display: block;
+            position: relative;
+            width: 100%;
+            padding: 1.1rem 2.5rem 1.1rem 0;
+            border: none;
+            background: none;
+            text-align: left;
+            color: var(--ink);
+            font: inherit;
+            cursor: pointer
+        }
+
+        .capability small {
+            margin-bottom: .35rem;
+            color: var(--mute)
+        }
+
+        .capability button[aria-expanded="true"] small,
+        .capability button:hover small {
+            color: var(--a)
+        }
+
+        .capability button::after {
+            content: "+";
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            display: grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            font: 400 21px/1 system-ui
+        }
+
+        .capability button[aria-expanded="true"]::after {
+            content: "−";
+            color: var(--bg);
+            background: var(--a)
+        }
+
+        .capability p {
+            color: #becbe3;
+            font-size: 1rem;
+            padding-bottom: 1.25rem
+        }
+
+        .strength-photos {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            aspect-ratio: 4/3;
+            border: 1px solid var(--line);
+            background: var(--bg)
+        }
+
+        .strength-photos img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity .45s ease
+        }
+
+        .strength-photos img[aria-hidden="false"] {
+            opacity: 1
+        }
+
+        .strength-summary {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            text-align: center;
+            text-wrap: balance;
+            font-size: clamp(1rem, 1.5vw, 1.25rem)
+        }
+
+        .strength-summary::before,
+        .strength-summary::after {
+            content: "";
+            flex: 0 0 12%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--a))
+        }
+
+        .strength-summary::after {
+            transform: rotate(180deg)
+        }
+
+        @media(max-width: 900px) {
+            .strength-heading,
+            .strength-showcase {
+                grid-template-columns: 1fr;
+                gap: 1rem
+            }
+            #strength .shell {
+                max-width: 620px
+            }
+            .strength-showcase {
+                margin: 1.5rem 0
+            }
+            .strength-photos {
+                grid-row: 1;
+                aspect-ratio: 16/10
+            }
+            .capability {
+                padding: 0 .85rem
+            }
+            .strength-summary {
+                display: block;
+                padding-top: 1.5rem;
+                border-top: 1px solid var(--line)
+            }
+        }
+
         /* process stepper */
         
         .process-panel {
@@ -781,19 +901,13 @@
             .cols {
                 grid-template-columns: 1fr
             }
-            .grid4 {
-                grid-template-columns: 1fr 1fr
-            }
+
             .glow {
                 display: none
             }
         }
         
-        @media(max-width:560px) {
-            .grid4 {
-                grid-template-columns: 1fr
-            }
-        }
+
         
         @media(prefers-reduced-motion:reduce) {
             * {
@@ -889,7 +1003,9 @@
                 <h2 class="rv">More than technology. A connected approach.</h2>
                 <div class="cols rv">
                     <div>
-                        <p>North Eastern Services for Technology India (NEST) is a multidisciplinary company focused on delivering practical business solutions across digital technology, artificial intelligence data services, telecommunications and market research.</p>
+                        <p>North Eastern Services for Technology India (NEST) is a multidisciplinary company focused on delivering practical business solutions across digital technology, artificial intelligence data services, telecommunications and market
+                            research.
+                        </p>
                         <p>We understand that modern organizations require more than individual technology services. They need reliable systems, meaningful information, connected infrastructure and capable people who can bring these elements together.</p>
                         <p>Our capabilities span digital development, business process solutions, intelligent data preparation, network implementation and structured research operations.</p>
                         <p>By combining technical knowledge with operational understanding, we aim to support businesses in overcoming challenges, improving efficiency and exploring new opportunities.</p>
@@ -976,30 +1092,48 @@
             </div>
         </section>
 
-        <section class="section alt" id="strength">
+        <section class="section alt" id="strength" aria-labelledby="strength-title">
             <div class="shell">
-                <p class="label rv">Our multidisciplinary strength</p>
-                <h2 class="rv">Different capabilities. A shared commitment.</h2>
-                <p class="rv" style="color:var(--mute);max-width:60ch">Our strength lies in bringing together capabilities that address different aspects of modern business requirements.</p>
-                <div class="grid4 rv">
-                    <div class="card">
-                        <h3>Digital Engineering</h3>
-                        <p>Developing websites, mobile applications and customized software solutions that support digital transformation and business operations.</p>
+                <p class="label">Our multidisciplinary strength</p>
+                <div class="strength-heading">
+                    <h2 id="strength-title">Different capabilities. <span>A shared commitment.</span></h2>
+                    <p>Our strength lies in bringing together capabilities that address different aspects of modern business requirements.</p>
+                </div>
+                <div class="strength-showcase">
+                    <div class="strength-list">
+                        <div class="capability">
+                            <h3><button type="button" aria-expanded="true" aria-controls="strength-engineering">
+                                <small>01 / Software</small>Digital Engineering
+                            </button></h3>
+                            <p id="strength-engineering">Developing websites, mobile applications and customized software solutions that support digital transformation and business operations.</p>
+                        </div>
+                        <div class="capability">
+                            <h3><button type="button" aria-expanded="false" aria-controls="strength-data">
+                                <small>02 / AI &amp; ML</small>Intelligent Data
+                            </button></h3>
+                            <p id="strength-data" hidden>Preparing structured and labeled datasets that support artificial intelligence and machine learning workflows.</p>
+                        </div>
+                        <div class="capability">
+                            <h3><button type="button" aria-expanded="false" aria-controls="strength-infrastructure">
+                                <small>03 / Telecom</small>Connected Infrastructure
+                            </button></h3>
+                            <p id="strength-infrastructure" hidden>Supporting telecommunications network planning, deployment, integration and operational readiness.</p>
+                        </div>
+                        <div class="capability">
+                            <h3><button type="button" aria-expanded="false" aria-controls="strength-research">
+                                <small>04 / CAPI &amp; CATI</small>Research &amp; Insights
+                            </button></h3>
+                            <p id="strength-research" hidden>Enabling structured data collection through digital field interviews and telephone-based research methodologies.</p>
+                        </div>
                     </div>
-                    <div class="card">
-                        <h3>Intelligent Data</h3>
-                        <p>Preparing structured and labeled datasets that support artificial intelligence and machine learning workflows.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Connected Infrastructure</h3>
-                        <p>Supporting telecommunications network planning, deployment, integration and operational readiness.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Research &amp; Insights</h3>
-                        <p>Enabling structured data collection through digital field interviews and telephone-based research methodologies.</p>
+                    <div class="strength-photos">
+                        <img loading="lazy" src="assets/about-us/strength-engineering.jpg" alt="Developers reviewing code and a mobile interface together" aria-hidden="false">
+                        <img loading="lazy" src="assets/about-us/strength-data.jpg" alt="Data specialists reviewing annotated images on two monitors" aria-hidden="true">
+                        <img loading="lazy" src="assets/about-us/strength-infrastructure.jpg" alt="Network engineer checking a tablet beside a telecom tower" aria-hidden="true">
+                        <img loading="lazy" src="assets/about-us/strength-research.jpg" alt="Field researcher interviewing a market visitor with a tablet" aria-hidden="true">
                     </div>
                 </div>
-                <p class="sum rv">Together, these capabilities reflect our belief that progress is driven by the connection between technology, infrastructure, information and people.</p>
+                <p class="strength-summary">Together, these capabilities reflect our belief that progress is driven by the connection between technology, infrastructure, information and people.</p>
             </div>
         </section>
 
@@ -1089,17 +1223,13 @@
             threshold: .15
         });
         $$(".rv").forEach(el => io.observe(el));
-        /* cursor glow, card spotlight, tilt */
+        /* cursor glow and tilt */
         const gl = $("#glow");
         addEventListener("pointermove", e => {
             gl.style.left = e.clientX + "px";
             gl.style.top = e.clientY + "px"
         });
-        $$(".card").forEach(c => c.addEventListener("pointermove", e => {
-            const r = c.getBoundingClientRect();
-            c.style.setProperty("--x", e.clientX - r.left + "px");
-            c.style.setProperty("--y", e.clientY - r.top + "px")
-        }));
+
         $$(".tilt").forEach(f => {
             f.addEventListener("pointermove", e => {
                 const r = f.getBoundingClientRect(),
@@ -1109,6 +1239,21 @@
             });
             f.addEventListener("pointerleave", () => f.style.transform = "")
         });
+        /* Keep the last photo visible when the open panel is collapsed. */
+        const capabilities = $$(".capability button");
+        const photos = $$(".strength-photos img");
+        capabilities.forEach((button, index) => {
+            button.addEventListener("click", () => {
+                const opening = button.getAttribute("aria-expanded") !== "true";
+                capabilities.forEach((item, i) => {
+                    const expanded = opening && i === index;
+                    item.setAttribute("aria-expanded", expanded);
+                    document.getElementById(item.getAttribute("aria-controls")).hidden = !expanded;
+                    photos[i].setAttribute("aria-hidden", i !== index);
+                });
+            });
+        });
+
         /* mission / vision */
         [
             ["mt", "mp"],
