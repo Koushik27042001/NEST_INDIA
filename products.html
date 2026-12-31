@@ -111,6 +111,17 @@
     .overview-list { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
     .overview-list span { display: flex; gap: 9px; align-items: center; color: #d6e5e2; font-size: .88rem; }
     .overview-list svg { color: var(--nest-green); width: 17px; height: 17px; }
+    .module-dashboard {
+      display: block;
+      margin-bottom: clamp(22px, 3vw, 38px);
+      border: 1px solid var(--nest-border);
+      border-radius: clamp(10px, 1.5vw, 18px);
+      overflow: hidden;
+      box-shadow: 0 14px 42px rgba(0, 0, 0, .22);
+      cursor: zoom-in;
+    }
+    .module-dashboard:is(:hover, :focus-visible) { border-color: var(--nest-cyan); }
+    .module-dashboard img { display: block; width: 100%; height: auto; }
     .module-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; }
     .module-card { position: relative; padding: 25px; min-height: 240px; border: 1px solid var(--nest-border); border-radius: 18px; background: linear-gradient(145deg, rgba(17,34,42,.92), rgba(11,22,28,.92)); transition: transform .22s, border-color .22s, background .22s; }
     .module-card:hover { transform: translateY(-5px); border-color: rgba(72,214,208,.45); background: linear-gradient(145deg, rgba(21,49,55,.95), rgba(11,24,29,.95)); }
@@ -420,10 +431,15 @@
     <section class="section compact" id="modules">
       <div class="shell">
         <div class="section-heading product-enter">
-          <p class="section-kicker">One platform · Seven core modules</p>
+          <p class="section-kicker">One platform · Nine core modules</p>
           <h2>Every essential workflow, <span class="gradient-text">working together.</span></h2>
           <p>Bring everyday people operations and customer workflows into a consistent system with clear access and organized records.</p>
         </div>
+        <a class="module-dashboard" href="assets/product/Dark%20HRMS%20Dashboard%20Overview.png"
+           target="_blank" rel="noopener" aria-label="View the full-size HRMS dashboard in a new tab">
+          <img src="assets/product/Dark%20HRMS%20Dashboard%20Overview.png" width="1671" height="941"
+               loading="lazy" decoding="async" alt="HRMS dashboard showing all nine modules, from employee onboarding and sales pipelines to payroll and approvals">
+        </a>
         <div class="module-grid">
           <article class="module-card product-enter">
             <span class="module-number">01</span><div class="module-icon"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg></div>

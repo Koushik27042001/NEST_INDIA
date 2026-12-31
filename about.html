@@ -488,12 +488,12 @@
 
         .strength-showcase {
             margin: 2.5rem 0;
-            position: relative
+            align-items: start
         }
 
         .capability {
             border-bottom: 1px solid var(--line);
-            padding: 0 1.25rem;
+            --inset: 1.25rem;
             transition: background .25s
         }
 
@@ -510,7 +510,7 @@
             display: block;
             position: relative;
             width: 100%;
-            padding: 1.1rem 2.5rem 1.1rem 0;
+            padding: 1.1rem calc(var(--inset) + 3.25rem) 1.1rem var(--inset);
             border: none;
             background: none;
             text-align: left;
@@ -529,31 +529,67 @@
             color: var(--a)
         }
 
-        .capability button::after {
-            content: "+";
+        .strength-icon {
             position: absolute;
-            right: 0;
             top: 50%;
+            right: var(--inset);
             transform: translateY(-50%);
-            display: grid;
-            place-items: center;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
+            width: 40px;
+            height: 40px;
             border: 1px solid var(--line);
-            font: 400 21px/1 system-ui
+            border-radius: 50%;
+            color: var(--a);
+            transition: background .2s, color .2s, border-color .2s
         }
 
-        .capability button[aria-expanded="true"]::after {
-            content: "−";
+        .strength-icon::before,
+        .strength-icon::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            margin: auto;
+            width: 16px;
+            height: 2px;
+            background: currentColor;
+            transition: transform .25s
+        }
+
+        .strength-icon::after {
+            transform: rotate(90deg)
+        }
+
+        .capability button:is(:hover, :focus-visible) .strength-icon {
+            border-color: var(--a)
+        }
+
+        .capability button[aria-expanded="true"] .strength-icon {
             color: var(--bg);
             background: var(--a)
+        }
+
+        .capability button[aria-expanded="true"] .strength-icon::after {
+            transform: rotate(0)
+        }
+
+        .strength-panel {
+            display: grid;
+            grid-template-rows: 1fr;
+            transition: grid-template-rows .28s ease, opacity .2s
+        }
+
+        .strength-panel[inert] {
+            grid-template-rows: 0fr;
+            opacity: 0
+        }
+
+        .strength-panel > div {
+            overflow: hidden
         }
 
         .capability p {
             color: #becbe3;
             font-size: 1rem;
-            padding-bottom: 1.25rem
+            padding: 0 var(--inset) 1.25rem
         }
 
         .strength-photos {
@@ -617,7 +653,7 @@
                 aspect-ratio: 16/10
             }
             .capability {
-                padding: 0 .85rem
+                --inset: .85rem
             }
             .strength-summary {
                 display: block;
@@ -1104,26 +1140,38 @@
                         <div class="capability">
                             <h3><button type="button" aria-expanded="true" aria-controls="strength-engineering">
                                 <small>01 / Software</small>Digital Engineering
+                                <span class="strength-icon" aria-hidden="true"></span>
                             </button></h3>
-                            <p id="strength-engineering">Developing websites, mobile applications and customized software solutions that support digital transformation and business operations.</p>
+                            <div class="strength-panel" id="strength-engineering">
+                                <div><p>Developing websites, mobile applications and customized software solutions that support digital transformation and business operations.</p></div>
+                            </div>
                         </div>
                         <div class="capability">
                             <h3><button type="button" aria-expanded="false" aria-controls="strength-data">
                                 <small>02 / AI &amp; ML</small>Intelligent Data
+                                <span class="strength-icon" aria-hidden="true"></span>
                             </button></h3>
-                            <p id="strength-data" hidden>Preparing structured and labeled datasets that support artificial intelligence and machine learning workflows.</p>
+                            <div class="strength-panel" id="strength-data" inert>
+                                <div><p>Preparing structured and labeled datasets that support artificial intelligence and machine learning workflows.</p></div>
+                            </div>
                         </div>
                         <div class="capability">
                             <h3><button type="button" aria-expanded="false" aria-controls="strength-infrastructure">
                                 <small>03 / Telecom</small>Connected Infrastructure
+                                <span class="strength-icon" aria-hidden="true"></span>
                             </button></h3>
-                            <p id="strength-infrastructure" hidden>Supporting telecommunications network planning, deployment, integration and operational readiness.</p>
+                            <div class="strength-panel" id="strength-infrastructure" inert>
+                                <div><p>Supporting telecommunications network planning, deployment, integration and operational readiness.</p></div>
+                            </div>
                         </div>
                         <div class="capability">
                             <h3><button type="button" aria-expanded="false" aria-controls="strength-research">
                                 <small>04 / CAPI &amp; CATI</small>Research &amp; Insights
+                                <span class="strength-icon" aria-hidden="true"></span>
                             </button></h3>
-                            <p id="strength-research" hidden>Enabling structured data collection through digital field interviews and telephone-based research methodologies.</p>
+                            <div class="strength-panel" id="strength-research" inert>
+                                <div><p>Enabling structured data collection through digital field interviews and telephone-based research methodologies.</p></div>
+                            </div>
                         </div>
                     </div>
                     <div class="strength-photos">
@@ -1248,7 +1296,7 @@
                 capabilities.forEach((item, i) => {
                     const expanded = opening && i === index;
                     item.setAttribute("aria-expanded", expanded);
-                    document.getElementById(item.getAttribute("aria-controls")).hidden = !expanded;
+                    document.getElementById(item.getAttribute("aria-controls")).inert = !expanded;
                     photos[i].setAttribute("aria-hidden", i !== index);
                 });
             });
