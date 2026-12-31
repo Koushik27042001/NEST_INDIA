@@ -241,7 +241,62 @@ body:not(.nest-services) > #site-header ~ main [id] {
 }
 
 .site-header * { box-sizing: border-box; }
-.site-header .site-wordmark img { width: clamp(154px, 14vw, 182px); }
+.site-header .site-wordmark {
+  position: relative;
+  width: clamp(154px, 14vw, 182px);
+  padding-bottom: 10px;
+}
+.site-header .site-wordmark img { width: 100%; }
+.brand-wish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 27px;
+  white-space: pre;
+  color: #ffe6a6;
+  text-shadow: 0 0 4px #ffb03d99, 0 0 10px #ff841a7a;
+  font: bold italic clamp(15px, 1.35vw, 17px)/1 Georgia, serif;
+}
+.brand-wish span { transform: translateY(-1px); }
+.brand-wish span:nth-child(n+5):nth-child(-n+9) { transform: translateY(1px); }
+.brand-fireworks {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: none;
+}
+.brand-fireworks > g { color: #ffd679; --launch: 0s; }
+.brand-fireworks > g + g { color: #83eaff; --launch: -2.4s; }
+@media (prefers-reduced-motion: no-preference) {
+  .brand-wish span { animation: brand-wave 2.8s ease-in-out var(--phase) infinite; }
+  .brand-fireworks { display: block; }
+  .brand-trail {
+    stroke-dasharray: 12 100;
+    animation: brand-launch 4.8s linear var(--launch) infinite;
+  }
+  .brand-burst {
+    filter: drop-shadow(0 0 2px currentColor);
+    animation: brand-spark 4.8s ease-out var(--launch) infinite;
+  }
+}
+@keyframes brand-wave {
+  0%, 100% { transform: translateY(2px); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes brand-launch {
+  0% { stroke-dashoffset: 12; opacity: 0; }
+  4%, 18% { opacity: 1; }
+  21%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes brand-spark {
+  0%, 19% { transform: scale(.06); opacity: 0; }
+  22% { transform: scale(.4); opacity: 1; }
+  31% { transform: scale(.92); opacity: .95; }
+  44%, 100% { transform: translateY(3px) scale(1.1); opacity: 0; }
+}
 .site-header .site-toggle { display: none; }
 .site-header nav {
   display: flex;
@@ -368,7 +423,8 @@ body:not(.nest-services) > #site-header ~ main [id] {
 }
 @media (max-width: 1000px) {
   .site-header .site-frame { min-height: 68px; gap: .5rem; width: calc(100% - 1.5rem); }
-  .site-header .site-wordmark img { width: clamp(108px, 33vw, 146px); }
+  .site-header .site-wordmark { width: clamp(108px, 33vw, 146px); }
+  .brand-wish { height: 22px; font-size: clamp(11px, 3.25vw, 14px); }
   .site-header .site-connect { margin-left: auto; font-size: .82rem; padding: 0 .85rem; gap: .4rem; min-height: 40px; }
   .site-header .site-toggle {
     order: 1;
@@ -393,7 +449,7 @@ body:not(.nest-services) > #site-header ~ main [id] {
     position: absolute;
     inset: 100% 0 auto;
     background: #0c1422;
-    max-height: calc(100dvh - 68px);
+    max-height: calc(100dvh - 100%);
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: .5rem 1.25rem max(1.25rem, env(safe-area-inset-bottom));
