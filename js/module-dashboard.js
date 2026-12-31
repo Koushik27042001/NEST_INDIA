@@ -7,7 +7,8 @@
   const search = dashboard.querySelector("input");
   const links = dashboard.querySelector(".dashboard-links");
   const panels = dashboard.querySelector(".dashboard-panels");
-  const source = dashboard.dataset.image;
+  const fallback = document.querySelector("#modules .dashboard-fallback");
+  const source = fallback.src;
 
   // Pixel bounds in the original 1671 x 941 dashboard. Each crop scales with its column.
   const columns = [[24, 549], [566, 1105], [1121, 1648]];
@@ -121,4 +122,5 @@
   };
   dialog.querySelector("[data-close]").onclick = dialog.querySelector("a").onclick = () => dialog.close();
   dashboard.hidden = false;
+  fallback.hidden = true;
 })();

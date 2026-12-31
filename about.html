@@ -449,11 +449,12 @@
             }
         }
         /* Multidisciplinary strengths */
+        
         #strength {
             padding: clamp(56px, 7vw, 96px) 0;
             background: radial-gradient(ellipse at 85% 48%, #103055, transparent 58%), var(--bg2)
         }
-
+        
         .strength-heading,
         .strength-showcase {
             display: grid;
@@ -461,7 +462,7 @@
             gap: clamp(32px, 4vw, 64px);
             align-items: center
         }
-
+        
         #strength .label,
         .capability small {
             display: block;
@@ -470,42 +471,42 @@
             font-size: .75rem;
             font-weight: 700
         }
-
+        
         #strength h2 {
             margin: 0;
             font-size: clamp(1.75rem, 3.25vw, 2.7rem)
         }
-
+        
         #strength h2 span {
             display: block;
             color: var(--a)
         }
-
+        
         .strength-heading p {
             max-width: 49ch;
             color: var(--mute)
         }
-
+        
         .strength-showcase {
             margin: 2.5rem 0;
             align-items: start
         }
-
+        
         .capability {
             border-bottom: 1px solid var(--line);
             --inset: 1.25rem;
             transition: background .25s
         }
-
+        
         .capability:hover {
             background: #38e1ff08
         }
-
+        
         .capability:has([aria-expanded="true"]) {
             background: linear-gradient(105deg, #166aff30, transparent);
             box-shadow: inset 3px 0 var(--a)
         }
-
+        
         .capability button {
             display: block;
             position: relative;
@@ -518,17 +519,17 @@
             font: inherit;
             cursor: pointer
         }
-
+        
         .capability small {
             margin-bottom: .35rem;
             color: var(--mute)
         }
-
+        
         .capability button[aria-expanded="true"] small,
         .capability button:hover small {
             color: var(--a)
         }
-
+        
         .strength-icon {
             position: absolute;
             top: 50%;
@@ -541,7 +542,7 @@
             color: var(--a);
             transition: background .2s, color .2s, border-color .2s
         }
-
+        
         .strength-icon::before,
         .strength-icon::after {
             content: "";
@@ -553,45 +554,46 @@
             background: currentColor;
             transition: transform .25s
         }
-
+        
         .strength-icon::after {
             transform: rotate(90deg)
         }
-
-        .capability button:is(:hover, :focus-visible) .strength-icon {
+        
+        .capability button:is(:hover,
+         :focus-visible) .strength-icon {
             border-color: var(--a)
         }
-
+        
         .capability button[aria-expanded="true"] .strength-icon {
             color: var(--bg);
             background: var(--a)
         }
-
+        
         .capability button[aria-expanded="true"] .strength-icon::after {
             transform: rotate(0)
         }
-
+        
         .strength-panel {
             display: grid;
             grid-template-rows: 1fr;
             transition: grid-template-rows .28s ease, opacity .2s
         }
-
+        
         .strength-panel[inert] {
             grid-template-rows: 0fr;
             opacity: 0
         }
-
-        .strength-panel > div {
+        
+        .strength-panel>div {
             overflow: hidden
         }
-
+        
         .capability p {
             color: #becbe3;
             font-size: 1rem;
             padding: 0 var(--inset) 1.25rem
         }
-
+        
         .strength-photos {
             position: relative;
             overflow: hidden;
@@ -600,7 +602,7 @@
             border: 1px solid var(--line);
             background: var(--bg)
         }
-
+        
         .strength-photos img {
             position: absolute;
             inset: 0;
@@ -610,11 +612,11 @@
             opacity: 0;
             transition: opacity .45s ease
         }
-
+        
         .strength-photos img[aria-hidden="false"] {
             opacity: 1
         }
-
+        
         .strength-summary {
             display: flex;
             align-items: center;
@@ -623,7 +625,7 @@
             text-wrap: balance;
             font-size: clamp(1rem, 1.5vw, 1.25rem)
         }
-
+        
         .strength-summary::before,
         .strength-summary::after {
             content: "";
@@ -631,11 +633,11 @@
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--a))
         }
-
+        
         .strength-summary::after {
             transform: rotate(180deg)
         }
-
+        
         @media(max-width: 900px) {
             .strength-heading,
             .strength-showcase {
@@ -661,7 +663,6 @@
                 border-top: 1px solid var(--line)
             }
         }
-
         /* process stepper */
         
         .process-panel {
@@ -887,7 +888,7 @@
             border-radius: 50%;
             transition: transform .3s ease
         }
-
+        
         .official-photo .portrait {
             object-position: center top
         }
@@ -937,13 +938,10 @@
             .cols {
                 grid-template-columns: 1fr
             }
-
             .glow {
                 display: none
             }
         }
-        
-
         
         @media(prefers-reduced-motion:reduce) {
             * {
@@ -1143,7 +1141,9 @@
                                 <span class="strength-icon" aria-hidden="true"></span>
                             </button></h3>
                             <div class="strength-panel" id="strength-engineering">
-                                <div><p>Developing websites, mobile applications and customized software solutions that support digital transformation and business operations.</p></div>
+                                <div>
+                                    <p>Developing websites, mobile applications and customized software solutions that support digital transformation and business operations.</p>
+                                </div>
                             </div>
                         </div>
                         <div class="capability">
@@ -1152,7 +1152,9 @@
                                 <span class="strength-icon" aria-hidden="true"></span>
                             </button></h3>
                             <div class="strength-panel" id="strength-data" inert>
-                                <div><p>Preparing structured and labeled datasets that support artificial intelligence and machine learning workflows.</p></div>
+                                <div>
+                                    <p>Preparing structured and labeled datasets that support artificial intelligence and machine learning workflows.</p>
+                                </div>
                             </div>
                         </div>
                         <div class="capability">
@@ -1161,7 +1163,9 @@
                                 <span class="strength-icon" aria-hidden="true"></span>
                             </button></h3>
                             <div class="strength-panel" id="strength-infrastructure" inert>
-                                <div><p>Supporting telecommunications network planning, deployment, integration and operational readiness.</p></div>
+                                <div>
+                                    <p>Supporting telecommunications network planning, deployment, integration and operational readiness.</p>
+                                </div>
                             </div>
                         </div>
                         <div class="capability">
@@ -1170,7 +1174,9 @@
                                 <span class="strength-icon" aria-hidden="true"></span>
                             </button></h3>
                             <div class="strength-panel" id="strength-research" inert>
-                                <div><p>Enabling structured data collection through digital field interviews and telephone-based research methodologies.</p></div>
+                                <div>
+                                    <p>Enabling structured data collection through digital field interviews and telephone-based research methodologies.</p>
+                                </div>
                             </div>
                         </div>
                     </div>

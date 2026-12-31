@@ -2,6 +2,10 @@
   const mount = document.getElementById('site-header');
   if (!mount) return;
 
+  const snow = document.createElement('script');
+  snow.src = new URL('snowfall.js', document.currentScript.src).href;
+  document.head.append(snow);
+
   mount.innerHTML = `<header class="site-header">
   <div class="site-frame">
     <a href="index.html" class="site-wordmark" aria-label="NEST entry page"><img src="assets/NEST_India_Logo.svg" alt="NEST India" width="1454" height="465"></a>

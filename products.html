@@ -119,6 +119,7 @@
       box-shadow: var(--nest-shadow);
     }
     .module-dashboard { margin-bottom: 32px; }
+    .dashboard-fallback { display: block; width: 100%; height: auto; }
     .dashboard-tools, .dashboard-links, .detail-header {
       display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
     }
@@ -472,7 +473,9 @@
           <h2>Every essential workflow, <span class="gradient-text">working together.</span></h2>
           <p>Bring everyday people operations and customer workflows into a consistent system with clear access and organized records.</p>
         </div>
-        <div class="module-dashboard" data-image="assets/product/Dark%20HRMS%20Dashboard%20Overview.png" hidden>
+        <img class="dashboard-fallback" src="assets/product/Dark%20HRMS%20Dashboard%20Overview.png"
+             width="1671" height="941" loading="lazy" alt="Dashboard overview of all nine HRMS and CRM modules">
+        <div class="module-dashboard" hidden>
           <div class="dashboard-tools">
             <strong>Interactive preview</strong>
             <input type="search" aria-label="Search modules" placeholder="Search modules">
@@ -500,7 +503,7 @@
           </div>
           <a class="nest-btn secondary" href="#demo">Book a product demo</a>
         </dialog>
-        <script defer src="js/module-dashboard.js"></script>
+        <script defer src="js/module-dashboard.js?v=3"></script>
         <div class="module-grid">
           <article class="module-card product-enter">
             <span class="module-number">01</span><div class="module-icon"><svg class="nest-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg></div>

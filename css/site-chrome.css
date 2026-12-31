@@ -1,3 +1,58 @@
+#nest-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+#nest-snow i {
+  position: absolute;
+  top: -12px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f5fcff;
+  box-shadow: 0 0 4px #75c8ffad, 0 0 1px #477ba8;
+  animation: nest-snowfall linear infinite;
+}
+@keyframes nest-snowfall {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(var(--drift), 25vh); }
+  50% { transform: translate(calc(var(--drift) * .4), 50vh); }
+  75% { transform: translate(calc(var(--drift) * 1.3), 75vh); }
+  100% { transform: translate(var(--drift), calc(100vh + 24px)); }
+}
+#nest-snow-toggle {
+  position: fixed;
+  z-index: 95;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #c6f2ff;
+  background: #0a203aed;
+  border: 1px solid #89d9ff80;
+  border-radius: 50% !important;
+  box-shadow: 0 3px 14px #04192b33;
+  cursor: pointer;
+}
+#nest-snow-toggle svg { display: block; margin: auto; }
+#nest-snow-toggle:is(:hover, :focus-visible) { outline: 2px solid #59daff; outline-offset: 2px; }
+#nest-snow-toggle[aria-label="Resume snowfall"]::after {
+  content: "";
+  position: absolute;
+  inset: 50% 16% auto;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(-45deg);
+}
+.entry #nest-snow-toggle { bottom: calc(76px + env(safe-area-inset-bottom)); }
+#nest-snow[hidden], #nest-snow-toggle[hidden] { display: none; }
+@media print, (prefers-reduced-motion: reduce) {
+  #nest-snow, #nest-snow-toggle { display: none; }
+}
+
 #site-header {
   position: sticky;
   top: 0;
