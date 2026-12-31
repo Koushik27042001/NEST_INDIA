@@ -3,7 +3,7 @@
   if (!mount) return;
 
   const snow = document.createElement('script');
-  snow.src = new URL('snowfall.js?v=2', document.currentScript.src).href;
+  snow.src = new URL('snowfall.js?v=3', document.currentScript.src).href;
   document.head.append(snow);
 
   // Welcome direct arrivals and reloads without interrupting internal navigation.
