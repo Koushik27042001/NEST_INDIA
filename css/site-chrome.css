@@ -1,3 +1,118 @@
+html:has(#nest-new-year[open]) { overflow: hidden; }
+#nest-new-year {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(520px, calc(100vw - 32px));
+  max-height: 90dvh;
+  padding: 56px clamp(20px, 5vw, 48px) 38px;
+  border: 1px solid #f8cb8570;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 50% 35%, #193e67, #091c36 58%, #061225);
+  box-shadow: 0 32px 100px #01081091;
+  color: #fff;
+  text-align: center;
+  font: 400 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  isolation: isolate;
+}
+#nest-new-year::backdrop { background: #020c1cb8; backdrop-filter: blur(5px); }
+#nest-new-year .ny-from {
+  margin: 0;
+  color: #ffda99;
+  font: 700 .7rem/1.6 system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+#ny-title {
+  margin: 18px 0 0;
+  color: #fff;
+  font: 500 clamp(1.7rem, 6vw, 2.85rem)/1.1 Georgia, serif;
+  letter-spacing: -.025em;
+}
+#ny-title span {
+  display: block;
+  margin-top: 6px;
+  font: 800 clamp(4.4rem, 18vw, 7.5rem)/1 system-ui, sans-serif;
+  letter-spacing: -.055em;
+  color: #ffce7b;
+  background: linear-gradient(#fff5d7 10%, #ffd789 54%, #ec9a47);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#nest-new-year .ny-star {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  color: #ffda99;
+}
+#nest-new-year .ny-star::before, #nest-new-year .ny-star::after {
+  content: "";
+  width: 24%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffc674b3);
+}
+#nest-new-year .ny-star::after { transform: rotate(180deg); }
+#ny-wish {
+  margin: 0 auto 26px;
+  max-width: 34ch;
+  color: #e5efff;
+  text-wrap: balance;
+  font: italic clamp(1.05rem, 3vw, 1.28rem)/1.55 Georgia, serif;
+}
+#nest-new-year button { cursor: pointer; border-radius: 100px !important; }
+#nest-new-year button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+#nest-new-year .ny-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: #fff;
+  background: #ffffff0c;
+  border: 1px solid #ffffff38;
+}
+#nest-new-year .ny-close:hover { background: #ffffff30; }
+#nest-new-year .ny-continue {
+  padding: 14px 26px;
+  border: 0;
+  background: linear-gradient(115deg, #ffdf9d, #ffae58);
+  color: #091c36;
+  font: 700 .95rem/1.4 system-ui, sans-serif;
+}
+#nest-new-year .ny-continue:hover { filter: brightness(1.08); }
+#nest-new-year .ny-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+#nest-new-year .ny-art i {
+  position: absolute;
+  width: 34%;
+  aspect-ratio: 1;
+  top: -5%;
+  left: -11%;
+  background: repeating-conic-gradient(#ffce79 0deg 1deg, transparent 1deg 12deg);
+  mask-image: radial-gradient(closest-side, transparent 18%, #0008 40%, transparent 99%);
+}
+#nest-new-year .ny-art i:nth-child(2) { left: 81%; top: 27%; width: 30%; }
+#nest-new-year .ny-art i:nth-child(3) { left: -8%; top: 72%; width: 26%; }
+@media (prefers-reduced-motion: no-preference) {
+  #nest-new-year[open] { animation: ny-arrive .36s ease-out; }
+  #nest-new-year .ny-art i { animation: ny-burst 1.1s ease-out backwards; }
+  #nest-new-year .ny-art i:nth-child(2) { animation-delay: .18s; }
+  #nest-new-year .ny-art i:nth-child(3) { animation-delay: .35s; }
+}
+@keyframes ny-arrive { from { opacity: 0; transform: translateY(12px); } }
+@keyframes ny-burst { from { opacity: 0; transform: scale(.2); } }
+
 #nest-snow {
   position: fixed;
   inset: 0;
@@ -22,35 +137,9 @@
   75% { transform: translate(calc(var(--drift) * 1.3), 75vh); }
   100% { transform: translate(var(--drift), calc(100vh + 24px)); }
 }
-#nest-snow-toggle {
-  position: fixed;
-  z-index: 95;
-  left: max(16px, env(safe-area-inset-left));
-  bottom: max(18px, env(safe-area-inset-bottom));
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  color: #c6f2ff;
-  background: #0a203aed;
-  border: 1px solid #89d9ff80;
-  border-radius: 50% !important;
-  box-shadow: 0 3px 14px #04192b33;
-  cursor: pointer;
-}
-#nest-snow-toggle svg { display: block; margin: auto; }
-#nest-snow-toggle:is(:hover, :focus-visible) { outline: 2px solid #59daff; outline-offset: 2px; }
-#nest-snow-toggle[aria-label="Resume snowfall"]::after {
-  content: "";
-  position: absolute;
-  inset: 50% 16% auto;
-  height: 2px;
-  background: currentColor;
-  transform: rotate(-45deg);
-}
-.entry #nest-snow-toggle { bottom: calc(76px + env(safe-area-inset-bottom)); }
-#nest-snow[hidden], #nest-snow-toggle[hidden] { display: none; }
+#nest-snow[hidden] { display: none; }
 @media print, (prefers-reduced-motion: reduce) {
-  #nest-snow, #nest-snow-toggle { display: none; }
+  #nest-snow { display: none; }
 }
 
 #site-header {

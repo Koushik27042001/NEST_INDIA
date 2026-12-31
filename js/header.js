@@ -3,8 +3,41 @@
   if (!mount) return;
 
   const snow = document.createElement('script');
-  snow.src = new URL('snowfall.js', document.currentScript.src).href;
+  snow.src = new URL('snowfall.js?v=2', document.currentScript.src).href;
   document.head.append(snow);
+
+  // Welcome direct arrivals and reloads without interrupting internal navigation.
+  const visitType = performance.getEntriesByType('navigation')[0]?.type;
+  const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+  if (visitType === 'reload' || (visitType !== 'back_forward' && !internal)) {
+    const greeting = document.createElement('dialog');
+    greeting.id = 'nest-new-year';
+    greeting.setAttribute('aria-labelledby', 'ny-title');
+    greeting.setAttribute('aria-describedby', 'ny-wish');
+    greeting.innerHTML = `
+      <button class="ny-close" type="button" aria-label="Close New Year greeting">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 5l14 14M19 5L5 19"/>
+        </svg>
+      </button>
+      <div class="ny-art" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="ny-from">With warm wishes from NEST India</p>
+      <h2 id="ny-title">Happy New Year <span>2027</span></h2>
+      <div class="ny-star" aria-hidden="true">✦</div>
+      <blockquote id="ny-wish">“May the ideas we share today become the milestones we celebrate together tomorrow.”</blockquote>
+      <button class="ny-continue" type="button" autofocus>Continue to NEST India</button>`;
+    document.body.append(greeting);
+    greeting.addEventListener('click', event => {
+      if (event.target.closest('button')) return greeting.close();
+      if (event.target !== greeting) return;
+      const bounds = greeting.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) greeting.close();
+    });
+    greeting.addEventListener('close', () => greeting.remove(), { once: true });
+    window.addEventListener('pagehide', () => greeting.close(), { once: true });
+    greeting.showModal();
+  }
 
   mount.innerHTML = `<header class="site-header">
   <div class="site-frame">
