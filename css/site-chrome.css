@@ -244,8 +244,8 @@ body:not(.nest-services) > #site-header ~ main [id] {
 .site-header .site-wordmark {
   position: relative;
   width: clamp(154px, 14vw, 182px);
-  padding-bottom: 10px;
 }
+.site-header .site-wordmark:has(.brand-wish) { padding-bottom: 10px; }
 .site-header .site-wordmark img { width: 100%; }
 .brand-wish {
   display: flex;

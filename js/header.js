@@ -2,6 +2,9 @@
   const mount = document.getElementById('site-header');
   if (!mount) return;
 
+  // Set to true to restore the waving greeting and fireworks above the logo.
+  const showNewYearLogo = false;
+
   const snow = document.createElement('script');
   snow.src = new URL('snowfall.js?v=3', document.currentScript.src).href;
   document.head.append(snow);
@@ -42,9 +45,9 @@
   mount.innerHTML = `<header class="site-header">
   <div class="site-frame">
     <a href="index.html" class="site-wordmark" aria-label="NEST entry page">
-      <span class="brand-wish" aria-hidden="true">Happy New Year</span>
+      ${showNewYearLogo ? '<span class="brand-wish" aria-hidden="true">Happy New Year</span>' : ''}
       <img src="assets/NEST_India_Logo.svg" alt="NEST India" width="1454" height="465">
-      <svg class="brand-fireworks" viewBox="0 0 180 94" preserveAspectRatio="none" aria-hidden="true"
+      ${showNewYearLogo ? `<svg class="brand-fireworks" viewBox="0 0 180 94" preserveAspectRatio="none" aria-hidden="true"
            fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6">
         ${[0, 180].map(x => `<g transform="translate(${x} 16)">
           <path class="brand-trail" d="M0 72 Q-9 30 0 0" pathLength="100"/>
@@ -53,7 +56,7 @@
             <path transform="rotate(22.5)" stroke-width="1.2" d="M0 -6V-10 M0 6V10 M-6 0H-10 M6 0H10 M4 -4L7 -7 M-4 4L-7 7 M4 4L7 7 M-4 -4L-7 -7"/>
           </g>
         </g>`).join('')}
-      </svg>
+      </svg>` : ''}
     </a>
     <button type="button" class="site-toggle" aria-expanded="false" aria-controls="site-navigation" aria-label="Main menu">
       <span></span><span></span><span></span>
@@ -111,7 +114,7 @@
 </header>`;
 
   const wish = mount.querySelector('.brand-wish');
-  wish.replaceChildren(...Array.from(wish.textContent, (character, index) => {
+  wish?.replaceChildren(...Array.from(wish.textContent, (character, index) => {
     const letter = document.createElement('span');
     letter.textContent = character;
     letter.style.setProperty('--phase', -index * .19 + 's');
