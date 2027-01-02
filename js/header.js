@@ -4,6 +4,7 @@
 
   // Set to true to restore the waving greeting and fireworks above the logo.
   const showNewYearLogo = false;
+  const showNewYearPopup = false;
 
   const snow = document.createElement('script');
   snow.src = new URL('snowfall.js?v=3', document.currentScript.src).href;
@@ -12,7 +13,7 @@
   // Welcome direct arrivals and reloads without interrupting internal navigation.
   const visitType = performance.getEntriesByType('navigation')[0]?.type;
   const internal = document.referrer && new URL(document.referrer).origin === location.origin;
-  if (visitType === 'reload' || (visitType !== 'back_forward' && !internal)) {
+  if (showNewYearPopup && (visitType === 'reload' || (visitType !== 'back_forward' && !internal))) {
     const greeting = document.createElement('dialog');
     greeting.id = 'nest-new-year';
     greeting.setAttribute('aria-labelledby', 'ny-title');
